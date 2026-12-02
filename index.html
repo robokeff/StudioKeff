@@ -160,6 +160,31 @@ textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .btn.gph{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .gp .body{padding:4px 20px 6px;display:grid;gap:12px;justify-items:start}
 .gp .big{min-height:52px;padding:0 24px;font-size:17px}
+
+/* ---------- studio: dark cutting-room ---------- */
+#studio,dialog.pk{--bg:#0f0b08;--panel:#17110c;--line:#2e2419;--ink:#f2e8d6;--mute:#a8987f;--gold:#d6b062;--goldbg:#33260f;color:var(--ink)}
+body:has(#studio:not([hidden])){background:radial-gradient(90% 60% at 70% 0%,#2a1d10 0%,#0f0b08 60%) fixed,#0f0b08}
+#studio .nav{border-bottom:1px solid var(--line)}
+#studio main{grid-template-columns:minmax(0,1fr) 380px;padding-top:22px;align-items:start}
+#studio .mon{background:linear-gradient(#0a0705,#050302);border:1px solid #3a2c16;box-shadow:0 30px 80px -30px #000,0 0 0 1px #000 inset;position:sticky;top:16px}
+#studio .panel{background:transparent;border:0;padding:0;gap:12px}
+#studio .step{background:linear-gradient(180deg,#1b140d,#150f0a);border:1px solid var(--line);border-radius:16px;padding:16px 18px;border-bottom:1px solid var(--line)}
+#studio .step:last-child{border:1px solid #5a4422;background:linear-gradient(180deg,#2a1f10,#17110a)}
+#studio h2 i{background:linear-gradient(135deg,#f0d68c,#b8892f);color:#1a1208}
+#studio .btn{background:#211910;border-color:#3a2d1d;color:var(--ink)}
+#studio .btn:hover:not(:disabled){border-color:var(--gold)}
+#studio .btn.gold{background:linear-gradient(135deg,#f0d68c,#c79d45);border:0;color:#1a1208;box-shadow:0 10px 26px -12px #d6b062}
+#studio input[type=text],#studio textarea{background:#0f0b08;border-color:#3a2d1d}
+#studio .chips button{border-color:#3a2d1d}
+#studio .strip{background:#070504;border:1px solid #2e2419}
+.bandhd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 10px}
+.bandhd h2{font-size:20px}.bandhd span{color:var(--mute);font-size:14px}
+#studio .clip{background:#17110c;border-color:#2e2419;transition:transform .15s,border-color .15s}
+#studio .clip:hover{transform:translateY(-2px);border-color:#5a4422}
+#studio .empty{border-color:#3a2d1d;background:#120d09}
+#studio .trans .t{font-family:"Frank Ruhl Libre",serif;font-size:17px}
+@media(max-width:900px){#studio main{grid-template-columns:minmax(0,1fr)}#studio .mon{position:static}}
+@media(prefers-reduced-motion:reduce){#studio .clip{transition:none}}
 [hidden]{display:none!important}
 .mon{border:1px solid #2e2316}
 </style>
@@ -268,8 +293,8 @@ textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
       <label class="tog"><input type="checkbox" data-k="pulse">פעימה עדינה על הביט</label>
       <label class="tog"><input type="checkbox" data-k="letterbox">פסים קולנועיים (ב-16:9)</label>
       <div class="row">
-        <label class="f">פתיח: <b id="introV"></b> שנ׳<input type="range" min="3" max="10" step="1" data-k="intro"></label>
-        <label class="f">סיום: <b id="outroV"></b> שנ׳<input type="range" min="3" max="10" step="1" data-k="outro"></label>
+        <label class="f"><span>פתיח: <b id="introV"></b> שנ׳</span><input type="range" min="3" max="10" step="1" data-k="intro"></label>
+        <label class="f"><span>סיום: <b id="outroV"></b> שנ׳</span><input type="range" min="3" max="10" step="1" data-k="outro"></label>
       </div>
     </div>
     <div class="step">
@@ -285,7 +310,9 @@ textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 </main>
 
 <section class="band">
+  <div class="bandhd"><h2>ציר הזמן</h2><span>החיתוכים על הקצב · פסים זהובים = מעבר רך · לחיצה מזיזה את נקודת הניגון</span></div>
   <div class="strip" dir="ltr"><canvas id="tl" aria-label="רצועת הזמן: לחיצה מזיזה את נקודת הניגון"></canvas></div>
+  <div class="bandhd" style="margin-top:22px"><h2>הקטעים שלך</h2><span>לחיצה על תמונה פותחת הגדרות · גוררים כדי לשנות סדר</span></div>
   <div class="bin" id="bin"></div>
   <div class="empty" id="empty">עוד אין קטעים. מוסיפים סרטונים ותמונות מהשלב השני, ואפשר לגרור אותם כדי לשנות את הסדר.</div>
 </section>
@@ -301,7 +328,7 @@ textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 <dialog class="pk cd" id="cd" aria-labelledby="cdT">
 <div class="hd"><h2 id="cdT">הגדרות קטע</h2><button class="x" id="cdX" aria-label="סגירה">✕</button></div>
 <div class="body"><div class="pv" id="cdPv"></div>
-<label class="f" id="cdStartL">מאיפה להתחיל: <b id="cdStartV">0:00</b><input type="range" id="cdStart" min="0" max="10" step="0.1" value="0"></label>
+<label class="f" id="cdStartL"><span>מאיפה להתחיל: <b id="cdStartV">0:00</b></span><input type="range" id="cdStart" min="0" max="10" step="0.1" value="0"></label>
 <label class="tog"><input type="checkbox" id="cdFav">קטע מועדף (יופיע יותר פעמים)</label>
 <label class="tog" id="cdSndL"><input type="checkbox" id="cdSnd">להשמיע את הקול המקורי של הסרטון (השיר יונמך)</label>
 <label class="f" id="cdVolL">עוצמת הקול המקורי<input type="range" id="cdVol" min="0.1" max="1" step="0.05" value="0.8"></label>
