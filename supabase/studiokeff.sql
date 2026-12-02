@@ -192,3 +192,15 @@ create policy sk_storage_read on storage.objects for select to authenticated
   using (bucket_id = 'sk-videos' and ((storage.foldername(name))[1] = auth.uid()::text or public.sk_is_admin()));
 create policy sk_storage_delete on storage.objects for delete to authenticated
   using (bucket_id = 'sk-videos' and ((storage.foldername(name))[1] = auth.uid()::text or public.sk_is_admin()));
+
+-- ===== ספריית לוגואים (נוסף ב-v1.13) =====
+create table if not exists public.sk_logos(
+  id uuid primary key default gen_random_uuid(),
+  owner_id uuid not null references public.sk_profiles(id) on delete cascade,
+  name text not null default 'לוגו',
+  data text not null check (length(data) < 700000),
+  shared boolean not null default false,
+  created_at timestamptz not null default now()
+);
+alter table public.sk_logos enable row level security;
+-- (policies: read own/shared, insert own, only admin may share, delete own/admin)
