@@ -16,9 +16,10 @@
 <meta name="apple-mobile-web-app-title" content="StudioKeff">
 <script src="config.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@400;500;700;800;900&family=Amatic+SC:wght@700&family=Secular+One&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, quiet, cinematic — a family evening, not a nightclub
    IDEA: a film editor's bench: the screening monitor, the strip of cuts, the reel bin
@@ -198,7 +199,7 @@ body:has(#studio:not([hidden])){background:radial-gradient(90% 60% at 70% 0%,#2a
 .tpls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .tpl{display:grid;gap:6px;text-align:start;padding:8px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:500 14px Heebo}
 .tpl[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
-.tpl .sw{height:44px;border-radius:8px;display:grid;place-items:center;font:800 15px Heebo;color:#fff;text-shadow:0 1px 4px #0008;overflow:hidden}
+.tpl .sw{aspect-ratio:16/9;height:auto;border-radius:8px;display:grid;place-items:center;font:800 15px Heebo;color:#fff;text-shadow:0 1px 4px #0008;overflow:hidden}
 .tpl small{color:var(--mute);font-size:12px;line-height:1.3}
 .undo{background:none;border:0;color:var(--gold);font:500 14px Heebo;cursor:pointer;text-decoration:underline;padding:0;min-height:32px}
 .tgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
@@ -337,6 +338,96 @@ input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-rad
 @media(max-width:980px){.lp-links{display:none}.lp-hero-in,.lp-row,.lp-school{grid-template-columns:minmax(0,1fr)}.lp-row.rev .lp-txt{order:0}.lp-auds{grid-template-columns:1fr 1fr}.lp-gal{grid-template-columns:1fr 1fr}.lp-browser{transform:none}.lp-visual{margin-top:20px}}
 @media(max-width:600px){.lp-auds,.lp-points,.lp-steps{grid-template-columns:minmax(0,1fr)}.lp-float{display:none}.lp-phone{width:30%}.lp-shot .lp-strip{display:none}.lp-mosaic img:nth-child(2),.lp-mosaic img:nth-child(4),.lp-phones img:last-child{translate:none}}
 @media(prefers-reduced-motion:reduce){.lp-tpl img{transition:none}}
+.skacct{position:relative;display:flex;align-items:center;gap:8px}
+.skuser{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 6px 0 14px;border-radius:22px;border:1px solid #4a3b28;background:#1c150e;color:#f2e8d6;font:500 14px Heebo;cursor:pointer}
+.skuser img,.skav{width:32px;height:32px;border-radius:50%;object-fit:cover;background:#3a2c16;display:grid;place-items:center;font:700 14px Heebo;color:#f6e2a4;flex:none}
+.skuser .bdg{background:#e0614e;color:#fff;border-radius:9px;font:700 11px Heebo;padding:1px 6px}
+.skmenu{position:absolute;top:calc(100% + 6px);inset-inline-end:0;min-width:220px;background:#17110c;border:1px solid #3a2d1d;border-radius:14px;padding:6px;z-index:30;box-shadow:0 20px 50px -15px #000;display:grid}
+.skmenu a,.skmenu button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:start;background:none;border:0;color:#f2e8d6;font:500 15px Heebo;padding:10px 12px;border-radius:10px;cursor:pointer;text-decoration:none;min-height:42px}
+.skmenu a:hover,.skmenu button:hover{background:#2a2016}
+.skmenu .em{color:#a8987f;font-size:12px;padding:6px 12px 8px;border-bottom:1px solid #2e2419;margin-bottom:4px;word-break:break-all}
+.gate{position:fixed;inset:0;z-index:15;background:radial-gradient(70% 70% at 50% 30%,#2a1d10,#0b0806 70%);display:grid;place-items:center;padding:20px;color:#f2e8d6}
+.gate .box{max-width:460px;text-align:center;display:grid;gap:14px;justify-items:center}
+.gate h2{font:700 32px/1.15 "Frank Ruhl Libre",serif;margin:0}.gate p{color:#cdbfa5;margin:0;font-size:17px}
+.gate svg.big{width:72px;height:72px}
+.gate .row2{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#admin{--bg:#0f0b08;--panel:#17110c;--line:#2e2419;--ink:#f2e8d6;--mute:#a8987f;--gold:#d6b062;--goldbg:#33260f;color:var(--ink);min-height:100vh}
+body:has(#admin:not([hidden])){background:#0f0b08}
+#admin .nav{border-bottom:1px solid var(--line)}
+.adm{max-width:1200px;margin:auto;padding:22px max(4vw,16px) 60px;display:grid;gap:18px}
+.adm h1{font:700 clamp(28px,3.4vw,38px) "Frank Ruhl Libre",serif;margin:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);font:600 16px Heebo;padding:10px 14px;cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{color:var(--gold);border-color:var(--gold)}
+.tools2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tools2 input[type=text]{flex:1 1 220px}
+.utab{width:100%;border-collapse:collapse;font-size:15px}
+.utab th{text-align:start;color:var(--mute);font-weight:500;font-size:13px;padding:8px;border-bottom:1px solid var(--line)}
+.utab td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.utab .who2{display:flex;gap:10px;align-items:center;min-width:200px}.utab .who2 small{display:block;color:var(--mute);font-size:13px;word-break:break-all}
+.st{display:inline-block;padding:2px 10px;border-radius:10px;font:600 12px Heebo;white-space:nowrap}
+.st.pending{background:#5a4422;color:#f6e2a4}.st.approved{background:#1f4a35;color:#9fe0bd}.st.blocked{background:#5a2420;color:#f3b1a8}.st.admin{background:#33260f;color:#d6b062}
+.acts2{display:flex;gap:6px;flex-wrap:wrap}.acts2 button{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid #3a2d1d;background:#211910;color:var(--ink);font:500 13px Heebo;cursor:pointer}
+.acts2 button.ok{border-color:#2f7d57;color:#9fe0bd}.acts2 button.bad{border-color:#7d342f;color:#f3b1a8}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpi b{display:block;font:700 34px "Frank Ruhl Libre",serif;color:var(--gold);font-variant-numeric:tabular-nums}.kpi span{color:var(--mute);font-size:14px}
+.chartbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.chartbox h3{margin:0 0 12px;font:600 16px Heebo}
+.bars{display:flex;align-items:flex-end;gap:6px;height:160px;direction:ltr}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.bars i{display:block;width:100%;background:linear-gradient(#f0d68c,#b8892f);border-radius:4px 4px 0 0;min-height:2px}
+.bars small{color:var(--mute);font-size:11px}.bars em{font-style:normal;font-size:11px;color:var(--ink)}
+.cls{display:grid;gap:10px}
+.clsi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px}
+.clsi .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.code{font:700 20px monospace;letter-spacing:.15em;color:var(--gold);background:#0f0b08;border:1px dashed #5a4422;border-radius:10px;padding:4px 12px;direction:ltr}
+.mem{display:flex;flex-wrap:wrap;gap:6px}.mem span{background:#211910;border:1px solid var(--line);border-radius:14px;padding:3px 10px;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+.mem button{background:none;border:0;color:#f3b1a8;cursor:pointer;font-size:14px}
+.pjl{display:grid;gap:8px;max-height:46vh;overflow:auto;padding:0 20px}
+.pji{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.pji b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pji small{color:var(--mute)}
+.empty2{color:var(--mute);text-align:center;padding:24px}
+@media(max-width:700px){.utab thead{display:none}.utab tr{display:grid;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}.utab td{border:0;padding:2px 0}}
+/* ---------- light site theme ---------- */
+.themeTog{width:44px;height:44px;border-radius:50%;border:1px solid #4a3b28;background:#1c150e;color:#f6e2a4;cursor:pointer;display:grid;place-items:center;flex:none}
+.themeTog svg{width:20px;height:20px}
+html[data-site=light] .themeTog{background:#fffaf1;border-color:#e2d6c2;color:#9a6f1f}
+html[data-site=light] #studio,html[data-site=light] dialog.pk,html[data-site=light] #admin{--bg:#f6f1e8;--panel:#fffaf1;--line:#e2d6c2;--ink:#22190f;--mute:#6f604d;--gold:#9a6f1f;--goldbg:#f3e3bf}
+html[data-site=light] body:has(#studio:not([hidden])),html[data-site=light] body:has(#admin:not([hidden])){background:#f1ebe0}
+html[data-site=light] #studio .step{background:#fffaf1}
+html[data-site=light] #studio .step:last-child{background:linear-gradient(180deg,#fbf0d8,#fffaf1);border-color:#e0c78f}
+html[data-site=light] #studio .btn{background:#f6f1e8;border-color:#e2d6c2;color:#22190f}
+html[data-site=light] #studio .btn.gold{background:linear-gradient(135deg,#f0d68c,#c79d45);color:#1a1208}
+html[data-site=light] #studio input[type=text],html[data-site=light] #studio textarea{background:#fff;border-color:#e2d6c2}
+html[data-site=light] #studio .chips button{border-color:#e2d6c2}
+html[data-site=light] #studio .clip,html[data-site=light] #studio .empty{background:#fffaf1;border-color:#e2d6c2}
+html[data-site=light] #studio .mon{border-color:#d9c9a8;box-shadow:0 30px 60px -35px #5a442288}
+html[data-site=light] #studio .tpl{background:#f6f1e8}
+html[data-site=light] .lp-nav,html[data-site=light] #studio .nav,html[data-site=light] #admin .nav{background:#fbf7f0e6;color:#22190f;border-color:#e2d6c2;--mute:#6f604d;--gold:#9a6f1f}
+html[data-site=light] .lp-links a{color:#4a3d2c}
+html[data-site=light] .lp-hero{background:radial-gradient(80% 70% at 15% 30%,#f6e3bd 0%,transparent 60%),radial-gradient(60% 60% at 90% 0%,#f3dcc0 0%,transparent 70%),#fbf7f0;color:#22190f}
+html[data-site=light] .lp-lead{color:#4a3d2c}html[data-site=light] .lp-badges{color:#6f604d}html[data-site=light] .lp-pill{color:#7a5617;background:#d6b06222}
+html[data-site=light] .lp-btn.ghost{color:#22190f;border-color:#cdb994}
+html[data-site=light] .lp-aud-band,html[data-site=light] .lp-dark{background:#f1ebe0;color:#22190f;border-color:#e2d6c2;--mute:#6f604d;--line:#e2d6c2}
+html[data-site=light] .lp-aud span,html[data-site=light] .lp-tpl span{color:#6f604d}
+html[data-site=light] .lp-final{background:radial-gradient(70% 120% at 50% 0%,#f6e3bd,#fbf7f0 70%);color:#22190f}
+html[data-site=light] .lp-final p{color:#4a3d2c}
+html[data-site=light] .lp-foot{background:#ece4d6;color:#6f604d}html[data-site=light] .lp-foot a,html[data-site=light] .lp-foot .flink{color:#8a5f12}
+html[data-site=light] .skuser{background:#fffaf1;border-color:#e2d6c2;color:#22190f}
+html[data-site=light] .skmenu{background:#fffaf1;border-color:#e2d6c2}html[data-site=light] .skmenu a,html[data-site=light] .skmenu button{color:#22190f}html[data-site=light] .skmenu a:hover,html[data-site=light] .skmenu button:hover{background:#f3e3bf}
+html[data-site=light] .gbtn{background:#fffaf1;border-color:#e2d6c2;color:#22190f}
+html[data-site=light] .wm span{color:#22190f}
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
+.vc{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid}
+.vc .th{aspect-ratio:16/9;background:#000 center/cover no-repeat;border:0;cursor:pointer;position:relative;padding:0}
+.vc .th::after{content:"";position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:#000a url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><path fill=%22%23f6e2a4%22 d=%22M8 5v14l11-7z%22/></svg>') center/24px no-repeat}
+.vc .bd{padding:10px 12px;display:grid;gap:2px}.vc .bd b{font-size:15px}.vc .bd small{color:var(--mute);font-size:13px;word-break:break-all}
+.vc .acts2{padding:0 12px 12px}
+dialog.gal{width:min(1100px,96vw)}
+.gbody{padding:0 20px 20px;max-height:72vh;overflow:auto;display:grid;gap:12px}
+.player video{width:100%;max-height:56vh;background:#000;border-radius:12px}
+.pro{background:linear-gradient(135deg,#f0d68c,#c79d45);color:#1a1208;border-radius:9px;font:700 11px Heebo;padding:1px 7px}
 [hidden]{display:none!important}
 .mon{border:1px solid #2e2316}
 </style>
@@ -358,7 +449,7 @@ input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-rad
 <div id="home">
 <header class="lp-nav"><div class="lp-in"><a class="brand" href="#" aria-label="StudioKeff, דף הבית"><svg><use href="#mark"/></svg><span class="wm"><span>Studio<b>Keff</b></span><small>סטודיו כיף לסרטונים</small></span></a>
 <nav class="lp-links"><a href="#templates">תבניות</a><a href="#features">יכולות</a><a href="#schools">לבתי ספר</a><a href="#faq">שאלות</a></nav>
-<div class="acct" style="gap:10px"><div class="acct" data-acct><span class="who" data-who></span><button class="gbtn" data-login><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.1-4 1.1-3.1 0-5.7-2.1-6.6-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1c.9-2.8 3.5-4.9 6.6-4.9z"/></svg><span>התחברות</span></button><button class="gbtn" data-logout hidden>התנתקות</button></div><a class="lp-btn sm" href="#studio">לעורך</a></div></div></header>
+<div class="acct" style="gap:10px"><div class="skacct" data-sk></div><button class="themeTog" data-themetog aria-label="מעבר בין רקע בהיר לכהה" title="רקע בהיר או כהה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="lp-btn sm" href="#studio">לעורך</a></div></div></header>
 
 <section class="lp-hero"><div class="lp-in lp-hero-in">
 <div class="lp-copy">
@@ -382,7 +473,7 @@ input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-rad
 <div class="lp-row"><div class="lp-txt"><h3>העורך מקשיב למוזיקה</h3><p>StudioKeff מזהה את הקצב של השיר וחותך את הקטעים בדיוק על הביטים. בפזמון החיתוכים מתקצרים, ובבתים הם נרגעים, כמו שעורך מקצועי היה עושה.</p><ul class="lp-list"><li>זיהוי קצב אוטומטי (BPM)</li><li>מעברים רכים בין חלקי השיר</li><li>פעימה עדינה של התמונה על הביט</li></ul></div>
 <figure class="lp-shot"><img src="img/ed-monitor.jpg" alt="מסך התצוגה בעורך עם כתובית ופס גלילה" loading="lazy" width="924" height="636"><img class="lp-strip" src="img/ed-timeline.jpg" alt="ציר זמן עם חיתוכים על הקצב" loading="lazy" width="940" height="145"></figure></div>
 
-<div class="lp-row rev"><div class="lp-txt"><h3>שמונה תבניות, מוכנות לשימוש</h3><p>כל תבנית קובעת כותרת, סגנון פתיח, צבעים וקצב חיתוך. בוחרים, מחליפים טקסטים, וזהו. שלושה סגנונות כותרת: קלאסי בזהב, מודרני ונקי, ושמח עם קונפטי.</p><ul class="lp-list"><li>משפחה, בית ספר, אירועים וטקסים</li><li>שישה מראות צבע, מחם ועד טכנולוגי</li><li>פורמט רוחבי, אנכי וריבועי</li></ul></div>
+<div class="lp-row rev"><div class="lp-txt"><h3>14 תבניות, מוכנות לשימוש</h3><p>כל תבנית קובעת כותרת, סגנון פתיח, צבעים וקצב חיתוך. בוחרים, מחליפים טקסטים, וזהו. תשעה סגנונות פתיח מונפשים: קלאסי בזהב, מודרני, קינטי, מכונת כתיבה, ניאון, סרט ישן עם ספירה לאחור, גזרי נייר, מינימלי בהיר ושמח עם קונפטי.</p><ul class="lp-list"><li>משפחה, בית ספר, אירועים וטקסים</li><li>שישה מראות צבע, מחם ועד טכנולוגי</li><li>פורמט רוחבי, אנכי וריבועי</li></ul></div>
 <figure class="lp-mosaic"><img src="img/family.jpg" alt="" loading="lazy"><img src="img/trip.jpg" alt="" loading="lazy"><img src="img/project.jpg" alt="" loading="lazy"><img src="img/graduation.jpg" alt="" loading="lazy"></figure></div>
 
 <div class="lp-row"><div class="lp-txt"><h3>הלוגו שלכם בכל פריים</h3><p>מעלים את הלוגו של בית הספר, הקבוצה או המשפחה, ובוחרים פינה, גודל ושקיפות. דף פתיחה ודף סיום מעוצבים מציגים את הפרטים: שם בית הספר, הכיתה, המנחה ותודות.</p><ul class="lp-list"><li>לוגו קבוע לאורך כל הסרטון</li><li>דף פתיחה עם פרטים</li><li>דף סיום עם קרדיטים</li></ul></div>
@@ -394,7 +485,7 @@ input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-rad
 
 <section class="lp-sec lp-dark" id="templates"><div class="lp-in">
 <div class="lp-head"><h2>בוחרים תבנית ומתחילים</h2><p>לחיצה על תבנית פותחת את העורך כשהיא כבר מוכנה.</p></div>
-<div class="lp-gal"><a href="#tpl-family" class="lp-tpl"><img src="img/family.jpg" alt="תבנית קאבר משפחתי" loading="lazy" width="480" height="270"><b>קאבר משפחתי</b><span>שיר משפחתי, חם ומרגש</span></a><a href="#tpl-project" class="lp-tpl"><img src="img/project.jpg" alt="תבנית הצגת פרויקט" loading="lazy" width="480" height="270"><b>הצגת פרויקט</b><span>פרויקט כיתתי או קבוצתי</span></a><a href="#tpl-research" class="lp-tpl"><img src="img/research.jpg" alt="תבנית עבודת חקר" loading="lazy" width="480" height="270"><b>עבודת חקר</b><span>שאלה, ממצאים ומסקנות</span></a><a href="#tpl-robotics" class="lp-tpl"><img src="img/robotics.jpg" alt="תבנית תחרות רובוטיקה" loading="lazy" width="480" height="270"><b>תחרות רובוטיקה</b><span>קצב מהיר ומראה טכנולוגי</span></a><a href="#tpl-trip" class="lp-tpl"><img src="img/trip.jpg" alt="תבנית טיול שנתי" loading="lazy" width="480" height="270"><b>טיול שנתי</b><span>שמח, צבעוני וקופצני</span></a><a href="#tpl-graduation" class="lp-tpl"><img src="img/graduation.jpg" alt="תבנית מסיבת סיום" loading="lazy" width="480" height="270"><b>מסיבת סיום</b><span>חגיגי ויוקרתי, בזהב</span></a><a href="#tpl-thanks" class="lp-tpl"><img src="img/thanks.jpg" alt="תבנית תודה למורה" loading="lazy" width="480" height="270"><b>תודה למורה</b><span>סרטון הוקרה רגוע</span></a><a href="#tpl-event" class="lp-tpl"><img src="img/event.jpg" alt="תבנית חגיגה כיתתית" loading="lazy" width="480" height="270"><b>חגיגה כיתתית</b><span>חג, יום הולדת או אירוע</span></a></div></div></section>
+<div class="lp-gal"><a href="#tpl-family" class="lp-tpl"><img src="img/family.jpg" alt="תבנית קאבר משפחתי" loading="lazy" width="480" height="270"><b>קאבר משפחתי</b><span>שיר משפחתי, חם ומרגש</span></a><a href="#tpl-retro" class="lp-tpl"><img src="img/retro.jpg" alt="תבנית סיפור משפחתי" loading="lazy" width="480" height="270"><b>סיפור משפחתי</b><span>סרט ישן עם ספירה לאחור</span></a><a href="#tpl-birthday" class="lp-tpl"><img src="img/birthday.jpg" alt="תבנית יום הולדת" loading="lazy" width="480" height="270"><b>יום הולדת</b><span>גזרי נייר צבעוניים</span></a><a href="#tpl-project" class="lp-tpl"><img src="img/project.jpg" alt="תבנית הצגת פרויקט" loading="lazy" width="480" height="270"><b>הצגת פרויקט</b><span>פרויקט כיתתי או קבוצתי</span></a><a href="#tpl-research" class="lp-tpl"><img src="img/research.jpg" alt="תבנית עבודת חקר" loading="lazy" width="480" height="270"><b>עבודת חקר</b><span>שאלה, ממצאים ומסקנות</span></a><a href="#tpl-news" class="lp-tpl"><img src="img/news.jpg" alt="תבנית חדשות הכיתה" loading="lazy" width="480" height="270"><b>חדשות הכיתה</b><span>כתבה בסגנון מכונת כתיבה</span></a><a href="#tpl-robotics" class="lp-tpl"><img src="img/robotics.jpg" alt="תבנית תחרות רובוטיקה" loading="lazy" width="480" height="270"><b>תחרות רובוטיקה</b><span>קצב מהיר ומראה טכנולוגי</span></a><a href="#tpl-yearend" class="lp-tpl"><img src="img/yearend.jpg" alt="תבנית סיכום שנה" loading="lazy" width="480" height="270"><b>סיכום שנה</b><span>טיפוגרפיה קינטית וקצבית</span></a><a href="#tpl-trip" class="lp-tpl"><img src="img/trip.jpg" alt="תבנית טיול שנתי" loading="lazy" width="480" height="270"><b>טיול שנתי</b><span>שמח, צבעוני וקופצני</span></a><a href="#tpl-purim" class="lp-tpl"><img src="img/purim.jpg" alt="תבנית מסיבת פורים" loading="lazy" width="480" height="270"><b>מסיבת פורים</b><span>ניאון זוהר במסיבה</span></a><a href="#tpl-graduation" class="lp-tpl"><img src="img/graduation.jpg" alt="תבנית מסיבת סיום" loading="lazy" width="480" height="270"><b>מסיבת סיום</b><span>חגיגי ויוקרתי, בזהב</span></a><a href="#tpl-ceremony" class="lp-tpl"><img src="img/ceremony.jpg" alt="תבנית טקס בית ספרי" loading="lazy" width="480" height="270"><b>טקס בית ספרי</b><span>מינימלי, בהיר ומכובד</span></a><a href="#tpl-thanks" class="lp-tpl"><img src="img/thanks.jpg" alt="תבנית תודה למורה" loading="lazy" width="480" height="270"><b>תודה למורה</b><span>סרטון הוקרה רגוע</span></a><a href="#tpl-event" class="lp-tpl"><img src="img/event.jpg" alt="תבנית חגיגה כיתתית" loading="lazy" width="480" height="270"><b>חגיגה כיתתית</b><span>חג, יום הולדת או אירוע</span></a></div></div></section>
 
 <section class="lp-sec" id="schools"><div class="lp-in lp-school">
 <div><h2>StudioKeff לבתי ספר</h2><p class="lp-lead2">כלי שתלמידים מצליחים להפעיל לבד מהשיעור הראשון. מתאים לפרויקטים, לעבודות חקר, לטקסים ולסיכומי שנה, ומלמד בדרך גם על קצב, עריכה וסיפור באמצעות וידאו.</p>
@@ -420,7 +511,7 @@ input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-rad
 <footer class="lp-foot"><div class="lp-in"><span>StudioKeff · מבית <a href="https://robokeff.co.il" target="_blank" rel="noopener">RoboKeff</a> · <a href="privacy.html">פרטיות</a> · <button class="flink" data-cookies>הגדרות עוגיות</button></span><span>הקבצים נטענים ישירות לדפדפן ולא נשמרים בשום שרת</span></div></footer>
 </div>
 <div id="studio" hidden>
-<header class="nav"><a class="brand" href="#" aria-label="StudioKeff, דף הבית"><svg><use href="#mark"/></svg><span class="wm"><span>Studio<b>Keff</b></span><small>סטודיו כיף לקאברים משפחתיים</small></span></a><div class="acct" style="gap:14px"><div class="acct" data-acct><span class="who" data-who></span><button class="gbtn" data-login><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.1-4 1.1-3.1 0-5.7-2.1-6.6-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1c.9-2.8 3.5-4.9 6.6-4.9z"/></svg><span>התחברות עם Google</span></button><button class="gbtn" data-logout hidden>התנתקות</button></div><a class="lnk" href="#">← דף הבית</a></div></header>
+<header class="nav"><a class="brand" href="#" aria-label="StudioKeff, דף הבית"><svg><use href="#mark"/></svg><span class="wm"><span>Studio<b>Keff</b></span><small>סטודיו כיף לקאברים משפחתיים</small></span></a><div class="acct" style="gap:14px"><div class="skacct" data-sk></div><button class="themeTog" data-themetog aria-label="מעבר בין רקע בהיר לכהה" title="רקע בהיר או כהה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="lnk" href="#">← דף הבית</a></div></header>
 
 <main>
   <section>
@@ -476,7 +567,7 @@ input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-rad
       </div>
       <label class="f">שורת סיום (שמות, תודות)<input type="text" data-k="credits" placeholder="למשל: הוכן על ידי תלמידי כיתה ו׳ 2"></label>
       <div class="lbl">סגנון כותרת</div>
-      <div class="row" style="flex-wrap:nowrap"><div class="chips" data-k="style"><button data-v="classic">קלאסי</button><button data-v="modern">מודרני</button><button data-v="play">שמח</button></div><input type="color" data-k="accent" aria-label="צבע הדגשה" title="צבע הדגשה" style="flex:none"></div>
+      <div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div class="chips" data-k="style"><button data-v="classic">קלאסי</button><button data-v="modern">מודרני</button><button data-v="play">שמח</button><button data-v="kinetic">קינטי</button><button data-v="type">מכונת כתיבה</button><button data-v="neon">ניאון</button><button data-v="film">סרט ישן</button><button data-v="paper">גזרי נייר</button><button data-v="minimal">מינימלי בהיר</button></div><input type="color" data-k="accent" aria-label="צבע הדגשה" title="צבע הדגשה" style="flex:none"></div>
     </div>
     <div class="step">
       <h2><i>4</i>לוגו ודפי פתיחה וסיום</h2>
@@ -507,7 +598,7 @@ input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-rad
     <div class="step">
       <h2><i>6</i>סגנון</h2>
       <div class="lbl">מראה</div>
-      <div class="chips" data-k="look"><button data-v="warm">חם קולנועי</button><button data-v="gold">שעת זהב</button><button data-v="natural">טבעי</button><button data-v="bright">צבעוני</button><button data-v="cool">טכנולוגי</button><button data-v="bw">שחור לבן</button></div>
+      <div class="chips" data-k="look"><button data-v="warm">חם קולנועי</button><button data-v="gold">שעת זהב</button><button data-v="natural">טבעי</button><button data-v="bright">צבעוני</button><button data-v="cool">טכנולוגי</button><button data-v="vintage">וינטג׳</button><button data-v="bw">שחור לבן</button></div>
       <div class="lbl">פורמט</div>
       <div class="chips" data-k="format"><button data-v="wide">יוטיוב 16:9</button><button data-v="tall">רילס 9:16</button><button data-v="square">ריבוע 1:1</button></div>
       <div class="lbl">קצב חיתוך</div>
@@ -528,6 +619,7 @@ input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-rad
       <div class="bar" hidden id="pbar"><i></i></div>
       <p class="info" id="status"></p>
       <button class="btn" id="saveBtn" hidden>שמירת הקובץ</button>
+      <button class="btn" id="cloudBtn" hidden>שמירה בגלריה שלי</button>
       <button class="btn" id="cancel" hidden>ביטול</button>
       <video class="out" id="outV" controls hidden></video>
     </div>
@@ -565,6 +657,47 @@ input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-rad
 </div>
 <dialog class="pk" id="ios" aria-labelledby="iosT"><div class="hd"><h2 id="iosT">התקנה באייפון ובאייפד</h2><button class="x" onclick="this.closest('dialog').close()" aria-label="סגירה">✕</button></div>
 <div class="body" style="padding:0 20px 20px"><p class="info" style="font-size:16px">בספארי לוחצים על כפתור השיתוף (ריבוע עם חץ למעלה), ובוחרים "הוספה למסך הבית". האפליקציה תופיע עם האייקון של StudioKeff.</p></div></dialog>
+<div id="admin" hidden>
+<header class="nav"><a class="brand" href="#" aria-label="StudioKeff, דף הבית"><svg><use href="#mark"/></svg><span class="wm"><span>Studio<b>Keff</b></span><small>ניהול המערכת</small></span></a><div class="acct" style="gap:14px"><div class="skacct" data-sk></div><button class="themeTog" data-themetog aria-label="מעבר בין רקע בהיר לכהה" title="רקע בהיר או כהה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="lnk" href="#studio">לעורך ←</a></div></header>
+<div class="adm">
+<h1>ניהול StudioKeff</h1>
+<div class="tabs" role="tablist"><button role="tab" data-tab="users" aria-selected="true">משתמשים <span id="pendBadge"></span></button><button role="tab" data-tab="classes" aria-selected="false">כיתות</button><button role="tab" data-tab="videos" aria-selected="false">גלריה</button><button role="tab" data-tab="stats" aria-selected="false">סטטיסטיקה</button></div>
+<section data-pane="users">
+<div class="tools2"><input type="text" id="uq" placeholder="חיפוש לפי שם או מייל"><div class="chips" id="uf"><button data-v="all" aria-pressed="true">הכול</button><button data-v="pending" aria-pressed="false">ממתינים</button><button data-v="approved" aria-pressed="false">מאושרים</button><button data-v="blocked" aria-pressed="false">חסומים</button></div></div>
+<div class="scroll"><table class="utab"><thead><tr><th>משתמש</th><th>סטטוס</th><th>תפקיד / מנוי</th><th>נרשם</th><th>נראה לאחרונה</th><th>פעולות</th></tr></thead><tbody id="ub"></tbody></table></div>
+<p class="empty2" id="uEmpty" hidden>אין משתמשים להצגה.</p>
+</section>
+<section data-pane="classes" hidden>
+<div class="tools2"><input type="text" id="cName" placeholder="שם הכיתה, למשל: ו׳ 2 בית ספר הדר"><button class="btn gold" id="cAdd">יצירת כיתה</button></div>
+<p class="info">כל כיתה מקבלת קוד הצטרפות. משתמשים מאושרים מצטרפים דרך "הצטרפות לכיתה" בתפריט החשבון.</p>
+<div class="cls" id="cList"></div>
+</section>
+<section data-pane="videos" hidden><p class="info">כל הסרטונים שמנויים שמרו, עם שם היוצר והמייל שאיתו התחבר.</p><div class="vg" id="admVids"></div></section>
+<section data-pane="stats" hidden>
+<div class="kpis" id="kpis"></div>
+<div class="chartbox"><h3>הרשמות ב-14 הימים האחרונים</h3><div class="bars" id="bSign"></div></div>
+<div class="chartbox"><h3>סרטונים שיוצאו ב-14 הימים האחרונים</h3><div class="bars" id="bExp"></div></div>
+</section>
+<p class="info" id="admMsg"></p>
+</div></div>
+
+<div class="gate" id="gate" hidden><div class="box">
+<svg class="big"><use href="#mark"/></svg>
+<h2 id="gateT">התחברות ל-StudioKeff</h2>
+<p id="gateP">כדי להשתמש בעורך מתחברים עם חשבון Google.</p>
+<div class="row2" id="gateA"></div>
+</div></div>
+
+<dialog class="pk" id="pj" aria-labelledby="pjT"><div class="hd"><h2 id="pjT">הפרויקטים שלי</h2><button class="x" onclick="this.closest('dialog').close()" aria-label="סגירה">✕</button></div>
+<div class="tools2" style="padding:0 20px 12px"><input type="text" id="pjName" placeholder="שם הפרויקט"><button class="btn gold" id="pjSave">שמירת הפרויקט הנוכחי</button></div>
+<p class="info" style="padding:0 20px 10px;margin:0">נשמרים התבנית, הכותרות, הכתוביות, הלוגו והסגנון. את הסרטונים, התמונות והשיר מעלים שוב בכל מחשב.</p>
+<div class="pjl" id="pjList"></div><div class="ft"><p id="pjMsg"></p></div></dialog>
+
+<dialog class="pk gal" id="vgal" aria-labelledby="vgT"><div class="hd"><h2 id="vgT">הגלריה שלי</h2><button class="x" onclick="this.closest('dialog').close()" aria-label="סגירה">✕</button></div>
+<div class="gbody"><div class="player" id="vgPlayer" hidden></div><div class="vg" id="vgList"></div></div></dialog>
+<dialog class="pk" id="jc" aria-labelledby="jcT"><div class="hd"><h2 id="jcT">הצטרפות לכיתה</h2><button class="x" onclick="this.closest('dialog').close()" aria-label="סגירה">✕</button></div>
+<div class="tools2" style="padding:0 20px 8px"><input type="text" id="jcCode" placeholder="קוד הכיתה, למשל K7M2QX" style="direction:ltr;text-transform:uppercase"><button class="btn gold" id="jcGo">הצטרפות</button></div>
+<div class="ft"><p id="jcMsg">את הקוד מקבלים מהמורה או ממנהל המערכת.</p></div></dialog>
 <div class="drop">שחרר כאן להוספה</div>
 <input type="file" id="songIn" accept="audio/*,video/*" hidden>
 <input type="file" id="logoIn" accept="image/*" hidden>
@@ -582,6 +715,7 @@ const LOOKS={
   natural:{f:'contrast(1.05) saturate(1.06)',tint:null},
   bw:{f:'grayscale(1) contrast(1.18) brightness(1.04)',tint:null},
   bright:{f:'brightness(1.06) contrast(1.08) saturate(1.3)',tint:null},
+  vintage:{f:'sepia(0.38) contrast(1.06) saturate(0.85) brightness(1.03)',tint:'rgba(255,170,90,0.10)'},
   cool:{f:'contrast(1.12) saturate(1.08) brightness(1.02) hue-rotate(-6deg)',tint:'rgba(40,140,255,0.10)'}};
 const S={logo:'',logoPos:'tr',logoSize:.11,logoOp:.9,logoHideCards:true,openCard:false,openDetails:'',closeCard:false,closeDetails:'',style:'classic',accent:'#d6b062',credits:'',pulse:true,lyrics:'',lyrT:[],showLyr:true,title:'אל תיפול',sub:'קאבר',family:'משפחת דהן',format:'wide',look:'warm',every:4,trans:'mix',letterbox:true,smart:true,intro:6,outro:6};
 try{Object.assign(S,JSON.parse(localStorage.getItem('coverStudio')||'{}'))}catch(e){}
@@ -757,7 +891,7 @@ function drawMedia(s,t,alpha){
 function setLS(v){if('letterSpacing' in ctx)ctx.letterSpacing=v+'px'}
 function goldFill(x0,x1){const g=ctx.createLinearGradient(x0,0,x1,0);g.addColorStop(0,'#8c6521');g.addColorStop(.3,'#f2d88a');g.addColorStop(.55,'#c79d45');g.addColorStop(.8,'#fff0c2');g.addColorStop(1,'#a2772a');return g}
 function fitFont(w,size,txt,max){ctx.font=`${w} ${size}px "Frank Ruhl Libre",serif`;const mw=ctx.measureText(txt).width;if(mw>max){size*=max/mw;ctx.font=`${w} ${size}px "Frank Ruhl Libre",serif`}return size}
-function card(k,alpha){if(S.style==='modern')return cardModern(k,alpha);if(S.style==='play')return cardPlay(k,alpha);return cardClassic(k,alpha)}
+function card(k,alpha){const f={modern:cardModern,play:cardPlay,kinetic:cardKin,type:cardType,neon:cardNeon,film:cardFilm,paper:cardPaper,minimal:cardMin}[S.style];return(f||cardClassic)(k,alpha)}
 function cardClassic(k,alpha){
   const u=Math.min(W,H),cx=W/2,cy=H/2-u*.02,mx=W*.84;
   ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='rtl';
@@ -777,6 +911,87 @@ function cardClassic(k,alpha){
   setLS(0);ctx.restore();
 }
 function heebo(w,size,txt,max){ctx.font=`${w} ${size}px Heebo,sans-serif`;const mw=ctx.measureText(txt).width;if(mw>max){size*=max/mw;ctx.font=`${w} ${size}px Heebo,sans-serif`}return size}
+const PAL=['#ffd23f','#ee4266','#3bceac','#5e60ce','#ff8a1f'];
+const hash=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+function font(w,size,fam,txt,max){ctx.font=`${w} ${size}px ${fam}`;if(txt){const mw=ctx.measureText(txt).width;if(mw>max){size*=max/mw;ctx.font=`${w} ${size}px ${fam}`}}return size}
+function cardKin(k,a){
+  const u=Math.min(W,H),A=S.accent||'#ff8a1f',cx=W/2,cy=H/2,mx=W*.86;
+  ctx.save();ctx.direction='rtl';ctx.textAlign='center';ctx.textBaseline='middle';
+  const back=x=>{x=clamp(x);const c1=2.2,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+  ctx.globalAlpha=a*eOut((k-.1)/.6);font(700,u*.034,'Heebo,sans-serif',S.sub,mx);setLS(u*.012);ctx.fillStyle=A;ctx.fillText(S.sub,cx,cy-u*.2);setLS(0);
+  const lines=[[S.title,u*.15,900],[S.family,u*.085,800]];let i=0;
+  lines.forEach(([txt,sz,w],li)=>{const words=String(txt||'').split(/\s+/).filter(Boolean);if(!words.length)return;
+    let size=font(w,sz,'Heebo,sans-serif');const sp=size*.28;let tot=words.reduce((t,x)=>t+ctx.measureText(x).width,0)+sp*(words.length-1);
+    if(tot>mx){size*=mx/tot;font(w,size,'Heebo,sans-serif');tot=words.reduce((t,x)=>t+ctx.measureText(x).width,0)+size*.28*(words.length-1)}
+    const y=cy+(li?u*.13:-u*.04);
+    if(li){const e=eOut((k-.9)/.6);ctx.globalAlpha=a;ctx.fillStyle=A;ctx.fillRect(cx+tot/2+u*.03-(tot+u*.06)*e,y-size*.62,(tot+u*.06)*e,size*1.24)}
+    let x=cx+tot/2;
+    words.forEach(wd=>{const ww=ctx.measureText(wd).width,t0=.3+i*.18,p=clamp((k-t0)/.45),sc=1.7-.7*back(p);
+      ctx.globalAlpha=a*clamp(p*3);ctx.save();ctx.translate(x-ww/2,y);ctx.scale(sc,sc);ctx.fillStyle=li?'#111':(i%2?A:'#fff');ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=li?0:u*.02;ctx.fillText(wd,0,0);ctx.restore();
+      x-=ww+size*.28;i++})});
+  ctx.restore()}
+function cardType(k,a){
+  const u=Math.min(W,H),A=S.accent||'#3bceac',cx=W/2,cy=H/2,mx=W*.84;
+  ctx.save();ctx.direction='rtl';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.globalAlpha=a*eOut((k-.05)/.5);font(500,u*.032,'Heebo,sans-serif',S.sub,mx);setLS(u*.01);ctx.fillStyle='rgba(255,255,255,.7)';ctx.fillText('— '+S.sub+' —',cx,cy-u*.16);setLS(0);
+  const T=[...String(S.title||'')],n=Math.max(0,Math.min(T.length,Math.floor((k-.4)/.085))),txt=T.slice(0,n).join('');
+  ctx.globalAlpha=a;font(700,u*.12,'Heebo,sans-serif',S.title,mx);ctx.fillStyle='#fff';ctx.fillText(txt,cx,cy-u*.03);
+  const tw=ctx.measureText(txt).width,doneT=.4+T.length*.085;
+  if(k<doneT+.2||Math.floor(k*2.4)%2===0){ctx.fillStyle=A;ctx.fillRect(cx-tw/2-u*.022,cy-u*.03-u*.06,u*.012,u*.12)}
+  const F=[...String(S.family||'')],n2=Math.max(0,Math.min(F.length,Math.floor((k-doneT-.3)/.07))),t2=F.slice(0,n2).join('');
+  font(500,u*.055,'Heebo,sans-serif',S.family,mx);const w2=ctx.measureText(t2).width;
+  if(n2){ctx.fillStyle=A+'55';ctx.fillRect(cx-w2/2-u*.01,cy+u*.11-u*.035,w2+u*.02,u*.07)}
+  ctx.fillStyle='#fff';ctx.fillText(t2,cx,cy+u*.11);ctx.restore()}
+function cardNeon(k,a){
+  const u=Math.min(W,H),A=S.accent||'#00e5ff',B='#ff4fd8',cx=W/2,cy=H/2,mx=W*.8;
+  const fl=k<1.3?(hash(Math.floor(k*14))>.35?1:.15):1;
+  ctx.save();ctx.direction='rtl';ctx.textAlign='center';ctx.textBaseline='middle';
+  const fw=Math.min(W*.86,u*1.25),fh=u*.62,per=2*(fw+fh),pr=clamp((k-.1)/1.2);
+  ctx.globalAlpha=a;ctx.lineWidth=u*.006;ctx.strokeStyle=B;ctx.shadowColor=B;ctx.shadowBlur=u*.03;ctx.setLineDash([per*pr,per]);ctx.beginPath();ctx.roundRect?ctx.roundRect(cx-fw/2,cy-fh/2,fw,fh,u*.04):ctx.rect(cx-fw/2,cy-fh/2,fw,fh);ctx.stroke();ctx.setLineDash([]);
+  ctx.globalAlpha=a*fl;font(700,u*.13,'"Secular One",Heebo,sans-serif',S.title,mx*.92);ctx.shadowColor=A;ctx.shadowBlur=u*.05;ctx.fillStyle=A;ctx.fillText(S.title,cx,cy-u*.05);ctx.shadowBlur=u*.015;ctx.fillStyle='#eaffff';ctx.fillText(S.title,cx,cy-u*.05);
+  const a3=eOut((k-1.2)/.6);ctx.globalAlpha=a*a3;font(400,u*.06,'"Secular One",Heebo,sans-serif',S.family,mx*.9);ctx.shadowColor=B;ctx.shadowBlur=u*.04;ctx.fillStyle='#ffe0f7';ctx.fillText(S.family,cx,cy+u*.11);
+  ctx.globalAlpha=a*eOut((k-.6)/.6);ctx.shadowBlur=u*.02;ctx.shadowColor=A;font(500,u*.03,'Heebo,sans-serif',S.sub,mx);setLS(u*.012);ctx.fillStyle='#bff8ff';ctx.fillText(S.sub,cx,cy-fh/2+u*.07);setLS(0);
+  ctx.restore()}
+function cardFilm(k,a){
+  const u=Math.min(W,H),A=S.accent||'#e8b04a',cx=W/2,cy=H/2,mx=W*.84;
+  ctx.save();
+  if(k<1.6&&k>=0){const n=3-Math.floor(k/.534),f=(k%.534)/.534;ctx.globalAlpha=a;ctx.fillStyle='#1b150c';ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle='#d9c79e';ctx.lineWidth=u*.004;ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(W,cy);ctx.moveTo(cx,0);ctx.lineTo(cx,H);ctx.stroke();
+    ctx.fillStyle='rgba(217,199,158,.25)';ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,u*.6,-Math.PI/2,-Math.PI/2+f*Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(cx,cy,u*.3,0,7);ctx.stroke();ctx.beginPath();ctx.arc(cx,cy,u*.34,0,7);ctx.stroke();
+    ctx.fillStyle='#f1e4c4';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`700 ${u*.3}px "Frank Ruhl Libre",serif`;ctx.fillText(String(Math.max(1,n)),cx,cy+u*.02);ctx.restore();return}
+  const kk=k-1.6,jit=Math.sin(k*23)*u*.0025;
+  const lx=W*(-.3+((kk*.25)%1.6)),lg=ctx.createRadialGradient(lx,H*.3,0,lx,H*.3,u*.9);lg.addColorStop(0,'rgba(255,150,60,.35)');lg.addColorStop(1,'rgba(255,150,60,0)');ctx.globalAlpha=a;ctx.fillStyle=lg;ctx.fillRect(0,0,W,H);
+  ctx.direction='rtl';ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=u*.02;
+  ctx.globalAlpha=a*eOut(kk/.8);font(700,u*.14,'"Frank Ruhl Libre",serif',S.title,mx);ctx.fillStyle='#f6ead0';ctx.fillText(S.title,cx,cy-u*.04+jit);
+  ctx.globalAlpha=a*eOut((kk-.5)/.8);font(400,u*.034,'Heebo,sans-serif',S.sub,mx);setLS(u*.02);ctx.fillStyle='#d9c79e';ctx.fillText(S.sub,cx,cy-u*.17+jit);setLS(0);
+  ctx.globalAlpha=a*eOut((kk-.9)/.9);font(500,u*.07,'"Frank Ruhl Libre",serif',S.family,mx);ctx.fillStyle=A;ctx.fillText(S.family,cx,cy+u*.11+jit);
+  ctx.shadowBlur=0;ctx.globalAlpha=a*.5;ctx.fillStyle='#f1e4c4';const fr=Math.floor(k*12);for(let i=0;i<3;i++){if(hash(fr*3+i)>.55)ctx.fillRect(hash(fr*7+i)*W,0,Math.max(1,u*.0015),H)}
+  for(let i=0;i<40;i++){ctx.globalAlpha=a*.25;ctx.fillRect(hash(fr*40+i)*W,hash(fr*40+i+.5)*H,u*.003,u*.003)}
+  ctx.restore()}
+function paperStrip(x,y,w,h,col,seed){ctx.beginPath();const st=Math.max(8,w/22);ctx.moveTo(x,y+hash(seed)*h*.08);
+  for(let px=x;px<=x+w;px+=st)ctx.lineTo(px,y+hash(seed+px)*h*.1);for(let px=x+w;px>=x;px-=st)ctx.lineTo(px,y+h-hash(seed+px*1.3)*h*.1);ctx.closePath();ctx.fillStyle=col;ctx.fill()}
+function cardPaper(k,a){
+  const u=Math.min(W,H),A=S.accent||'#ee4266',cx=W/2,cy=H/2,mx=W*.78;
+  const back=x=>{x=clamp(x);const c1=1.8,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+  ctx.save();ctx.direction='rtl';ctx.textAlign='center';ctx.textBaseline='middle';
+  const put=(txt,size,y,rot,col,t0,seed,ink)=>{if(!txt)return;const p=back((k-t0)/.6);if(p<=0)return;font(700,size,'"Amatic SC",Heebo,sans-serif',txt,mx);const tw=ctx.measureText(txt).width,h=size*1.15,w=tw+size*.9;
+    ctx.save();ctx.globalAlpha=a*clamp((k-t0)*4);ctx.translate(cx,y-(1-p)*u*.35);ctx.rotate(rot);ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=u*.015;ctx.shadowOffsetY=u*.006;
+    paperStrip(-w/2,-h/2,w,h,col,seed);ctx.shadowColor='transparent';ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillRect(w/2-size*.5,-h/2-size*.12,size*.7,size*.24);ctx.fillRect(-w/2-size*.2,h/2-size*.14,size*.7,size*.24);
+    ctx.fillStyle=ink;ctx.fillText(txt,0,size*.06);ctx.restore()};
+  put(S.sub,u*.06,cy-u*.21,.05,'#fffdf5',.15,3,'#333');
+  put(S.title,u*.16,cy-u*.03,-.03,'#ffd23f',.4,7,'#1d1d1d');
+  put(S.family,u*.09,cy+u*.15,.035,A,.85,11,'#fff');
+  ctx.restore()}
+function cardMin(k,a){
+  const u=Math.min(W,H),A=S.accent||'#111',cx=W/2,cy=H/2,mx=W*.82,ink=cardLight?'#141414':'#ffffff',sub=cardLight?'#6b6b6b':'rgba(255,255,255,.8)';
+  ctx.save();ctx.direction='rtl';ctx.textAlign='center';ctx.textBaseline='alphabetic';
+  const reveal=(txt,w,size,fam,y,t0,col)=>{const p=eOut((k-t0)/.9);if(p<=0)return;const sz=font(w,size,fam,txt,mx);ctx.save();ctx.beginPath();ctx.rect(0,y-sz*1.05,W,sz*1.3);ctx.clip();ctx.globalAlpha=a;ctx.fillStyle=col;ctx.fillText(txt,cx,y+(1-p)*sz*1.2);ctx.restore()};
+  ctx.globalAlpha=a;setLS(u*.014);reveal(S.sub,500,u*.03,'Heebo,sans-serif',cy-u*.13,.15,sub);setLS(-u*.003);
+  reveal(S.title,900,u*.15,'Heebo,sans-serif',cy+u*.03,.35,ink);setLS(0);
+  const lw=u*.5*eOut((k-.9)/.8);ctx.globalAlpha=a;ctx.fillStyle=A;ctx.fillRect(cx-lw/2,cy+u*.065,lw,u*.006);
+  reveal(S.family,400,u*.05,'Heebo,sans-serif',cy+u*.15,1.1,ink);
+  ctx.restore()}
 function cardModern(k,alpha){
   const u=Math.min(W,H),A=S.accent||'#2f7de1',x0=W*(S.format==='tall'?.9:.88),cy=H*.5,mx=W*(S.format==='tall'?.8:.7);
   ctx.save();ctx.direction='rtl';ctx.textAlign='right';ctx.textBaseline='middle';ctx.shadowColor='rgba(0,0,0,.5)';
@@ -804,6 +1019,13 @@ function cardPlay(k,alpha){
 }
 function cardBg(a){
   const A=S.accent||'#d6b062',u=Math.min(W,H);ctx.save();ctx.globalAlpha=a;
+  if(S.style==='minimal'){ctx.fillStyle='#f0ede6';ctx.fillRect(0,0,W,H);ctx.fillStyle=A;ctx.fillRect(W*.06,H*.08,u*.004,H*.84);if(a>.5)cardLight=true;ctx.restore();return}
+  if(S.style==='paper'){ctx.fillStyle='#e4d3b1';ctx.fillRect(0,0,W,H);ctx.fillStyle='rgba(120,90,50,.08)';for(let i=0;i<220;i++)ctx.fillRect(hash(i)*W,hash(i+.3)*H,u*.004,u*.004);
+    ['#5e60ce','#3bceac','#ff8a1f'].forEach((c,i)=>{ctx.save();ctx.globalAlpha=a*.85;ctx.translate(W*(i===0?.1:i===1?.88:.16),H*(i===0?.2:i===1?.78:.82));ctx.rotate(.3*(i-1));paperStrip(-u*.12,-u*.05,u*.24,u*.1,c,20+i);ctx.restore()});ctx.restore();return}
+  if(S.style==='neon'){ctx.fillStyle='#07060d';ctx.fillRect(0,0,W,H);ctx.strokeStyle='rgba(120,90,255,.12)';ctx.lineWidth=1;for(let x=0;x<W;x+=u*.06){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=u*.06){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}ctx.restore();return}
+  if(S.style==='film'){ctx.fillStyle='#1d160c';ctx.fillRect(0,0,W,H);const g=ctx.createRadialGradient(W/2,H/2,u*.2,W/2,H/2,Math.max(W,H)*.7);g.addColorStop(0,'rgba(120,85,40,.5)');g.addColorStop(1,'rgba(0,0,0,.6)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.restore();return}
+  if(S.style==='type'){ctx.fillStyle='#111214';ctx.fillRect(0,0,W,H);ctx.fillStyle='rgba(255,255,255,.025)';for(let y=0;y<H;y+=4)ctx.fillRect(0,y,W,1);ctx.restore();return}
+  if(S.style==='kinetic'){ctx.fillStyle='#121212';ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(W/2,H/2);ctx.rotate(-.18);ctx.fillStyle=A+'26';ctx.fillRect(-W,-u*.05,W*2,u*.1);ctx.fillRect(-W,u*.22,W*2,u*.03);ctx.restore();ctx.restore();return}
   if(S.style==='play'){const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,A);g.addColorStop(1,'#5e60ce');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
     ctx.fillStyle='rgba(255,255,255,.08)';for(let i=0;i<14;i++){ctx.beginPath();ctx.arc((i*0.137%1)*W,(i*0.291%1)*H,u*(.05+.04*(i%3)),0,7);ctx.fill()}}
   else{ctx.fillStyle='#0b0806';ctx.fillRect(0,0,W,H);const g=ctx.createRadialGradient(W/2,H*.42,0,W/2,H/2,Math.max(W,H)*.75);g.addColorStop(0,A+'55');g.addColorStop(.55,A+'14');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
@@ -815,7 +1037,7 @@ function cardLogo(k,a){if(!logoImg||!logoImg.naturalWidth)return;const u=Math.mi
 function cardLines(txt,k,a){const L=String(txt||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6);if(!L.length)return;
   const u=Math.min(W,H),top=H/2+u*.2,avail=H-u*.07-top,lh=Math.min(u*.05,avail/L.length);
   ctx.save();ctx.direction='rtl';const md=S.style==='modern',lx=md?W*(S.format==='tall'?.9:.88):W/2;ctx.textAlign=md?'right':'center';ctx.textBaseline='middle';ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=u*.015;
-  L.forEach((ln,i)=>{const e=eOut((k-1.8-i*.25)/.8);ctx.globalAlpha=a*e;heebo(i===0?600:400,lh*.72,ln,W*.84);ctx.fillStyle=i===0?(S.style==='play'?'#fff':S.accent||'#d6b062'):'rgba(255,250,240,.9)';ctx.fillText(ln,lx,top+lh*(i+.5)+(1-e)*u*.01)});ctx.restore()}
+  L.forEach((ln,i)=>{const e=eOut((k-1.8-i*.25)/.8);ctx.globalAlpha=a*e;heebo(i===0?600:400,lh*.72,ln,W*.84);ctx.fillStyle=i===0?(S.style==='play'?'#fff':S.accent||'#d6b062'):(cardLight?'#333':S.style==='paper'?'#3a2a14':'rgba(255,250,240,.9)');ctx.fillText(ln,lx,top+lh*(i+.5)+(1-e)*u*.01)});ctx.restore()}
 function drawWatermark(t){if(!logoImg||!logoImg.naturalWidth)return;const T=total();
   if(S.logoHideCards&&(t<S.intro||t>T-S.outro))return;
   const u=Math.min(W,H),sz=u*(+S.logoSize||.11),r=logoImg.naturalWidth/logoImg.naturalHeight,w=r>=1?sz*Math.min(r,2.5):sz*r,h=r>=1?w/r:sz;
@@ -831,7 +1053,7 @@ function drawCredits(k){
   ctx.fillText(S.credits,S.style==='modern'?W*(S.format==='tall'?.9:.88):W/2,H/2+u*(S.style==='modern'?.24:.28));ctx.restore();
 }
 function frame(t){
-  const T=total();cardA=0;
+  const T=total();cardA=0;cardLight=false;
   ctx.save();ctx.filter='none';ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
   ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
   if(!segs.length){
@@ -879,7 +1101,7 @@ function drawTimeline(){
 }
 
 /* ---------- logo ---------- */
-let logoImg=null,cardA=0;
+let logoImg=null,cardA=0,cardLight=false;
 function setLogo(url){logoImg=null;const pv=$('#logoPrev');pv.textContent=url?'':'אין לוגו';$('#logoDel').hidden=!url;$('#logoOpts').hidden=!url;
   if(!url)return;const im=new Image();im.onload=()=>{logoImg=im};im.src=url;const t=document.createElement('img');t.src=url;t.alt='הלוגו';pv.append(t)}
 $('#logoBtn').onclick=()=>$('#logoIn').click();
@@ -898,9 +1120,15 @@ const TPL=[
  {id:'trip',name:'טיול שנתי',desc:'שמח, צבעוני וקופצני',bg:'linear-gradient(135deg,#ff8a1f,#ffd23f)',set:{openCard:true,openDetails:'שכבת ח׳\nתשפ״ז',closeCard:true,closeDetails:'',title:'הטיול השנתי',sub:'שכבת ח׳',family:'תשפ״ז',credits:'',style:'play',accent:'#ff8a1f',look:'bright',every:4,trans:'mix',pulse:true}},
  {id:'graduation',name:'מסיבת סיום',desc:'חגיגי ויוקרתי, בזהב',bg:'linear-gradient(135deg,#6b4b1c,#120c05)',set:{openCard:true,openDetails:'בית הספר שלנו\nמחזור תשפ״ז',closeCard:true,closeDetails:'',title:'יוצאים לדרך',sub:'מסיבת סיום',family:'מחזור תשפ״ז',credits:'באהבה, צוות בית הספר',style:'classic',accent:'#d6b062',look:'gold',every:4,trans:'fade',pulse:false}},
  {id:'thanks',name:'תודה למורה',desc:'סרטון הוקרה רגוע',bg:'linear-gradient(135deg,#a44a5f,#2a0f17)',set:{openCard:false,openDetails:'',closeCard:true,closeDetails:'',title:'תודה לך',sub:'מכל התלמידים',family:'המורה האהובה',credits:'',style:'classic',accent:'#d6b062',look:'warm',every:8,trans:'fade',pulse:false}},
+ {id:'retro',name:'סיפור משפחתי',desc:'סרט ישן עם ספירה לאחור',bg:'linear-gradient(135deg,#6b4e26,#1d160c)',set:{openCard:true,openDetails:'',closeCard:true,closeDetails:'',title:'פעם, אצל סבא וסבתא',sub:'סרט משפחתי',family:'משפחת דהן',credits:'',style:'film',accent:'#e8b04a',look:'vintage',every:8,trans:'fade',pulse:false}},
+ {id:'birthday',name:'יום הולדת',desc:'גזרי נייר צבעוניים',bg:'linear-gradient(135deg,#e4d3b1,#ffd23f)',set:{openCard:true,openDetails:'',closeCard:true,closeDetails:'',title:'מזל טוב!',sub:'חוגגים 10',family:'נועה',credits:'',style:'paper',accent:'#ee4266',look:'bright',every:4,trans:'mix',pulse:true}},
+ {id:'yearend',name:'סיכום שנה',desc:'טיפוגרפיה קינטית וקצבית',bg:'linear-gradient(135deg,#121212,#ff8a1f)',set:{openCard:true,openDetails:'בית הספר שלנו',closeCard:true,closeDetails:'תודה לכל הצוות',title:'השנה שלנו',sub:'סיכום שנה',family:'כיתה ה׳ 1',credits:'',style:'kinetic',accent:'#ff8a1f',look:'bright',every:2,trans:'cut',pulse:true}},
+ {id:'purim',name:'מסיבת פורים',desc:'ניאון זוהר במסיבה',bg:'linear-gradient(135deg,#07060d,#5e2bff)',set:{openCard:true,openDetails:'',closeCard:true,closeDetails:'',title:'מסיבת פורים',sub:'שכבת ו׳',family:'ונהפוך הוא!',credits:'',style:'neon',accent:'#00e5ff',look:'cool',every:2,trans:'mix',pulse:true}},
+ {id:'news',name:'חדשות הכיתה',desc:'כתבה בסגנון מכונת כתיבה',bg:'linear-gradient(135deg,#111214,#3bceac)',set:{openCard:true,openDetails:'כתבים: תלמידי ו׳ 3',closeCard:true,closeDetails:'עורכת: המורה דנה',title:'מבזק חדשות',sub:'חדשות הכיתה',family:'גיליון מספר 1',credits:'',style:'type',accent:'#3bceac',look:'natural',every:8,trans:'fade',pulse:false}},
+ {id:'ceremony',name:'טקס בית ספרי',desc:'מינימלי, בהיר ומכובד',bg:'linear-gradient(135deg,#f0ede6,#c9c3b6)',set:{openCard:true,openDetails:'בית הספר שלנו\nתשפ״ז',closeCard:true,closeDetails:'',title:'טקס סיום השנה',sub:'בית הספר מתכבד להזמין',family:'שכבת ו׳',credits:'',style:'minimal',accent:'#1d1d1d',look:'natural',every:8,trans:'fade',pulse:false}},
  {id:'event',name:'חגיגה כיתתית',desc:'חג, יום הולדת או אירוע',bg:'linear-gradient(135deg,#e0457b,#5e60ce)',set:{openCard:false,openDetails:'',closeCard:true,closeDetails:'',title:'חגיגת חנוכה',sub:'כיתה ד׳ 2',family:'שמחים ביחד',credits:'',style:'play',accent:'#e0457b',look:'bright',every:4,trans:'mix',pulse:true}}];
 let tplPrev=null;
-function swatch(t){const d=document.createElement('div');d.className='sw';d.style.background=t.bg;d.textContent=t.set.title;return d}
+function swatch(t){const d=document.createElement('div');d.className='sw';d.style.background=`url(img/${t.id}.jpg) center/cover no-repeat, ${t.bg}`;d.setAttribute('role','img');d.setAttribute('aria-label',t.set.title);return d}
 function refreshControls(){
   document.querySelectorAll('input[data-k],textarea[data-k]').forEach(el=>{const k=el.dataset.k;if(el.type==='checkbox')el.checked=!!S[k];else el.value=S[k]});
   document.querySelectorAll('.chips[data-k]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v==String(S[g.dataset.k])))));
@@ -1013,6 +1241,7 @@ function loop(){
   $('#time').textContent=fmt(t)+' / '+fmt(total());
   if(!scrubbing){const sc=$('#scrub'),v=Math.round(t/Math.max(.01,total())*1000);if(+sc.value!==v){sc.value=v;sc.style.setProperty('--p',v/10+'%')}}
   $('#sCur').textContent=fmt(t);$('#sTot').textContent=fmt(total());
+  if(exporting&&!thumbShot&&t>Math.min(S.intro-1.5,4))thumbShot=snapThumb();
   if(exporting)$('#pbar i').style.width=(t/total()*100).toFixed(1)+'%';
   requestAnimationFrame(loop);
 }
@@ -1029,7 +1258,7 @@ async function exportVideo(){
   lastExt=mime.includes('mp4')?'mp4':'webm';
   const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:S.format==='wide'?14e6:12e6,audioBitsPerSecond:256000});
   const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-  let cancelled=false;
+  let cancelled=false;thumbShot=null;
   exporting=true;lock(true);status(`מקליט את הסרטון בזמן אמת (${fmt(total())}). כדאי להשאיר את החלון גלוי עד הסוף.`);
   const done=new Promise(r=>rec.onstop=r);
   stopRec=()=>{if(rec.state!=='inactive')rec.stop()};
@@ -1040,10 +1269,12 @@ async function exportVideo(){
   lastBlob=new Blob(chunks,{type:lastExt==='mp4'?'video/mp4':'video/webm'});
   const ov=$('#outV');ov.src=URL.createObjectURL(lastBlob);ov.hidden=false;
   const dl=await dlP;
+  try{if(SB&&me&&me.status==='approved')SB.rpc('sk_log',{p_type:'export'})}catch(e){}
+  if(SB&&me&&me.status==='approved'){$('#cloudBtn').hidden=false;$('#cloudBtn').textContent=isPro()?'שמירה בגלריה שלי':'שמירה בגלריה (למנויים)'}
   if(dl){$('#saveBtn').hidden=false;status(`הסרטון מוכן (${(lastBlob.size/1048576).toFixed(1)} MB, ${lastExt.toUpperCase()}). לוחצים על "שמירת הקובץ".`)}
   else status('הסרטון מוכן ומוצג למטה. השמירה זמינה כשפותחים את הדף ב-claude.ai.');
 }
-function lock(on){['#exp','#songBtn','#mediaBtn','#shuffle','#rearr','#play','#scrub','#jStart','#jBack','#jFwd'].forEach(s=>$(s).disabled=on);$('#pbar').hidden=!on;$('#cancel').hidden=!on;if(on){$('#saveBtn').hidden=true;$('#outV').hidden=true}}
+function lock(on){['#exp','#songBtn','#mediaBtn','#shuffle','#rearr','#play','#scrub','#jStart','#jBack','#jFwd'].forEach(s=>$(s).disabled=on);$('#pbar').hidden=!on;$('#cancel').hidden=!on;if(on){$('#saveBtn').hidden=true;$('#cloudBtn').hidden=true;$('#outV').hidden=true}}
 $('#saveBtn').addEventListener('click',async()=>{
   const dl=await dlP;if(!dl||!lastBlob)return;
   const name=(S.title+' - '+S.sub+' '+S.family).replace(/[\\/:*?"<>|]/g,'').trim()+'.'+lastExt;
@@ -1207,6 +1438,162 @@ function endSession(){if(gpSess&&GA.token){api('/sessions/'+gpSess.id,{method:'D
 acctUI();
 
 
+
+/* ---------- accounts (Supabase) ---------- */
+const SB=(CFG.accounts&&CFG.supabaseUrl&&CFG.supabaseKey&&window.supabase)?window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey,{auth:{flowType:'pkce',persistSession:true,detectSessionInUrl:true}}):null;
+let me=null,session=null,authReady=!SB,curProject=null,pendingCount=0;
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dShort=d=>d?new Date(d).toLocaleDateString('he-IL',{day:'numeric',month:'short',year:'2-digit'}):'';
+const G_SVG='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.1-4 1.1-3.1 0-5.7-2.1-6.6-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1c.9-2.8 3.5-4.9 6.6-4.9z"/></svg>';
+function login(){if(!SB)return;try{sessionStorage.setItem('skBack',location.hash||'#studio')}catch(e){}
+  SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}})}
+async function logout(){if(SB)await SB.auth.signOut();me=null;session=null;renderAcct();route()}
+function avatar(u){return u&&u.avatar_url?`<img src="${esc(u.avatar_url)}" alt="" referrerpolicy="no-referrer">`:`<span class="skav">${esc(((u&&(u.full_name||u.email))||'?').trim()[0]||'?')}</span>`}
+function renderAcct(){
+  document.querySelectorAll('[data-sk]').forEach(box=>{
+    box.textContent='';
+    if(!SB)return;
+    if(!session){const b=document.createElement('button');b.className='gbtn';b.innerHTML=G_SVG+'<span>התחברות עם Google</span>';b.onclick=login;box.append(b);return}
+    const u=me||{email:session.user.email,full_name:session.user.user_metadata?.full_name,avatar_url:session.user.user_metadata?.avatar_url};
+    const b=document.createElement('button');b.className='skuser';b.setAttribute('aria-haspopup','menu');
+    b.innerHTML=`<span>${esc((u.full_name||u.email||'').split(' ')[0])}</span>${me&&me.role==='admin'&&pendingCount?`<span class="bdg">${pendingCount}</span>`:''}${avatar(u)}`;
+    const m=document.createElement('div');m.className='skmenu';m.hidden=true;m.setAttribute('role','menu');
+    const ok=me&&me.status==='approved';
+    m.innerHTML=`<div class="em">${esc(u.email||'')}${me?' · '+({pending:'ממתין לאישור',approved:me.role==='admin'?'מנהל':'משתמש',blocked:'חסום'}[me.status]):''}</div>`+
+      (ok?`<a href="#studio">העורך</a>${isPro()?'<button data-a="vg">הגלריה שלי <span class="pro">מנוי</span></button>':''}<button data-a="pj">הפרויקטים שלי</button><button data-a="jc">הצטרפות לכיתה</button>`:'')+
+      (me&&me.role==='admin'&&ok?`<a href="#admin">ניהול${pendingCount?` <span class="bdg">${pendingCount}</span>`:''}</a>`:'')+`<button data-a="out">התנתקות</button>`;
+    m.addEventListener('click',e=>{const a=e.target.closest('[data-a]');m.hidden=true;if(!a)return;const k=a.dataset.a;if(k==='out')logout();if(k==='pj')openProjects();if(k==='vg')openGallery();if(k==='jc'){$('#jcMsg').textContent='את הקוד מקבלים מהמורה או ממנהל המערכת.';$('#jc').showModal()}});
+    b.onclick=e=>{e.stopPropagation();document.querySelectorAll('.skmenu').forEach(x=>{if(x!==m)x.hidden=true});m.hidden=!m.hidden};
+    box.append(b,m);
+  })}
+addEventListener('click',()=>document.querySelectorAll('.skmenu').forEach(x=>x.hidden=true));
+async function loadMe(){
+  if(!SB||!session){me=null;return}
+  const md=session.user.user_metadata||{};
+  const {data,error}=await SB.rpc('sk_touch',{p_name:md.full_name||md.name||null,p_avatar:md.avatar_url||md.picture||null});
+  if(error){me={status:'error',err:error.message};return}
+  me=data;
+  try{if(me.status==='approved'&&!sessionStorage.getItem('skLogged')){sessionStorage.setItem('skLogged','1');SB.rpc('sk_log',{p_type:'login'})}}catch(e){}
+  if(me.role==='admin'&&me.status==='approved'){const {count}=await SB.from('sk_profiles').select('id',{count:'exact',head:true}).eq('status','pending');pendingCount=count||0}
+}
+function gate(view){
+  const g=$('#gate');if(!SB||view==='home'){g.hidden=true;return}
+  const A=$('#gateA');A.textContent='';const btn=(t,f,cls)=>{const b=document.createElement(cls==='a'?'a':'button');b.className=cls==='g'?'gbtn':'lp-btn ghost';if(cls==='a'){b.href=f;b.className='lp-btn ghost'}else b.onclick=f;b.innerHTML=t;A.append(b)};
+  if(!authReady){g.hidden=false;$('#gateT').textContent='רגע…';$('#gateP').textContent='בודקים את החשבון.';return}
+  if(!session){g.hidden=false;$('#gateT').textContent='התחברות ל-StudioKeff';$('#gateP').textContent='כדי להשתמש בעורך מתחברים עם חשבון Google. משתמש חדש מקבל גישה אחרי אישור של מנהל המערכת.';btn(G_SVG+'<span>התחברות עם Google</span>',login,'g');btn('חזרה לדף הבית','#','a');return}
+  if(!me||me.status==='error'){g.hidden=false;$('#gateT').textContent='לא הצלחנו לטעון את החשבון';$('#gateP').textContent='כדאי לרענן את הדף. אם זה חוזר, פנו למנהל המערכת.'+(me&&me.err?' ('+me.err+')':'');btn('התנתקות',logout);return}
+  if(me.status==='pending'){g.hidden=false;$('#gateT').textContent='החשבון ממתין לאישור';$('#gateP').textContent=`נרשמת עם ${me.email}. מנהל המערכת יאשר את החשבון, ואז העורך ייפתח. אפשר לרענן את הדף מדי פעם.`;btn('רענון',()=>location.reload());btn('התנתקות',logout);return}
+  if(me.status==='blocked'){g.hidden=false;$('#gateT').textContent='הגישה לחשבון חסומה';$('#gateP').textContent='לפרטים פנו למנהל המערכת.';btn('התנתקות',logout);return}
+  if(view==='admin'&&me.role!=='admin'){location.replace('#studio');return}
+  g.hidden=true;
+}
+if(SB){
+  SB.auth.onAuthStateChange(async(ev,sess)=>{
+    const changed=(sess&&sess.user.id)!==(session&&session.user.id);session=sess;
+    if(changed||ev==='SIGNED_IN'||ev==='INITIAL_SESSION'){await loadMe();authReady=true;renderAcct();
+      if(ev==='SIGNED_IN'){let back='';try{back=sessionStorage.getItem('skBack')||'';sessionStorage.removeItem('skBack')}catch(e){}if(back&&location.hash!==back){location.hash=back;return}}
+      route()}
+  });
+}
+/* projects */
+async function openProjects(){if(!SB||!me)return;$('#pjMsg').textContent='';$('#pjName').value=curProject?curProject.title:(S.title||'');$('#pj').showModal();listProjects()}
+async function listProjects(){const L=$('#pjList');L.innerHTML='<p class="empty2">טוען…</p>';
+  const {data,error}=await SB.from('sk_projects').select('id,title,updated_at,data').order('updated_at',{ascending:false});
+  if(error){L.innerHTML=`<p class="empty2">שגיאה: ${esc(error.message)}</p>`;return}
+  if(!data.length){L.innerHTML='<p class="empty2">עוד אין פרויקטים שמורים.</p>';return}
+  L.textContent='';data.forEach(p=>{const d=document.createElement('div');d.className='pji';
+    d.innerHTML=`<b>${esc(p.title)}</b><small>${dShort(p.updated_at)}</small><div class="acts2"><button class="ok" data-o>פתיחה</button><button class="bad" data-d>מחיקה</button></div>`;
+    d.querySelector('[data-o]').onclick=()=>{Object.assign(S,p.data||{});curProject={id:p.id,title:p.title};persist();refreshControls();renderTpls();setLogo(S.logo);$('#pj').close();status(`נפתח הפרויקט "${p.title}". עכשיו מעלים את הסרטונים, התמונות והשיר.`)};
+    d.querySelector('[data-d]').onclick=async()=>{if(!confirm(`למחוק את "${p.title}"?`))return;await SB.from('sk_projects').delete().eq('id',p.id);if(curProject&&curProject.id===p.id)curProject=null;listProjects()};
+    L.append(d)})}
+$('#pjSave').onclick=async()=>{if(!SB||!me)return;const title=$('#pjName').value.trim()||S.title||'פרויקט ללא שם';const data=JSON.parse(JSON.stringify(S));
+  let r;if(curProject&&curProject.title===title)r=await SB.from('sk_projects').update({title,data,updated_at:new Date().toISOString()}).eq('id',curProject.id).select('id,title').single();
+  else r=await SB.from('sk_projects').insert({owner_id:me.id,title,data}).select('id,title').single();
+  if(r.error){$('#pjMsg').textContent='השמירה נכשלה: '+r.error.message;return}
+  curProject=r.data;SB.rpc('sk_log',{p_type:'project_save'});$('#pjMsg').textContent=`נשמר: "${title}".`;listProjects()};
+$('#jcGo').onclick=async()=>{const c=$('#jcCode').value.trim();if(!c||!SB)return;const {data,error}=await SB.rpc('sk_join_class',{p_code:c});
+  $('#jcMsg').textContent=error?(/not found/.test(error.message)?'הקוד לא נמצא. בודקים שוב את האותיות.':'ההצטרפות נכשלה: '+error.message):`הצטרפת לכיתה "${data}".`};
+/* admin */
+let users=[],uFilter='all';
+document.querySelectorAll('#admin .tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#admin .tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));document.querySelectorAll('#admin [data-pane]').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.tab);if(b.dataset.tab==='classes')loadClasses();if(b.dataset.tab==='stats')loadStats();if(b.dataset.tab==='videos')renderVideos('#admVids',true)});
+$('#uf').onclick=e=>{const b=e.target.closest('button');if(!b)return;uFilter=b.dataset.v;$('#uf').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderUsers()};
+$('#uq').oninput=renderUsers;
+async function loadAdmin(){if(!SB||!me||me.role!=='admin')return;$('#admMsg').textContent='';
+  const {data,error}=await SB.from('sk_profiles').select('*').order('created_at',{ascending:false});
+  if(error){$('#admMsg').textContent='שגיאה בטעינת המשתמשים: '+error.message;return}
+  users=data;pendingCount=users.filter(u=>u.status==='pending').length;$('#pendBadge').textContent=pendingCount?`(${pendingCount})`:'';renderAcct();renderUsers()}
+function renderUsers(){const q=$('#uq').value.trim().toLowerCase(),B=$('#ub');B.textContent='';
+  const list=users.filter(u=>(uFilter==='all'||u.status===uFilter)&&(!q||(u.email||'').toLowerCase().includes(q)||(u.full_name||'').toLowerCase().includes(q)));
+  $('#uEmpty').hidden=list.length>0;
+  list.forEach(u=>{const tr=document.createElement('tr');const self=u.id===me.id;
+    tr.innerHTML=`<td><div class="who2">${avatar(u)}<div>${esc(u.full_name||'ללא שם')}<small>${esc(u.email)}</small></div></div></td>
+<td><span class="st ${u.status}">${{pending:'ממתין',approved:'מאושר',blocked:'חסום'}[u.status]}</span></td>
+<td>${u.role==='admin'?'<span class="st admin">מנהל</span>':(u.plan==='pro'?'<span class="pro">מנוי</span>':'משתמש')}</td><td>${dShort(u.created_at)}</td><td>${dShort(u.last_seen_at)}</td>
+<td><div class="acts2">${self?'<small style="color:var(--mute)">זה אתה</small>':`${u.status!=='approved'?'<button class="ok" data-x="approve">אישור</button>':''}${u.status!=='blocked'?'<button class="bad" data-x="block">חסימה</button>':''}${u.role!=='admin'?`<button data-x="plan">${u.plan==='pro'?'ביטול מנוי':'הפוך למנוי'}</button>`:''}<button data-x="role">${u.role==='admin'?'הפוך למשתמש':'הפוך למנהל'}</button><button class="bad" data-x="del">מחיקה</button>`}</div></td>`;
+    tr.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>userAct(u,b.dataset.x));B.append(tr)})}
+async function userAct(u,x){let r;
+  if(x==='approve')r=await SB.from('sk_profiles').update({status:'approved'}).eq('id',u.id);
+  if(x==='block'){if(!confirm(`לחסום את ${u.email}?`))return;r=await SB.from('sk_profiles').update({status:'blocked'}).eq('id',u.id)}
+  if(x==='role'){const nr=u.role==='admin'?'user':'admin';if(!confirm(nr==='admin'?`לתת ל-${u.email} הרשאות מנהל?`:`להוריד מ-${u.email} הרשאות מנהל?`))return;r=await SB.from('sk_profiles').update({role:nr}).eq('id',u.id)}
+  if(x==='plan')r=await SB.from('sk_profiles').update({plan:u.plan==='pro'?'free':'pro'}).eq('id',u.id);
+  if(x==='del'){if(!confirm(`למחוק את ${u.email} מהמערכת? הפרויקטים שלו יימחקו. אם יתחבר שוב, יחזור כממתין לאישור.`))return;r=await SB.from('sk_profiles').delete().eq('id',u.id)}
+  if(r&&r.error){$('#admMsg').textContent='הפעולה נכשלה: '+r.error.message;return}loadAdmin()}
+function code6(){const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';const v=crypto.getRandomValues(new Uint32Array(6));for(const n of v)s+=a[n%a.length];return s}
+$('#cAdd').onclick=async()=>{const n=$('#cName').value.trim();if(!n)return;let r;for(let i=0;i<3;i++){r=await SB.from('sk_classes').insert({name:n,join_code:code6(),created_by:me.id});if(!r.error||!/duplicate/.test(r.error.message))break}
+  if(r.error){$('#admMsg').textContent='יצירת הכיתה נכשלה: '+r.error.message;return}$('#cName').value='';loadClasses()};
+async function loadClasses(){const L=$('#cList');L.innerHTML='<p class="empty2">טוען…</p>';
+  const {data,error}=await SB.from('sk_classes').select('id,name,join_code,created_at,sk_class_members(user_id,joined_at,sk_profiles(full_name,email))').order('created_at',{ascending:false});
+  if(error){L.innerHTML=`<p class="empty2">שגיאה: ${esc(error.message)}</p>`;return}
+  if(!data.length){L.innerHTML='<p class="empty2">עוד אין כיתות. יוצרים כיתה ושולחים לתלמידים את הקוד.</p>';return}
+  L.textContent='';data.forEach(c=>{const d=document.createElement('div');d.className='clsi';const ms=c.sk_class_members||[];
+    d.innerHTML=`<div class="top"><b style="font-size:18px">${esc(c.name)}</b><span class="code">${esc(c.join_code)}</span><small style="color:var(--mute)">${ms.length} משתתפים · נוצרה ${dShort(c.created_at)}</small><span style="flex:1"></span><div class="acts2"><button data-cp>העתקת קוד</button><button class="bad" data-del>מחיקת כיתה</button></div></div>
+<div class="mem">${ms.map(m=>`<span>${esc(m.sk_profiles?.full_name||m.sk_profiles?.email||'משתמש')}<button data-rm="${esc(m.user_id)}" aria-label="הסרה מהכיתה">✕</button></span>`).join('')||'<small style="color:var(--mute)">עוד אין משתתפים</small>'}</div>`;
+    d.querySelector('[data-cp]').onclick=e=>{navigator.clipboard.writeText(c.join_code).then(()=>e.target.textContent='הועתק').catch(()=>{})};
+    d.querySelector('[data-del]').onclick=async()=>{if(!confirm(`למחוק את הכיתה "${c.name}"?`))return;await SB.from('sk_classes').delete().eq('id',c.id);loadClasses()};
+    d.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{await SB.from('sk_class_members').delete().eq('class_id',c.id).eq('user_id',b.dataset.rm);loadClasses()});
+    L.append(d)})}
+async function loadStats(){
+  const since=new Date(Date.now()-14*864e5);since.setHours(0,0,0,0);
+  const [pr,ev,pj,cl]=await Promise.all([SB.from('sk_profiles').select('status,created_at'),SB.from('sk_events').select('type,created_at').gte('created_at',new Date(Date.now()-30*864e5).toISOString()),SB.from('sk_projects').select('id',{count:'exact',head:true}),SB.from('sk_classes').select('id',{count:'exact',head:true})]);
+  if(pr.error||ev.error){$('#kpis').innerHTML=`<p class="empty2">שגיאה: ${esc((pr.error||ev.error).message)}</p>`;return}
+  const P=pr.data,E=ev.data,wk=Date.now()-7*864e5;
+  const k=[[P.length,'משתמשים'],[P.filter(u=>u.status==='pending').length,'ממתינים לאישור'],[P.filter(u=>u.status==='approved').length,'מאושרים'],[E.filter(e=>e.type==='export'&&+new Date(e.created_at)>wk).length,'סרטונים יוצאו השבוע'],[E.filter(e=>e.type==='login'&&+new Date(e.created_at)>wk).length,'כניסות השבוע'],[pj.count||0,'פרויקטים שמורים'],[cl.count||0,'כיתות']];
+  $('#kpis').innerHTML=k.map(([n,l])=>`<div class="kpi"><b>${n}</b><span>${l}</span></div>`).join('');
+  const days=[...Array(14)].map((_,i)=>{const d=new Date(since);d.setDate(d.getDate()+i);return d});
+  const key=d=>{const x=new Date(d);return x.getFullYear()+'-'+x.getMonth()+'-'+x.getDate()};
+  const bars=(el,rows)=>{const c=days.map(d=>rows.filter(r=>key(r.created_at)===key(d)).length),mx=Math.max(1,...c);
+    $(el).innerHTML=days.map((d,i)=>`<div><em>${c[i]||''}</em><i style="height:${c[i]/mx*100}%"></i><small>${d.getDate()}/${d.getMonth()+1}</small></div>`).join('')};
+  bars('#bSign',P);bars('#bExp',E.filter(e=>e.type==='export'));
+}
+
+
+/* ---------- subscriber gallery ---------- */
+const isPro=()=>!!(me&&me.status==='approved'&&(me.plan==='pro'||me.role==='admin'));
+let thumbShot=null;
+function snapThumb(){try{const c=document.createElement('canvas');c.width=320;c.height=Math.round(320*H/W);c.getContext('2d').drawImage(cv,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.7)}catch(e){return null}}
+async function openGallery(){$('#vgT').textContent='הגלריה שלי';$('#vgPlayer').hidden=true;$('#vgPlayer').textContent='';$('#vgal').showModal();renderVideos('#vgList',false)}
+async function renderVideos(sel,all){const L=$(sel);L.innerHTML='<p class="empty2">טוען…</p>';
+  let q=SB.from('sk_videos').select('*').order('created_at',{ascending:false});if(!all)q=q.eq('owner_id',me.id);
+  const {data,error}=await q;if(error){L.innerHTML=`<p class="empty2">שגיאה: ${esc(error.message)}</p>`;return}
+  if(!data.length){L.innerHTML=`<p class="empty2">${all?'עוד אין סרטונים בגלריה.':'עוד אין סרטונים בגלריה. אחרי ייצוא לוחצים "שמירה בגלריה שלי".'}</p>`;return}
+  L.textContent='';data.forEach(v=>{const d=document.createElement('div');d.className='vc';
+    d.innerHTML=`<button class="th" aria-label="ניגון ${esc(v.title)}"></button><div class="bd"><b>${esc(v.title)}</b><small>נוצר על ידי ${esc(v.creator_name||'')} · ${esc(v.creator_email||'')}</small><small>${dShort(v.created_at)}${v.size_bytes?' · '+(v.size_bytes/1048576).toFixed(1)+' MB':''}${v.duration_sec?' · '+fmt(v.duration_sec):''}</small></div><div class="acts2"><button data-dl>הורדה</button><button class="bad" data-del>מחיקה</button></div>`;
+    if(v.thumb&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v.thumb))d.querySelector('.th').style.backgroundImage=`url("${v.thumb}")`;
+    const url=async dl=>{const {data:u,error:e}=await SB.storage.from('sk-videos').createSignedUrl(v.path,3600,dl?{download:(v.title||'video')+'.'+(v.format||'mp4')}:undefined);if(e)throw e;return u.signedUrl};
+    d.querySelector('.th').onclick=async()=>{try{const u=await url(false);const P=all?null:$('#vgPlayer');
+      if(P){P.hidden=false;P.innerHTML='';const vd=document.createElement('video');vd.controls=true;vd.autoplay=true;vd.src=u;const cap=document.createElement('p');cap.className='info';cap.textContent=`${v.title} · נוצר על ידי ${v.creator_name||''} (${v.creator_email||''})`;P.append(vd,cap);P.scrollIntoView({behavior:'smooth'})}else window.open(u,'_blank','noopener')}catch(e){alert('לא הצלחתי לפתוח את הסרטון: '+(e.message||e))}};
+    d.querySelector('[data-dl]').onclick=async()=>{try{location.href=await url(true)}catch(e){alert('ההורדה נכשלה: '+(e.message||e))}};
+    d.querySelector('[data-del]').onclick=async()=>{if(!confirm(`למחוק את "${v.title}" מהגלריה?`))return;await SB.storage.from('sk-videos').remove([v.path]);await SB.from('sk_videos').delete().eq('id',v.id);renderVideos(sel,all)};
+    L.append(d)})}
+$('#cloudBtn').onclick=async()=>{if(!SB||!lastBlob)return;if(!isPro()){status('שמירה בגלריה זמינה למנויים בלבד. לפרטים פנו למנהל המערכת.');return}
+  const b=$('#cloudBtn');b.disabled=true;const title=(S.title||'סרטון').trim();const path=`${me.id}/${Date.now()}.${lastExt}`;
+  status(`מעלה לגלריה (${(lastBlob.size/1048576).toFixed(1)} MB)…`);
+  const up=await SB.storage.from('sk-videos').upload(path,lastBlob,{contentType:lastExt==='mp4'?'video/mp4':'video/webm',upsert:false});
+  if(up.error){b.disabled=false;status('ההעלאה נכשלה: '+up.error.message+(/size|large|413/i.test(up.error.message)?' (הקובץ גדול מהמותר בשרת)':''));return}
+  const ins=await SB.from('sk_videos').insert({owner_id:me.id,title,path,size_bytes:lastBlob.size,duration_sec:Math.round(total()),format:lastExt,thumb:thumbShot});
+  b.disabled=false;if(ins.error){status('השמירה נכשלה: '+ins.error.message);return}
+  b.hidden=true;status(`נשמר בגלריה שלך: "${title}". פותחים מהתפריט: הגלריה שלי.`)};
+
 /* ---------- cookies + PWA ---------- */
 function showCk(){$('#ck').hidden=false}
 if(!consent())showCk();
@@ -1243,6 +1630,15 @@ if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('
  setInterval(()=>steps.forEach(st=>{if(st.classList.contains('closed'))sum(st)}),1500);
  steps.forEach(sum);}
 
+
+/* ---------- site theme ---------- */
+{const moon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+ const sun=document.querySelector('[data-themetog]')?.innerHTML||'';
+ const apply=v=>{document.documentElement.dataset.site=v;document.querySelectorAll('[data-themetog]').forEach(b=>{b.innerHTML=v==='light'?moon:sun;b.setAttribute('aria-label',v==='light'?'מעבר לרקע כהה':'מעבר לרקע בהיר')});
+   document.querySelector('meta[name=theme-color]')?.setAttribute('content',v==='light'?'#fbf7f0':'#0f0b08')};
+ let v='dark';try{v=localStorage.getItem('skSite')||'dark'}catch(e){}apply(v);
+ document.querySelectorAll('[data-themetog]').forEach(b=>b.addEventListener('click',()=>{v=v==='light'?'dark':'light';apply(v);try{localStorage.setItem('skSite',v)}catch(e){}}));}
+
 /* ---------- wiring ---------- */
 $('#songBtn').onclick=()=>$('#songIn').click();
 $('#mediaBtn').onclick=()=>$('#mediaIn').click();
@@ -1271,10 +1667,10 @@ addEventListener('keydown',e=>{if(syncing)return;if(e.code==='Space'&&!/INPUT|BU
 new ResizeObserver(drawTimeline).observe(tl);
 
 let started=false;
-function route(){if(location.hash.startsWith('#tpl-')){const id=location.hash.slice(5);location.replace('#studio');applyTpl(id,true);route();return}const st=location.hash==='#studio';$('#home').hidden=st;$('#studio').hidden=!st;if(location.hash==='#how')document.getElementById('how').scrollIntoView();else scrollTo(0,0);if(st){drawTimeline();if(!started){started=true;play()}}else pause()}
+function route(){if(location.hash==='#admin'){$('#home').hidden=true;$('#studio').hidden=true;$('#admin').hidden=false;gate('admin');if(me&&me.role==='admin'&&me.status==='approved')loadAdmin();scrollTo(0,0);return}$('#admin').hidden=true;if(location.hash.startsWith('#tpl-')){const id=location.hash.slice(5);location.replace('#studio');applyTpl(id,true);route();return}const st=location.hash==='#studio';$('#home').hidden=st;$('#studio').hidden=!st;gate(st?'studio':'home');if(location.hash==='#how')document.getElementById('how').scrollIntoView();else scrollTo(0,0);if(st){drawTimeline();if(!started){started=true;play()}}else pause()}
 addEventListener('hashchange',route);
 bindControls();setFormat();arrange();lyrInfo();renderTpls();setLogo(S.logo);
-(document.fonts?document.fonts.load('900 40px "Frank Ruhl Libre"').then(()=>document.fonts.load('700 40px Heebo')):Promise.resolve()).finally(()=>{requestAnimationFrame(loop);route()});
+(document.fonts?document.fonts.load('900 40px "Frank Ruhl Libre"').then(()=>document.fonts.load('700 40px Heebo')):Promise.resolve()).then(()=>Promise.all([document.fonts.load('700 40px "Amatic SC"'),document.fonts.load('40px "Secular One"'),document.fonts.load('900 40px Heebo')]).catch(()=>{})).finally(()=>{requestAnimationFrame(loop);route()});
 }
 </script>
 </body>
