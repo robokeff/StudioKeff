@@ -1,6 +1,6 @@
 // StudioKeff service worker — network first for the app, cache for offline use
-const V='sk-v9';
-const SHELL=['./','./index.html','./config.js','./manifest.webmanifest','./privacy.html','./icons/favicon.svg','./icons/icon-192.png','./icons/icon-512.png','./studiokeff-logo.svg'];
+const V='sk-v10';
+const SHELL=['./','./index.html','./config.js','./manifest.webmanifest','./privacy.html','./terms.html','./accessibility.html','./icons/favicon.svg','./icons/icon-192.png','./icons/icon-512.png','./studiokeff-logo.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
