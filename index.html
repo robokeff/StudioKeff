@@ -215,6 +215,10 @@ input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-rad
 .flink{background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;padding:0;min-height:32px}
 .inst{display:inline-flex;align-items:center;gap:8px}
 .musiclinks{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px}.musiclinks a{color:var(--gold)}
+.logoRow{display:flex;gap:10px;align-items:center}
+.logoPrev{width:64px;height:64px;border-radius:12px;border:1px dashed var(--line);display:grid;place-items:center;background:repeating-conic-gradient(#2a2118 0 25%,#1a140e 0 50%) 0 0/14px 14px;overflow:hidden;flex:none;color:var(--mute);font-size:12px}
+.logoPrev img{max-width:100%;max-height:100%}
+.sub2{border-top:1px dashed var(--line);padding-top:10px;display:grid;gap:8px}
 [hidden]{display:none!important}
 .mon{border:1px solid #2e2316}
 </style>
@@ -313,14 +317,33 @@ input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-rad
       <div class="row" style="flex-wrap:nowrap"><div class="chips" data-k="style"><button data-v="classic">קלאסי</button><button data-v="modern">מודרני</button><button data-v="play">שמח</button></div><input type="color" data-k="accent" aria-label="צבע הדגשה" title="צבע הדגשה" style="flex:none"></div>
     </div>
     <div class="step">
-      <h2><i>4</i>כתוביות ומילים</h2>
+      <h2><i>4</i>לוגו ודפי פתיחה וסיום</h2>
+      <div class="logoRow"><div class="logoPrev" id="logoPrev">אין לוגו</div>
+        <div class="src" style="flex:1"><button class="btn" id="logoBtn">העלאת לוגו</button><button class="btn" id="logoDel" hidden>הסרה</button></div></div>
+      <div id="logoOpts" hidden style="display:grid;gap:8px">
+        <div class="lbl">מיקום הלוגו</div>
+        <div class="chips" data-k="logoPos"><button data-v="tr">ימין למעלה</button><button data-v="tl">שמאל למעלה</button><button data-v="br">ימין למטה</button><button data-v="bl">שמאל למטה</button></div>
+        <div class="row"><label class="f"><span>גודל</span><input type="range" min="0.05" max="0.25" step="0.01" data-k="logoSize"></label><label class="f"><span>שקיפות</span><input type="range" min="0.2" max="1" step="0.05" data-k="logoOp"></label></div>
+        <label class="tog"><input type="checkbox" data-k="logoHideCards">להסתיר את הלוגו הקטן בפתיח ובסיום</label>
+      </div>
+      <div class="sub2">
+        <label class="tog"><input type="checkbox" data-k="openCard">דף פתיחה מעוצב (רקע משלו, לוגו ופרטים)</label>
+        <textarea data-k="openDetails" id="openTa" placeholder="שורה לכל פרט, למשל:&#10;בית ספר הדר&#10;כיתה ו׳ 2&#10;מרץ 2027" style="min-height:84px"></textarea>
+      </div>
+      <div class="sub2">
+        <label class="tog"><input type="checkbox" data-k="closeCard">דף סיום מעוצב (קרדיטים ותודות)</label>
+        <textarea data-k="closeDetails" id="closeTa" placeholder="שורה לכל פרט, למשל:&#10;הוכן על ידי: נועה, איתי ודניאל&#10;מנחה: המורה רחל&#10;תודה מיוחדת להורים" style="min-height:84px"></textarea>
+      </div>
+    </div>
+    <div class="step">
+      <h2><i>5</i>כתוביות ומילים</h2>
       <textarea data-k="lyrics" placeholder="שורה לכל משפט: מילות השיר, או הסברים על הפרויקט"></textarea>
       <div class="src"><button class="btn" id="lyrSync">סנכרון בהקשה</button><button class="btn" id="lyrReset">איפוס תזמון</button></div>
       <label class="tog"><input type="checkbox" data-k="showLyr">הצגת הכתוביות בסרטון</label>
       <p class="info" id="lyrInfo">לוחצים "סנכרון בהקשה", השיר מתחיל, ובכל פעם ששורה מתחילה לוחצים שוב (או Enter).</p>
     </div>
     <div class="step">
-      <h2><i>5</i>סגנון</h2>
+      <h2><i>6</i>סגנון</h2>
       <div class="lbl">מראה</div>
       <div class="chips" data-k="look"><button data-v="warm">חם קולנועי</button><button data-v="gold">שעת זהב</button><button data-v="natural">טבעי</button><button data-v="bright">צבעוני</button><button data-v="cool">טכנולוגי</button><button data-v="bw">שחור לבן</button></div>
       <div class="lbl">פורמט</div>
@@ -338,7 +361,7 @@ input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-rad
       </div>
     </div>
     <div class="step">
-      <h2><i>6</i>ייצוא</h2>
+      <h2><i>7</i>ייצוא</h2>
       <button class="btn gold" id="exp">יצירת הסרטון הסופי</button>
       <div class="bar" hidden id="pbar"><i></i></div>
       <p class="info" id="status"></p>
@@ -389,6 +412,7 @@ input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-rad
 <div class="body" style="padding:0 20px 20px"><p class="info" style="font-size:16px">בספארי לוחצים על כפתור השיתוף (ריבוע עם חץ למעלה), ובוחרים "הוספה למסך הבית". האפליקציה תופיע עם האייקון של StudioKeff.</p></div></dialog>
 <div class="drop">שחרר כאן להוספה</div>
 <input type="file" id="songIn" accept="audio/*,video/*" hidden>
+<input type="file" id="logoIn" accept="image/*" hidden>
 <input type="file" id="mediaIn" accept="video/*,image/*" multiple hidden>
 
 <script>
@@ -404,7 +428,7 @@ const LOOKS={
   bw:{f:'grayscale(1) contrast(1.18) brightness(1.04)',tint:null},
   bright:{f:'brightness(1.06) contrast(1.08) saturate(1.3)',tint:null},
   cool:{f:'contrast(1.12) saturate(1.08) brightness(1.02) hue-rotate(-6deg)',tint:'rgba(40,140,255,0.10)'}};
-const S={style:'classic',accent:'#d6b062',credits:'',pulse:true,lyrics:'',lyrT:[],showLyr:true,title:'אל תיפול',sub:'קאבר',family:'משפחת דהן',format:'wide',look:'warm',every:4,trans:'mix',letterbox:true,smart:true,intro:6,outro:6};
+const S={logo:'',logoPos:'tr',logoSize:.11,logoOp:.9,logoHideCards:true,openCard:false,openDetails:'',closeCard:false,closeDetails:'',style:'classic',accent:'#d6b062',credits:'',pulse:true,lyrics:'',lyrT:[],showLyr:true,title:'אל תיפול',sub:'קאבר',family:'משפחת דהן',format:'wide',look:'warm',every:4,trans:'mix',letterbox:true,smart:true,intro:6,outro:6};
 try{Object.assign(S,JSON.parse(localStorage.getItem('coverStudio')||'{}'))}catch(e){}
 const consent=()=>{try{return localStorage.getItem('skConsent')}catch(e){return null}};
 const persist=()=>{try{if(consent()==='all')localStorage.setItem('coverStudio',JSON.stringify(S))}catch(e){}};
@@ -623,14 +647,36 @@ function cardPlay(k,alpha){
   ctx.save();ctx.translate(cx,cy+u*.13);ctx.scale(s3,s3);ctx.fillStyle=A;ctx.beginPath();ctx.roundRect?ctx.roundRect(-fw/2-u*.035,-ph/2,fw+u*.07,ph,ph/2):ctx.rect(-fw/2-u*.035,-ph/2,fw+u*.07,ph);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(S.family,0,u*.004);ctx.restore();
   ctx.restore();
 }
+function cardBg(a){
+  const A=S.accent||'#d6b062',u=Math.min(W,H);ctx.save();ctx.globalAlpha=a;
+  if(S.style==='play'){const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,A);g.addColorStop(1,'#5e60ce');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='rgba(255,255,255,.08)';for(let i=0;i<14;i++){ctx.beginPath();ctx.arc((i*0.137%1)*W,(i*0.291%1)*H,u*(.05+.04*(i%3)),0,7);ctx.fill()}}
+  else{ctx.fillStyle='#0b0806';ctx.fillRect(0,0,W,H);const g=ctx.createRadialGradient(W/2,H*.42,0,W/2,H/2,Math.max(W,H)*.75);g.addColorStop(0,A+'55');g.addColorStop(.55,A+'14');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    if(S.style==='modern'){ctx.fillStyle=A+'22';for(let i=-2;i<8;i++){ctx.save();ctx.translate(W*(i/6),0);ctx.rotate(.35);ctx.fillRect(0,-H,u*.012,H*3);ctx.restore()}}
+    else{ctx.strokeStyle=A+'88';ctx.lineWidth=Math.max(1,u*.002);const m=u*.05,bh=S.letterbox&&S.format==='wide'?(H-W/2.39)/2:0;ctx.strokeRect(m,m+bh,W-2*m,H-2*m-2*bh);ctx.strokeRect(m+u*.01,m+bh+u*.01,W-2*m-u*.02,H-2*m-2*bh-u*.02)}}
+  ctx.restore()}
+function cardLogo(k,a){if(!logoImg||!logoImg.naturalWidth)return;const u=Math.min(W,H),e=eOut((k-.05)/.8),sz=u*.12,r=logoImg.naturalWidth/logoImg.naturalHeight;
+  const w=r>=1?sz*Math.min(r,2.2):sz*r,h=r>=1?w/r:sz;ctx.save();ctx.globalAlpha=a*e;ctx.drawImage(logoImg,W/2-w/2,H/2-u*.34-h/2+(1-e)*u*.02,w,h);ctx.restore()}
+function cardLines(txt,k,a){const L=String(txt||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6);if(!L.length)return;
+  const u=Math.min(W,H),top=H/2+u*.2,avail=H-u*.07-top,lh=Math.min(u*.05,avail/L.length);
+  ctx.save();ctx.direction='rtl';const md=S.style==='modern',lx=md?W*(S.format==='tall'?.9:.88):W/2;ctx.textAlign=md?'right':'center';ctx.textBaseline='middle';ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=u*.015;
+  L.forEach((ln,i)=>{const e=eOut((k-1.8-i*.25)/.8);ctx.globalAlpha=a*e;heebo(i===0?600:400,lh*.72,ln,W*.84);ctx.fillStyle=i===0?(S.style==='play'?'#fff':S.accent||'#d6b062'):'rgba(255,250,240,.9)';ctx.fillText(ln,lx,top+lh*(i+.5)+(1-e)*u*.01)});ctx.restore()}
+function drawWatermark(t){if(!logoImg||!logoImg.naturalWidth)return;const T=total();
+  if(S.logoHideCards&&(t<S.intro||t>T-S.outro))return;
+  const u=Math.min(W,H),sz=u*(+S.logoSize||.11),r=logoImg.naturalWidth/logoImg.naturalHeight,w=r>=1?sz*Math.min(r,2.5):sz*r,h=r>=1?w/r:sz;
+  const m=u*.035,bh=S.letterbox&&S.format==='wide'?(H-W/2.39)/2*(1-cardA):0,p=S.logoPos||'tr';
+  const x=p[1]==='r'?W-m-w:m,y=p[0]==='t'?bh+m:H-bh-m-h;
+  const fade=clamp(Math.min((t-(S.logoHideCards?S.intro:0))/.6,1));
+  ctx.save();ctx.globalAlpha=(+S.logoOp||.9)*fade;ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=u*.01;ctx.drawImage(logoImg,x,y,w,h);ctx.restore()}
 function drawCredits(k){
+  if(S.closeCard)return;
   if(!S.credits)return;const u=Math.min(W,H),a=eOut((k-2.3)/1);if(a<=0)return;
   ctx.save();ctx.globalAlpha=a;ctx.direction='rtl';ctx.textAlign=S.style==='modern'?'right':'center';ctx.textBaseline='middle';
   heebo(400,u*.032,S.credits,W*.84);ctx.fillStyle='rgba(255,250,240,.9)';ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=u*.02;
   ctx.fillText(S.credits,S.style==='modern'?W*(S.format==='tall'?.9:.88):W/2,H/2+u*(S.style==='modern'?.24:.28));ctx.restore();
 }
 function frame(t){
-  const T=total();
+  const T=total();cardA=0;
   ctx.save();ctx.filter='none';ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
   ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
   if(!segs.length){
@@ -647,13 +693,15 @@ function frame(t){
   }
   const v=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.hypot(W,H)*.55);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.55)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
   if(t<S.intro){
-    const ov=t<S.intro-1.2?.5:.5*clamp((S.intro-t)/1.2);ctx.fillStyle=`rgba(8,5,2,${ov})`;ctx.fillRect(0,0,W,H);
-    card(t,t>S.intro-.9?clamp((S.intro-t)/.9):1);
+    const ov=t<S.intro-1.2?.5:.5*clamp((S.intro-t)/1.2),ta=t>S.intro-.9?clamp((S.intro-t)/.9):1;
+    if(S.openCard){cardA=t<S.intro-1?1:clamp((S.intro-t)/1);cardBg(cardA);cardLogo(t,ta)}else{ctx.fillStyle=`rgba(8,5,2,${ov})`;ctx.fillRect(0,0,W,H)}
+    const sh=S.openCard&&S.openDetails.trim()?Math.min(W,H)*.07:0;ctx.save();ctx.translate(0,-sh);card(t,ta);ctx.restore();if(S.openCard)cardLines(S.openDetails,t,ta);
   }
   const os=T-S.outro;
-  if(T>S.intro+S.outro&&t>os){const k=t-os;ctx.fillStyle=`rgba(8,5,2,${.6*ease(k/1.2)})`;ctx.fillRect(0,0,W,H);card(k-.3,1);drawCredits(k-.3)}
-  if(S.letterbox&&S.format==='wide'){const bh=(H-W/2.39)/2;ctx.fillStyle='#000';ctx.fillRect(0,0,W,bh);ctx.fillRect(0,H-bh,W,bh)}
+  if(T>S.intro+S.outro&&t>os){const k=t-os,cl=[S.credits,S.closeDetails].filter(Boolean).join('\n');if(S.closeCard){cardA=ease(k/1);cardBg(cardA);cardLogo(k-.3,1)}else{ctx.fillStyle=`rgba(8,5,2,${.6*ease(k/1.2)})`;ctx.fillRect(0,0,W,H)}const sh=S.closeCard&&cl.trim()?Math.min(W,H)*.07:0;ctx.save();ctx.translate(0,-sh);card(k-.3,1);ctx.restore();if(S.closeCard)cardLines(cl,k-.3,1);else drawCredits(k-.3)}
+  if(S.letterbox&&S.format==='wide'&&cardA<1){const bh=(H-W/2.39)/2;ctx.globalAlpha=1-cardA;ctx.fillStyle='#000';ctx.fillRect(0,0,W,bh);ctx.fillRect(0,H-bh,W,bh);ctx.globalAlpha=1}
   drawLyrics(t);
+  drawWatermark(t);
   let blk=t<.9?1-t/.9:0;if(t>T-1.4)blk=Math.max(blk,clamp((t-(T-1.4))/1.2));
   if(blk>0){ctx.fillStyle=`rgba(0,0,0,${blk})`;ctx.fillRect(0,0,W,H)}
   ctx.restore();
@@ -675,16 +723,27 @@ function drawTimeline(){
   const px=X(curT);tx.fillStyle='#fff';tx.fillRect(px-1,0,2,h);
 }
 
+/* ---------- logo ---------- */
+let logoImg=null,cardA=0;
+function setLogo(url){logoImg=null;const pv=$('#logoPrev');pv.textContent=url?'':'אין לוגו';$('#logoDel').hidden=!url;$('#logoOpts').hidden=!url;
+  if(!url)return;const im=new Image();im.onload=()=>{logoImg=im};im.src=url;const t=document.createElement('img');t.src=url;t.alt='הלוגו';pv.append(t)}
+$('#logoBtn').onclick=()=>$('#logoIn').click();
+$('#logoIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const url=URL.createObjectURL(f),im=new Image();im.src=url;await im.decode();const mx=600,sc=Math.min(1,mx/Math.max(im.naturalWidth,im.naturalHeight));
+    const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*sc);c.height=Math.round(im.naturalHeight*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    S.logo=c.toDataURL('image/png');persist();setLogo(S.logo);status('הלוגו נוסף. אפשר לבחור מיקום, גודל ושקיפות.')}catch(err){status('לא הצלחתי לפתוח את קובץ הלוגו.')}};
+$('#logoDel').onclick=()=>{S.logo='';persist();setLogo('')};
+
 /* ---------- templates ---------- */
 const TPL=[
- {id:'family',name:'קאבר משפחתי',desc:'שיר משפחתי, חם ומרגש',bg:'linear-gradient(135deg,#3b2a16,#0d0905)',set:{title:'אל תיפול',sub:'קאבר',family:'משפחת דהן',credits:'',style:'classic',accent:'#d6b062',look:'warm',every:4,trans:'mix',pulse:true}},
- {id:'project',name:'הצגת פרויקט',desc:'פרויקט כיתתי או קבוצתי',bg:'linear-gradient(135deg,#2f7de1,#0b1f3d)',set:{title:'שם הפרויקט',sub:'פרויקט כיתה ו׳',family:'בית הספר שלנו',credits:'הוכן על ידי: שמות התלמידים',style:'modern',accent:'#2f7de1',look:'natural',every:8,trans:'fade',pulse:false}},
- {id:'research',name:'עבודת חקר',desc:'שאלה, ממצאים ומסקנות בכתוביות',bg:'linear-gradient(135deg,#13896f,#06231d)',set:{title:'שאלת החקר',sub:'עבודת חקר',family:'שם התלמיד או התלמידה',credits:'מנחה: שם המורה',style:'modern',accent:'#13896f',look:'natural',every:16,trans:'fade',pulse:false}},
- {id:'robotics',name:'תחרות רובוטיקה',desc:'קצב מהיר ומראה טכנולוגי',bg:'linear-gradient(135deg,#00b3c7,#061a2b)',set:{title:'הרובוט שלנו',sub:'תחרות רובוטיקה',family:'קבוצת רובוכיף',credits:'חברי הצוות: ...',style:'modern',accent:'#00b3c7',look:'cool',every:2,trans:'mix',pulse:true}},
- {id:'trip',name:'טיול שנתי',desc:'שמח, צבעוני וקופצני',bg:'linear-gradient(135deg,#ff8a1f,#ffd23f)',set:{title:'הטיול השנתי',sub:'שכבת ח׳',family:'תשפ״ז',credits:'',style:'play',accent:'#ff8a1f',look:'bright',every:4,trans:'mix',pulse:true}},
- {id:'graduation',name:'מסיבת סיום',desc:'חגיגי ויוקרתי, בזהב',bg:'linear-gradient(135deg,#6b4b1c,#120c05)',set:{title:'יוצאים לדרך',sub:'מסיבת סיום',family:'מחזור תשפ״ז',credits:'באהבה, צוות בית הספר',style:'classic',accent:'#d6b062',look:'gold',every:4,trans:'fade',pulse:false}},
- {id:'thanks',name:'תודה למורה',desc:'סרטון הוקרה רגוע',bg:'linear-gradient(135deg,#a44a5f,#2a0f17)',set:{title:'תודה לך',sub:'מכל התלמידים',family:'המורה האהובה',credits:'',style:'classic',accent:'#d6b062',look:'warm',every:8,trans:'fade',pulse:false}},
- {id:'event',name:'חגיגה כיתתית',desc:'חג, יום הולדת או אירוע',bg:'linear-gradient(135deg,#e0457b,#5e60ce)',set:{title:'חגיגת חנוכה',sub:'כיתה ד׳ 2',family:'שמחים ביחד',credits:'',style:'play',accent:'#e0457b',look:'bright',every:4,trans:'mix',pulse:true}}];
+ {id:'family',name:'קאבר משפחתי',desc:'שיר משפחתי, חם ומרגש',bg:'linear-gradient(135deg,#3b2a16,#0d0905)',set:{openCard:false,openDetails:'',closeCard:false,closeDetails:'',title:'אל תיפול',sub:'קאבר',family:'משפחת דהן',credits:'',style:'classic',accent:'#d6b062',look:'warm',every:4,trans:'mix',pulse:true}},
+ {id:'project',name:'הצגת פרויקט',desc:'פרויקט כיתתי או קבוצתי',bg:'linear-gradient(135deg,#2f7de1,#0b1f3d)',set:{openCard:true,openDetails:'בית הספר שלנו\nכיתה ו׳ 2\nתשפ״ז',closeCard:true,closeDetails:'מנחה: שם המורה\nתודה מיוחדת להורים',title:'שם הפרויקט',sub:'פרויקט כיתה ו׳',family:'בית הספר שלנו',credits:'הוכן על ידי: שמות התלמידים',style:'modern',accent:'#2f7de1',look:'natural',every:8,trans:'fade',pulse:false}},
+ {id:'research',name:'עבודת חקר',desc:'שאלה, ממצאים ומסקנות בכתוביות',bg:'linear-gradient(135deg,#13896f,#06231d)',set:{openCard:true,openDetails:'בית הספר שלנו\nכיתה ח׳\nתשפ״ז',closeCard:true,closeDetails:'מקורות: ...\nתודה למשתתפים בסקר',title:'שאלת החקר',sub:'עבודת חקר',family:'שם התלמיד או התלמידה',credits:'מנחה: שם המורה',style:'modern',accent:'#13896f',look:'natural',every:16,trans:'fade',pulse:false}},
+ {id:'robotics',name:'תחרות רובוטיקה',desc:'קצב מהיר ומראה טכנולוגי',bg:'linear-gradient(135deg,#00b3c7,#061a2b)',set:{openCard:true,openDetails:'RoboKeff\nליגת הרובוטיקה\nתשפ״ז',closeCard:true,closeDetails:'מאמן: ...\nבית הספר שלנו',title:'הרובוט שלנו',sub:'תחרות רובוטיקה',family:'קבוצת רובוכיף',credits:'חברי הצוות: ...',style:'modern',accent:'#00b3c7',look:'cool',every:2,trans:'mix',pulse:true}},
+ {id:'trip',name:'טיול שנתי',desc:'שמח, צבעוני וקופצני',bg:'linear-gradient(135deg,#ff8a1f,#ffd23f)',set:{openCard:true,openDetails:'שכבת ח׳\nתשפ״ז',closeCard:true,closeDetails:'',title:'הטיול השנתי',sub:'שכבת ח׳',family:'תשפ״ז',credits:'',style:'play',accent:'#ff8a1f',look:'bright',every:4,trans:'mix',pulse:true}},
+ {id:'graduation',name:'מסיבת סיום',desc:'חגיגי ויוקרתי, בזהב',bg:'linear-gradient(135deg,#6b4b1c,#120c05)',set:{openCard:true,openDetails:'בית הספר שלנו\nמחזור תשפ״ז',closeCard:true,closeDetails:'',title:'יוצאים לדרך',sub:'מסיבת סיום',family:'מחזור תשפ״ז',credits:'באהבה, צוות בית הספר',style:'classic',accent:'#d6b062',look:'gold',every:4,trans:'fade',pulse:false}},
+ {id:'thanks',name:'תודה למורה',desc:'סרטון הוקרה רגוע',bg:'linear-gradient(135deg,#a44a5f,#2a0f17)',set:{openCard:false,openDetails:'',closeCard:true,closeDetails:'',title:'תודה לך',sub:'מכל התלמידים',family:'המורה האהובה',credits:'',style:'classic',accent:'#d6b062',look:'warm',every:8,trans:'fade',pulse:false}},
+ {id:'event',name:'חגיגה כיתתית',desc:'חג, יום הולדת או אירוע',bg:'linear-gradient(135deg,#e0457b,#5e60ce)',set:{openCard:false,openDetails:'',closeCard:true,closeDetails:'',title:'חגיגת חנוכה',sub:'כיתה ד׳ 2',family:'שמחים ביחד',credits:'',style:'play',accent:'#e0457b',look:'bright',every:4,trans:'mix',pulse:true}}];
 let tplPrev=null;
 function swatch(t){const d=document.createElement('div');d.className='sw';d.style.background=t.bg;d.textContent=t.set.title;return d}
 function refreshControls(){
@@ -1033,7 +1092,7 @@ new ResizeObserver(drawTimeline).observe(tl);
 let started=false;
 function route(){if(location.hash.startsWith('#tpl-')){const id=location.hash.slice(5);location.replace('#studio');applyTpl(id,true);route();return}const st=location.hash==='#studio';$('#home').hidden=st;$('#studio').hidden=!st;if(location.hash==='#how')document.getElementById('how').scrollIntoView();else scrollTo(0,0);if(st){drawTimeline();if(!started){started=true;play()}}else pause()}
 addEventListener('hashchange',route);
-bindControls();setFormat();arrange();lyrInfo();renderTpls();
+bindControls();setFormat();arrange();lyrInfo();renderTpls();setLogo(S.logo);
 (document.fonts?document.fonts.load('900 40px "Frank Ruhl Libre"').then(()=>document.fonts.load('700 40px Heebo')):Promise.resolve()).finally(()=>{requestAnimationFrame(loop);route()});
 }
 </script>
