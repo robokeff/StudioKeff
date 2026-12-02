@@ -247,6 +247,96 @@ input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-rad
 .panelbar button{background:none;border:0;color:var(--gold);font:500 13px Heebo;cursor:pointer;min-height:32px;text-decoration:underline}
 @media(prefers-reduced-motion:reduce){#studio .step>h2::after{transition:none}}
 .tp{display:inline-flex;align-items:center;gap:10px}
+
+/* ---------- landing v2 ---------- */
+#home h2{display:block}
+.lp-foot{max-width:none;padding:0;display:block;margin:0}
+#home{--lpg:#d6b062;--lpd:#0f0b08}
+.lp-in{max-width:1200px;margin-inline:auto;padding-inline:max(4vw,16px)}
+.lp-nav{position:sticky;top:0;z-index:10;background:#0f0b08e6;backdrop-filter:blur(10px);border-bottom:1px solid #2e2419;color:#f2e8d6;--mute:#a8987f;--gold:#d6b062}
+.lp-nav .lp-in{display:flex;align-items:center;gap:20px;min-height:72px;flex-wrap:wrap}
+.lp-links{display:flex;gap:22px;margin-inline-start:auto}
+.lp-links a{color:#d9cbb1;text-decoration:none;font-weight:500}.lp-links a:hover{color:#f6e2a4}
+.lp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:26px;font:700 17px Heebo;text-decoration:none;cursor:pointer;border:0;background:linear-gradient(135deg,#f6e2a4,#c79d45);color:#1a1208;box-shadow:0 12px 30px -14px #d6b062}
+.lp-btn.sm{min-height:42px;padding:0 18px;font-size:15px}
+.lp-btn.ghost{background:transparent;border:1px solid #5a4730;color:#f2e8d6;box-shadow:none}
+.lp-hero{background:radial-gradient(80% 70% at 15% 30%,#3b2914 0%,transparent 60%),radial-gradient(60% 60% at 90% 0%,#2a1a0b 0%,transparent 70%),#0f0b08;color:#f2e8d6;overflow:hidden}
+.lp-hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:center;padding-block:clamp(40px,6vw,90px) clamp(60px,8vw,110px)}
+.lp-pill{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:6px 14px;border-radius:20px;background:#d6b06218;border:1px solid #d6b06240;color:#f0d68c;font-size:14px}
+.lp-pill span{width:8px;height:8px;border-radius:50%;background:#d6b062;box-shadow:0 0 0 4px #d6b06233}
+.lp-hero h1{font:700 clamp(38px,5.2vw,62px)/1.05 "Frank Ruhl Libre",serif;margin:0;text-wrap:balance}
+.lp-lead{font-size:clamp(17px,1.6vw,19px);color:#d9cbb1;margin:20px 0 28px;max-width:34em}
+.lp-cta{display:flex;gap:12px;flex-wrap:wrap}
+.lp-badges{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;color:#b9a88c;font-size:14px}
+.lp-badges li::before{content:"";display:inline-block;width:14px;height:8px;border-inline-start:2px solid #d6b062;border-bottom:2px solid #d6b062;transform:rotate(-45deg) scaleX(-1);margin-inline-end:8px;translate:0 -3px}
+.lp-visual{position:relative;min-height:340px}
+.lp-visual figure{margin:0}
+.lp-browser{border-radius:14px;overflow:hidden;background:#000;border:1px solid #3a2c16;box-shadow:0 40px 80px -30px #000,0 0 0 1px #000;transform:perspective(1600px) rotateY(8deg) rotateX(2deg);transform-origin:left center}
+.lp-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#1c150e;direction:ltr}
+.lp-bar i{width:10px;height:10px;border-radius:50%;background:#4a3b28}.lp-bar i:first-child{background:#e0614e}.lp-bar i:nth-child(2){background:#e0b44e}.lp-bar i:nth-child(3){background:#5fb35f}
+.lp-bar span{margin-inline-start:10px;font:12px Heebo;color:#8a7a62;background:#0f0b08;padding:3px 12px;border-radius:10px}
+.lp-browser img{display:block;width:100%;height:auto}
+.lp-phone{position:absolute;width:23%;bottom:-8%;inset-inline-start:-4%;border-radius:22px;overflow:hidden;border:5px solid #1c150e;box-shadow:0 30px 60px -20px #000}
+.lp-phone img{display:block;width:100%;height:auto}
+.lp-float{position:absolute;width:38%;top:-9%;inset-inline-end:-5%;border-radius:12px;overflow:hidden;box-shadow:0 24px 50px -18px #000;transform:rotate(4deg);border:1px solid #2e2419}
+.lp-float img{display:block;width:100%;height:auto}
+.lp-aud-band{background:#140f0b;color:#f2e8d6;border-block:1px solid #2e2419}
+.lp-auds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-block:28px}
+.lp-aud{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 12px;align-items:center}
+.lp-aud svg{grid-row:span 2;width:44px;height:44px;padding:10px;border-radius:12px;background:#d6b06218;color:#d6b062}
+.lp-aud b{font-size:16px}.lp-aud span{font-size:13px;color:#a8987f}
+.lp-sec{padding-block:clamp(56px,7vw,100px)}
+.lp-head{text-align:center;max-width:680px;margin:0 auto clamp(32px,4vw,56px)}
+.lp-head h2,.lp-school h2,.lp-faq h2,.lp-final h2{font:700 clamp(30px,3.6vw,44px)/1.1 "Frank Ruhl Libre",serif;margin:0 0 10px;text-wrap:balance}
+.lp-head p{color:var(--mute);font-size:18px;margin:0}
+.lp-row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-bottom:clamp(56px,7vw,96px)}
+.lp-row:last-child{margin-bottom:0}
+.lp-row.rev .lp-txt{order:2}
+.lp-txt h3{font:700 clamp(24px,2.6vw,32px)/1.15 "Frank Ruhl Libre",serif;margin:0 0 12px}
+.lp-txt p{color:var(--mute);font-size:17px;margin:0 0 16px}
+.lp-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.lp-list li{display:flex;gap:10px;align-items:center;font-weight:500}
+.lp-list li::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;background:var(--goldbg) radial-gradient(circle,var(--gold) 0 3px,transparent 4px)}
+.lp-shot{margin:0;position:relative}
+.lp-shot img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 30px 60px -30px #0008;border:1px solid var(--line)}
+.lp-shot .lp-strip{position:absolute;width:78%;bottom:-10%;inset-inline-start:-6%;border-radius:10px}
+.lp-mosaic{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lp-mosaic img{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 20px 40px -24px #0008}
+.lp-mosaic img:nth-child(2),.lp-mosaic img:nth-child(4){translate:0 22px}
+.lp-phones{margin:0;display:flex;justify-content:center;gap:18px}
+.lp-phones img{width:min(40%,220px);height:auto;border-radius:22px;border:5px solid #1c150e;box-shadow:0 30px 60px -24px #000}
+.lp-phones img:last-child{translate:0 34px}
+.lp-dark{background:#0f0b08;color:#f2e8d6;--mute:#a8987f;--line:#2e2419}
+.lp-gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.lp-tpl{display:grid;gap:4px;text-decoration:none;color:inherit}
+.lp-tpl img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #2e2419;transition:transform .2s,box-shadow .2s;margin-bottom:6px}
+.lp-tpl:hover img{transform:translateY(-4px);box-shadow:0 20px 40px -20px #d6b06266}
+.lp-tpl b{font-size:16px}.lp-tpl span{font-size:14px;color:#a8987f}
+.lp-school{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.lp-lead2{color:var(--mute);font-size:18px;margin:0 0 24px}
+.lp-points{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lp-points div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:4px}
+.lp-points b{font-size:17px}.lp-points span{color:var(--mute);font-size:15px}
+.lp-soft{background:var(--panel)}
+.lp-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
+.lp-steps li{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:6px}
+.lp-steps li::before{counter-increment:s;content:counter(s);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 18px Heebo;background:linear-gradient(135deg,#f6e2a4,#c79d45);color:#1a1208;margin-bottom:6px}
+.lp-steps b{font:700 22px "Frank Ruhl Libre",serif}.lp-steps span{color:var(--mute)}
+.lp-faq{max-width:820px}
+.lp-faq h2{text-align:center;margin-bottom:24px}
+.lp-faq details{border-bottom:1px solid var(--line);padding:16px 4px}
+.lp-faq summary{cursor:pointer;font:600 18px Heebo;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:32px;align-items:center}
+.lp-faq summary::-webkit-details-marker{display:none}
+.lp-faq summary::after{content:"+";color:var(--gold);font-size:24px}.lp-faq details[open] summary::after{content:"−"}
+.lp-faq p{color:var(--mute);margin:10px 0 0}
+.lp-final{background:radial-gradient(70% 120% at 50% 0%,#3b2914,#0f0b08 70%);color:#f2e8d6;text-align:center;padding-block:clamp(56px,7vw,96px)}
+.lp-final p{color:#d9cbb1;font-size:18px;margin:0 0 24px}
+.lp-foot{background:#0b0806;color:#a8987f;font-size:14px}
+.lp-foot .lp-in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:24px}
+.lp-foot a,.lp-foot .flink{color:#d6b062}
+@media(max-width:980px){.lp-links{display:none}.lp-hero-in,.lp-row,.lp-school{grid-template-columns:minmax(0,1fr)}.lp-row.rev .lp-txt{order:0}.lp-auds{grid-template-columns:1fr 1fr}.lp-gal{grid-template-columns:1fr 1fr}.lp-browser{transform:none}.lp-visual{margin-top:20px}}
+@media(max-width:600px){.lp-auds,.lp-points,.lp-steps{grid-template-columns:minmax(0,1fr)}.lp-float{display:none}.lp-phone{width:30%}.lp-shot .lp-strip{display:none}.lp-mosaic img:nth-child(2),.lp-mosaic img:nth-child(4),.lp-phones img:last-child{translate:none}}
+@media(prefers-reduced-motion:reduce){.lp-tpl img{transition:none}}
 [hidden]{display:none!important}
 .mon{border:1px solid #2e2316}
 </style>
@@ -266,38 +356,68 @@ input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-rad
 </symbol>
 </defs></svg>
 <div id="home">
-<section class="hero"><div class="nav"><a class="brand" href="#" aria-label="StudioKeff, דף הבית"><svg><use href="#mark"/></svg><span class="wm"><span>Studio<b>Keff</b></span><small>סטודיו כיף לקאברים משפחתיים</small></span></a><div class="acct" style="gap:14px"><div class="acct" data-acct><span class="who" data-who></span><button class="gbtn" data-login><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.1-4 1.1-3.1 0-5.7-2.1-6.6-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1c.9-2.8 3.5-4.9 6.6-4.9z"/></svg><span>התחברות עם Google</span></button><button class="gbtn" data-logout hidden>התנתקות</button></div><a class="lnk" href="#studio">לעורך ←</a></div></div>
-<div class="in"><div>
-<h1>הרגעים של המשפחה, בסרטון קאבר שמרגש עד הדמעות</h1>
-<p class="lead">מעלים שיר, סרטונים ותמונות, ו-StudioKeff עורך לבד על הקצב: פתיח קולנועי, מעברים רכים, צבע חם וסיום עם השם שלכם בזהב. הכול בעברית, ישר בדפדפן.</p>
-<div class="cta"><a class="pri" href="#studio">מתחילים ליצור</a><a class="sec" href="#how">איך זה עובד</a><button class="gbtn inst" data-install hidden>התקנה כאפליקציה</button></div>
-<div class="facts"><div><b>3 פורמטים</b>יוטיוב, רילס, ריבוע</div><div><b>8 תבניות</b>משפחה, בית ספר, אירועים</div><div><b>בלי התקנה</b>עובד ב-Chrome במחשב</div></div>
-</div><svg class="mon" viewBox="0 0 640 430" role="img" aria-label="תצוגה של סרטון קאבר עם כותרת ורצועת עריכה">
-<defs><radialGradient id="scr" cx=".6" cy=".35" r=".9"><stop offset="0" stop-color="#7a5328"/><stop offset=".5" stop-color="#33210f"/><stop offset="1" stop-color="#0c0805"/></radialGradient>
-<clipPath id="sc"><rect x="20" y="20" width="600" height="320" rx="8"/></clipPath>
-<linearGradient id="gT" x1="0" x2="1"><stop offset="0" stop-color="#9c7127"/><stop offset=".35" stop-color="#f3d98b"/><stop offset=".6" stop-color="#c79d45"/><stop offset=".85" stop-color="#fff0c2"/><stop offset="1" stop-color="#a2772a"/></linearGradient></defs>
-<rect x="4" y="4" width="632" height="422" rx="22" fill="#0b0805" stroke="#3a2c16"/>
-<g clip-path="url(#sc)"><rect x="20" y="20" width="600" height="320" fill="url(#scr)"/>
-<g fill="#ffd28a"><circle class="bk" cx="120" cy="110" r="38" opacity=".10"/><circle class="bk" cx="520" cy="90" r="52" opacity=".09"/><circle class="bk" cx="470" cy="250" r="30" opacity=".12"/><circle class="bk" cx="170" cy="260" r="46" opacity=".07"/><circle class="bk" cx="330" cy="70" r="22" opacity=".12"/><circle class="bk" cx="580" cy="200" r="18" opacity=".14"/></g>
-<rect x="20" y="20" width="600" height="320" fill="#000" opacity=".25"/>
-<rect x="20" y="20" width="600" height="38" fill="#000"/><rect x="20" y="302" width="600" height="38" fill="#000"/>
-<g text-anchor="middle" direction="rtl">
-<text class="tt" x="320" y="162" font-family="Frank Ruhl Libre,serif" font-weight="900" font-size="58" fill="#fbf4e6">אל תיפול</text>
-<rect class="tt t2" x="230" y="180" width="180" height="2" fill="url(#gT)"/>
-<text class="tt t2" x="320" y="206" font-family="Heebo,sans-serif" font-weight="500" font-size="14" letter-spacing="5" fill="#eadfca">קאבר</text>
-<text class="tt t3" x="320" y="250" font-family="Frank Ruhl Libre,serif" font-weight="700" font-size="34" fill="url(#gT)">משפחת דהן</text></g></g>
-<g transform="translate(36 358)"><rect width="568" height="48" rx="8" fill="#1c1610"/>
-<g opacity=".85"><rect x="4" y="6" width="92" height="36" rx="4" fill="#5b3c1e"/><rect x="100" y="6" width="70" height="36" rx="4" fill="#7a5a34"/><rect x="174" y="6" width="44" height="36" rx="4" fill="#4a3320"/><rect x="222" y="6" width="44" height="36" rx="4" fill="#8a6a3c"/><rect x="270" y="6" width="44" height="36" rx="4" fill="#5e4428"/><rect x="318" y="6" width="96" height="36" rx="4" fill="#6b4b2a"/><rect x="418" y="6" width="146" height="36" rx="4" fill="#3d2a18"/></g>
-<rect x="222" y="6" width="92" height="36" fill="#d6b062" opacity=".18"/>
-<g fill="#d6b062"><rect x="99" y="6" width="2" height="36"/><rect x="417" y="6" width="2" height="36"/></g>
-<rect class="ph" x="10" y="-6" width="2.5" height="60" rx="1" fill="#fff"/></g>
-</svg></div></section>
-<section class="sec2"><h2 class="big">כל מה שסרטון קאבר צריך</h2><p class="sub">עורך שמכיר את המוזיקה ואת העברית, כדי שתוכלו להתרכז ברגעים עצמם.</p><div class="feat"><div><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="var(--goldbg)"/><path d="M10 26v-8M16 30V14M22 27v-10M28 32V12M34 25v-6" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>חיתוך על הקצב</h3><p>העורך מזהה את הביטים בשיר וחותך עליהם. בפזמון החיתוך מתקצר לבד.</p></div><div><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="var(--goldbg)"/><path d="M12 15h20M15 22h14M18 29h8" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 33.5l1 2.6 2.6 1-2.6 1-1 2.6" fill="var(--gold)"/></svg><h3>פתיח וסיום מעוצבים</h3><p>הכותרת נכנסת באנימציה עדינה, והשם שתבחרו מודגש בזהב. בסוף היא חוזרת שוב.</p></div><div><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="var(--goldbg)"/><circle cx="22" cy="22" r="10" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 12a10 10 0 0 1 0 20z" fill="var(--gold)"/></svg><h3>צבע קולנועי</h3><p>שישה מראות מוכנים, מחם וצבעוני ועד טכנולוגי ושחור-לבן, עם וינייט ופסים קולנועיים.</p></div><div><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="var(--goldbg)"/><rect x="9" y="14" width="16" height="11" rx="2" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="28" y="11" width="8" height="15" rx="2" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 31v-2M22 33v-5M27 31v-3" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>מוכן לרשתות</h3><p>ייצוא ליוטיוב 16:9, לרילס וטיקטוק 9:16 או לריבוע, ישר מהדפדפן.</p></div></div></section>
-<section class="sec2" id="templates"><h2 class="big">תבניות לבתי ספר ולפרויקטים</h2><p class="sub">נקודת פתיחה מוכנה לכל סוג סרטון: בוחרים תבנית, מעלים את החומרים, ומחליפים את הטקסטים.</p><div class="tgal" id="tgal"></div></section>
-<section class="sec2" id="how"><h2 class="big">איך זה עובד</h2><p class="sub">שלושה צעדים, ואחריהם סרטון מוכן לשיתוף.</p>
-<div class="how"><div><h3>מעלים שיר</h3><p>קובץ שמע, או סרטון שהשיר מוקלט בו. הקצב מזוהה אוטומטית.</p></div><div><h3>מוסיפים רגעים</h3><p>סרטונים ותמונות מהמשפחה. גוררים כדי לסדר, ומסתירים מה שלא מתאים.</p></div><div><h3>בוחרים סגנון ומייצאים</h3><p>כותרת, מראה ופורמט, ואז "יצירת הסרטון הסופי" ושמירה.</p></div></div></section>
-<section class="sec2"><div class="final"><h2>יש לכם שיר ורגעים משפחתיים?</h2><div class="cta"><a class="pri" href="#studio">פותחים את העורך</a></div></div></section>
-<footer><span>StudioKeff · מבית RoboKeff · <a href="privacy.html" style="color:inherit">פרטיות</a> · <button class="flink" data-cookies>הגדרות עוגיות</button> · <button class="flink" data-install hidden>התקנה כאפליקציה</button></span><span>הקבצים נטענים ישירות לדפדפן שלכם ולא נשמרים בשום שרת</span></footer>
+<header class="lp-nav"><div class="lp-in"><a class="brand" href="#" aria-label="StudioKeff, דף הבית"><svg><use href="#mark"/></svg><span class="wm"><span>Studio<b>Keff</b></span><small>סטודיו כיף לסרטונים</small></span></a>
+<nav class="lp-links"><a href="#templates">תבניות</a><a href="#features">יכולות</a><a href="#schools">לבתי ספר</a><a href="#faq">שאלות</a></nav>
+<div class="acct" style="gap:10px"><div class="acct" data-acct><span class="who" data-who></span><button class="gbtn" data-login><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.1-4 1.1-3.1 0-5.7-2.1-6.6-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1c.9-2.8 3.5-4.9 6.6-4.9z"/></svg><span>התחברות</span></button><button class="gbtn" data-logout hidden>התנתקות</button></div><a class="lp-btn sm" href="#studio">לעורך</a></div></div></header>
+
+<section class="lp-hero"><div class="lp-in lp-hero-in">
+<div class="lp-copy">
+<p class="lp-pill"><span></span>עורך וידאו בעברית, ישר בדפדפן</p>
+<h1>הופכים רגעים לסרטון שכולם ירצו לראות שוב</h1>
+<p class="lp-lead">מעלים שיר, סרטונים ותמונות, ו-StudioKeff עורך בשבילכם על הקצב: פתיח מעוצב, מעברים רכים, כתוביות, לוגו וסיום. מקאבר משפחתי ועד פרויקט כיתתי, בלי ידע בעריכה.</p>
+<div class="lp-cta"><a class="lp-btn" href="#studio">פותחים את העורך</a><a class="lp-btn ghost" href="#templates">צפייה בתבניות</a><button class="lp-btn ghost" data-install hidden>התקנה כאפליקציה</button></div>
+<ul class="lp-badges"><li>בלי התקנה</li><li>עברית מלאה</li><li>הקבצים נשארים אצלכם</li><li>יוטיוב, רילס וטיקטוק</li></ul>
+</div>
+<div class="lp-visual">
+<figure class="lp-browser"><div class="lp-bar"><i></i><i></i><i></i><span>robokeff.github.io/StudioKeff</span></div><img src="img/editor.jpg" alt="העורך של StudioKeff: מסך תצוגה, ציר זמן ושלבי עריכה" width="1440" height="900"></figure>
+<figure class="lp-phone"><img src="img/phone.jpg" alt="פתיח של טיול שנתי בפורמט אנכי לרילס" width="1080" height="1920"></figure>
+<figure class="lp-float"><img src="img/robotics.jpg" alt="פתיח בתבנית תחרות רובוטיקה" width="1920" height="1080"></figure>
+</div></div></section>
+
+<section class="lp-aud-band"><div class="lp-in lp-auds"><div class="lp-aud"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 11a3 3 0 1 0 0-6M21 21v-2a4 4 0 0 0-3-3.9"/></svg><b>משפחות</b><span>קאברים, ימי הולדת, בר ובת מצווה וברכות לאירועים</span></div><div class="lp-aud"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg><b>מורים ובתי ספר</b><span>פרויקטים, טקסים, סיכומי שנה וסרטוני הוקרה</span></div><div class="lp-aud"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><b>תלמידים</b><span>מגישים עבודה או עבודת חקר כסרטון מרשים</span></div><div class="lp-aud"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 5 5.6.8-4 3.9.9 5.5L12 14.6 7.1 17.2 8 11.7 4 7.8l5.6-.8z"/></svg><b>תנועות ואירועים</b><span>טיולים, מחנות, חגים ומסיבות סיום</span></div></div></section>
+
+<section class="lp-sec" id="features"><div class="lp-in">
+<div class="lp-head"><h2>כל מה שסרטון טוב צריך, במקום אחד</h2><p>העורך עושה את העבודה הטכנית, ואתם בוחרים את הרגעים.</p></div>
+
+<div class="lp-row"><div class="lp-txt"><h3>העורך מקשיב למוזיקה</h3><p>StudioKeff מזהה את הקצב של השיר וחותך את הקטעים בדיוק על הביטים. בפזמון החיתוכים מתקצרים, ובבתים הם נרגעים, כמו שעורך מקצועי היה עושה.</p><ul class="lp-list"><li>זיהוי קצב אוטומטי (BPM)</li><li>מעברים רכים בין חלקי השיר</li><li>פעימה עדינה של התמונה על הביט</li></ul></div>
+<figure class="lp-shot"><img src="img/ed-monitor.jpg" alt="מסך התצוגה בעורך עם כתובית ופס גלילה" loading="lazy" width="924" height="636"><img class="lp-strip" src="img/ed-timeline.jpg" alt="ציר זמן עם חיתוכים על הקצב" loading="lazy" width="940" height="145"></figure></div>
+
+<div class="lp-row rev"><div class="lp-txt"><h3>שמונה תבניות, מוכנות לשימוש</h3><p>כל תבנית קובעת כותרת, סגנון פתיח, צבעים וקצב חיתוך. בוחרים, מחליפים טקסטים, וזהו. שלושה סגנונות כותרת: קלאסי בזהב, מודרני ונקי, ושמח עם קונפטי.</p><ul class="lp-list"><li>משפחה, בית ספר, אירועים וטקסים</li><li>שישה מראות צבע, מחם ועד טכנולוגי</li><li>פורמט רוחבי, אנכי וריבועי</li></ul></div>
+<figure class="lp-mosaic"><img src="img/family.jpg" alt="" loading="lazy"><img src="img/trip.jpg" alt="" loading="lazy"><img src="img/project.jpg" alt="" loading="lazy"><img src="img/graduation.jpg" alt="" loading="lazy"></figure></div>
+
+<div class="lp-row"><div class="lp-txt"><h3>הלוגו שלכם בכל פריים</h3><p>מעלים את הלוגו של בית הספר, הקבוצה או המשפחה, ובוחרים פינה, גודל ושקיפות. דף פתיחה ודף סיום מעוצבים מציגים את הפרטים: שם בית הספר, הכיתה, המנחה ותודות.</p><ul class="lp-list"><li>לוגו קבוע לאורך כל הסרטון</li><li>דף פתיחה עם פרטים</li><li>דף סיום עם קרדיטים</li></ul></div>
+<figure class="lp-shot"><img src="img/research.jpg" alt="דף פתיחה של עבודת חקר עם שם המנחה" loading="lazy" width="1920" height="1080"></figure></div>
+
+<div class="lp-row rev"><div class="lp-txt"><h3>מהמחשב, מ-Google Photos ומהטלפון</h3><p>מעלים קבצים מהמחשב, או מתחברים עם Google ובוחרים תמונות וסרטונים ישר מהאלבומים ב-Google Photos. אפשר גם להתקין את StudioKeff כאפליקציה ולעבוד ממנה כמו מכל תוכנה.</p><ul class="lp-list"><li>בחירה מאלבומים ב-Google Photos</li><li>כתוביות בהקשה, בזמן שהשיר מתנגן</li><li>ייצוא לסרטון מוכן לשיתוף</li></ul></div>
+<figure class="lp-phones"><img src="img/phone2.jpg" alt="פתיח קאבר משפחתי בפורמט אנכי" loading="lazy"><img src="img/phone.jpg" alt="" loading="lazy"></figure></div>
+</div></section>
+
+<section class="lp-sec lp-dark" id="templates"><div class="lp-in">
+<div class="lp-head"><h2>בוחרים תבנית ומתחילים</h2><p>לחיצה על תבנית פותחת את העורך כשהיא כבר מוכנה.</p></div>
+<div class="lp-gal"><a href="#tpl-family" class="lp-tpl"><img src="img/family.jpg" alt="תבנית קאבר משפחתי" loading="lazy" width="480" height="270"><b>קאבר משפחתי</b><span>שיר משפחתי, חם ומרגש</span></a><a href="#tpl-project" class="lp-tpl"><img src="img/project.jpg" alt="תבנית הצגת פרויקט" loading="lazy" width="480" height="270"><b>הצגת פרויקט</b><span>פרויקט כיתתי או קבוצתי</span></a><a href="#tpl-research" class="lp-tpl"><img src="img/research.jpg" alt="תבנית עבודת חקר" loading="lazy" width="480" height="270"><b>עבודת חקר</b><span>שאלה, ממצאים ומסקנות</span></a><a href="#tpl-robotics" class="lp-tpl"><img src="img/robotics.jpg" alt="תבנית תחרות רובוטיקה" loading="lazy" width="480" height="270"><b>תחרות רובוטיקה</b><span>קצב מהיר ומראה טכנולוגי</span></a><a href="#tpl-trip" class="lp-tpl"><img src="img/trip.jpg" alt="תבנית טיול שנתי" loading="lazy" width="480" height="270"><b>טיול שנתי</b><span>שמח, צבעוני וקופצני</span></a><a href="#tpl-graduation" class="lp-tpl"><img src="img/graduation.jpg" alt="תבנית מסיבת סיום" loading="lazy" width="480" height="270"><b>מסיבת סיום</b><span>חגיגי ויוקרתי, בזהב</span></a><a href="#tpl-thanks" class="lp-tpl"><img src="img/thanks.jpg" alt="תבנית תודה למורה" loading="lazy" width="480" height="270"><b>תודה למורה</b><span>סרטון הוקרה רגוע</span></a><a href="#tpl-event" class="lp-tpl"><img src="img/event.jpg" alt="תבנית חגיגה כיתתית" loading="lazy" width="480" height="270"><b>חגיגה כיתתית</b><span>חג, יום הולדת או אירוע</span></a></div></div></section>
+
+<section class="lp-sec" id="schools"><div class="lp-in lp-school">
+<div><h2>StudioKeff לבתי ספר</h2><p class="lp-lead2">כלי שתלמידים מצליחים להפעיל לבד מהשיעור הראשון. מתאים לפרויקטים, לעבודות חקר, לטקסים ולסיכומי שנה, ומלמד בדרך גם על קצב, עריכה וסיפור באמצעות וידאו.</p>
+<div class="lp-cta"><a class="lp-btn" href="https://robokeff.co.il" target="_blank" rel="noopener">לפרטים על הפעלה בבית הספר</a></div></div>
+<div class="lp-points"><div><b>עובד בכל מחשב</b><span>בדפדפן, בלי התקנות ובלי הרשאות מיוחדות במחשבי בית הספר</span></div><div><b>פרטיות מובנית</b><span>הסרטונים והתמונות לא עולים לשום שרת, הכול נשאר במחשב</span></div><div><b>מוזיקה חוקית</b><span>קישורים למאגרי מוזיקה חופשית, כדי שאפשר יהיה לפרסם בלי חשש</span></div><div><b>מבית RoboKeff</b><span>מאז 2007 בחינוך טכנולוגי לילדים: רובוטיקה, תכנות ויצירה</span></div></div>
+</div></section>
+
+<section class="lp-sec lp-soft" id="how"><div class="lp-in">
+<div class="lp-head"><h2>שלושה צעדים לסרטון מוכן</h2></div>
+<ol class="lp-steps"><li><b>מעלים</b><span>שיר, סרטונים ותמונות, מהמחשב או מ-Google Photos.</span></li><li><b>מעצבים</b><span>תבנית, כותרת, לוגו, כתוביות ופורמט.</span></li><li><b>מייצאים</b><span>לוחצים "יצירת הסרטון הסופי" ושומרים לשיתוף.</span></li></ol>
+</div></section>
+
+<section class="lp-sec" id="faq"><div class="lp-in lp-faq">
+<h2>שאלות נפוצות</h2>
+<details><summary>האם הקבצים שלי עולים לשרת?</summary><p>לא. כל העריכה מתבצעת בדפדפן שלכם, והקבצים לא נשלחים לשום שרת.</p></details>
+<details><summary>באיזה מחשב ודפדפן זה עובד?</summary><p>הכי טוב ב-Chrome או Edge במחשב. אפשר לצפות ולעצב גם בטלפון, אבל לייצוא סרטון ארוך כדאי להשתמש במחשב.</p></details>
+<details><summary>כמה זמן לוקח לייצא סרטון?</summary><p>הייצוא מתבצע בזמן אמת, כך ששיר של 4 דקות ייקח כ-4 דקות. בזמן הזה צריך להשאיר את החלון פתוח וגלוי.</p></details>
+<details><summary>אפשר להשתמש בשירים מיוטיוב?</summary><p>רק במוזיקה שיש לכם זכות להשתמש בה, כמו הקלטה שלכם או מוזיקה ממאגרים חופשיים. בעורך יש קישורים ל-Pixabay Music, לספריית האודיו של יוטיוב ול-Free Music Archive.</p></details>
+<details><summary>איך מתחברים ל-Google Photos?</summary><p>לוחצים "התחברות" עם חשבון Google, ואז "Google Photos" בשלב הקבצים. בוחרים מהאלבומים בחלון של Google, ולוחצים Done.</p></details>
+</div></section>
+
+<section class="lp-final"><div class="lp-in"><h2>הרגע הבא שלכם מחכה לסרטון</h2><p>פותחים את העורך, בוחרים תבנית, ומתחילים.</p><div class="lp-cta" style="justify-content:center"><a class="lp-btn" href="#studio">פותחים את העורך</a></div></div></section>
+<footer class="lp-foot"><div class="lp-in"><span>StudioKeff · מבית <a href="https://robokeff.co.il" target="_blank" rel="noopener">RoboKeff</a> · <a href="privacy.html">פרטיות</a> · <button class="flink" data-cookies>הגדרות עוגיות</button></span><span>הקבצים נטענים ישירות לדפדפן ולא נשמרים בשום שרת</span></div></footer>
 </div>
 <div id="studio" hidden>
 <header class="nav"><a class="brand" href="#" aria-label="StudioKeff, דף הבית"><svg><use href="#mark"/></svg><span class="wm"><span>Studio<b>Keff</b></span><small>סטודיו כיף לקאברים משפחתיים</small></span></a><div class="acct" style="gap:14px"><div class="acct" data-acct><span class="who" data-who></span><button class="gbtn" data-login><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.1-4 1.1-3.1 0-5.7-2.1-6.6-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1c.9-2.8 3.5-4.9 6.6-4.9z"/></svg><span>התחברות עם Google</span></button><button class="gbtn" data-logout hidden>התנתקות</button></div><a class="lnk" href="#">← דף הבית</a></div></header>
