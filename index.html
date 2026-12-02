@@ -538,6 +538,10 @@ html[data-site=dark] .lli{background:repeating-conic-gradient(#2a2458 0 25%,#1d1
 .lli .sh{position:absolute;top:3px;inset-inline-start:3px;background:#7b5cff;color:#fff;font:700 9px Heebo;border-radius:6px;padding:1px 5px}
 .lli .x{position:absolute;top:2px;inset-inline-end:2px;width:22px;height:22px;border-radius:50%;border:0;background:#0009;color:#fff;font-size:11px;cursor:pointer;display:none;padding:0}
 .lli:hover .x,.lli:focus-within .x{display:block}
+.aibox{border:1.5px solid transparent;border-radius:14px;padding:12px;background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(135deg,#7b5cff,#ff4d8d) border-box}
+.aibadge{background:linear-gradient(135deg,#7b5cff,#ff4d8d);color:#fff;font:800 11px Heebo;border-radius:7px;padding:2px 7px}
+.aiprev{margin-top:8px;display:grid;gap:6px}.aiprev img{width:100%;border-radius:10px;display:block}
+#aiGo.busy{opacity:.7;pointer-events:none}
 [hidden]{display:none!important}
 .mon{border:1px solid #2d2858}
 </style>
@@ -619,7 +623,7 @@ html[data-site=dark] .lli{background:repeating-conic-gradient(#2a2458 0 25%,#1d1
 </div></section>
 
 <section class="lp-final"><div class="lp-in"><h2>הרגע הבא שלכם מחכה לסרטון</h2><p>פותחים את העורך, בוחרים תבנית, ומתחילים.</p><div class="lp-cta" style="justify-content:center"><a class="lp-btn" href="#studio">פותחים את העורך</a></div></div></section>
-<footer class="lp-foot"><div class="lp-in"><span>StudioKeff <span class="vtag">v1.13.0</span> · מבית <a href="https://robokeff.co.il" target="_blank" rel="noopener">RoboKeff</a> · <a href="#admin">כניסת מנהל</a> · <a href="terms.html">תקנון</a> · <a href="privacy.html">פרטיות</a> · <a href="accessibility.html">נגישות</a> · <button class="flink" data-cookies>הגדרות עוגיות</button></span><span>הקבצים נטענים ישירות לדפדפן ולא נשמרים בשום שרת</span></div></footer>
+<footer class="lp-foot"><div class="lp-in"><span>StudioKeff <span class="vtag">v1.14.0</span> · מבית <a href="https://robokeff.co.il" target="_blank" rel="noopener">RoboKeff</a> · <a href="#admin">כניסת מנהל</a> · <a href="terms.html">תקנון</a> · <a href="privacy.html">פרטיות</a> · <a href="accessibility.html">נגישות</a> · <button class="flink" data-cookies>הגדרות עוגיות</button></span><span>הקבצים נטענים ישירות לדפדפן ולא נשמרים בשום שרת</span></div></footer>
 </div>
 <div id="studio" hidden>
 <header class="nav"><a class="brand" href="#" aria-label="StudioKeff, דף הבית"><svg><use href="#mark"/></svg><span class="wm"><span>Studio<b>Keff</b></span><small>סטודיו כיף לקאברים משפחתיים</small></span></a><div class="acct" style="gap:14px"><div class="skacct" data-sk></div><div class="navr"><a class="wabtn" data-wa-site href="#" aria-label="שיתוף האתר בוואטסאפ"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span>שיתוף בוואטסאפ</span></a><button class="themeTog" data-themetog role="switch" aria-checked="false" aria-label="מעבר בין רקע בהיר לכהה" title="רקע בהיר / כהה"><span class="kn"></span><svg class="su" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="mo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><a class="navic" href="#" aria-label="דף הבית" title="דף הבית"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></a></div></div></header>
@@ -652,7 +656,7 @@ html[data-site=dark] .lli{background:repeating-conic-gradient(#2a2458 0 25%,#1d1
   </section>
 
   <aside class="panel">
-    <div class="panelbar"><span class="vtag" style="margin-inline-end:auto">StudioKeff v1.13.0</span><button id="openAll">פתיחת כל השלבים</button><button id="closeAll">סגירת הכול</button></div>
+    <div class="panelbar"><span class="vtag" style="margin-inline-end:auto">StudioKeff v1.14.0</span><button id="openAll">פתיחת כל השלבים</button><button id="closeAll">סגירת הכול</button></div>
     <div class="step">
       <h2><i>★</i>תבנית</h2>
       <div class="tpls" id="tpls"></div>
@@ -692,6 +696,11 @@ html[data-site=dark] .lli{background:repeating-conic-gradient(#2a2458 0 25%,#1d1
         <label class="tog"><input type="checkbox" data-k="logoHideCards">להסתיר את הלוגו הקטן בפתיח ובסיום</label>
       </div>
       <div class="sub2">
+        <div class="aibox" id="aiBox" hidden><div class="lbl" style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><span class="aibadge">AI</span><span>רקע חדש לפתיח ולסיום</span><span class="pro">מנוי</span><small id="aiQuota" style="margin-inline-start:auto;color:var(--mute)"></small></div>
+        <textarea id="aiPrompt" style="min-height:64px" placeholder="מה רואים ברקע? למשל: במה של בית ספר עם בלונים סגולים ואורות"></textarea>
+        <div class="chips" id="aiIdeas" style="margin:6px 0"><button>חוף ים בשקיעה</button><button>כיתה חגיגית עם בלונים</button><button>חלל עם כוכבים ורובוט</button><button>יער קסום עם פנסים</button></div>
+        <div class="src"><button class="btn gold" id="aiGo">יצירת רקע עם AI</button></div>
+        <p class="info" id="aiMsg"></p><div class="aiprev" id="aiPrev" hidden></div></div>
         <label class="tog"><input type="checkbox" id="useBg">רקע מעוצב (AI) של התבנית לדפי הפתיחה והסיום</label>
         <label class="tog"><input type="checkbox" data-k="openCard">דף פתיחה מעוצב (רקע משלו, לוגו ופרטים)</label>
         <textarea data-k="openDetails" id="openTa" placeholder="שורה לכל פרט, למשל:&#10;בית ספר הדר&#10;כיתה ו׳ 2&#10;מרץ 2027" style="min-height:84px"></textarea>
@@ -1231,7 +1240,7 @@ let logoImg=null,cardA=0,cardLight=false;const bgCache={};
 function bgImg(){const u=S.cardImg;if(!u)return null;let im=bgCache[u];if(!im){im=new Image();im.src=u;bgCache[u]=im}return im.complete&&im.naturalWidth?im:null}
 function setLogo(url){logoImg=null;const pv=$('#logoPrev');pv.textContent=url?'':'אין לוגו';$('#logoDel').hidden=!url;$('#logoOpts').hidden=!url;
   if(!url)return;const im=new Image();im.onload=()=>{logoImg=im};im.src=url;const t=document.createElement('img');t.src=url;t.alt='הלוגו';pv.append(t)}
-{const ub=$('#useBg');const sync=()=>{ub.checked=!!S.cardImg;ub.disabled=!S.tpl};ub.onchange=()=>{const t=TPL.find(x=>x.id===S.tpl);S.cardImg=ub.checked&&t?t.set.cardImg:'';persist()};setInterval(sync,1000);sync()}
+{const ub=$('#useBg');const sync=()=>{ub.checked=!!S.cardImg;ub.disabled=!S.tpl&&!S.cardImg};ub.onchange=()=>{const t=TPL.find(x=>x.id===S.tpl);S.cardImg=ub.checked&&t?t.set.cardImg:'';persist()};ub.disabled=false;setInterval(sync,1000);sync()}
 $('#logoBtn').onclick=()=>$('#logoIn').click();
 $('#logoIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const url=URL.createObjectURL(f),im=new Image();im.src=url;await im.decode();const mx=600,sc=Math.min(1,mx/Math.max(im.naturalWidth,im.naturalHeight));
@@ -1630,7 +1639,7 @@ if(SB){
   let authTO=setTimeout(()=>{if(!authReady){authReady=true;renderAcct();route()}},7000);
   SB.auth.onAuthStateChange((ev,sess)=>{setTimeout(async()=>{
     const changed=(sess&&sess.user.id)!==(session&&session.user.id);session=sess;
-    if(changed||ev==='SIGNED_IN'||ev==='INITIAL_SESSION'){try{await loadMe()}catch(e){me={status:'error',err:String(e&&e.message||e)}}clearTimeout(authTO);authReady=true;renderAcct();loadLogos().catch(()=>{});
+    if(changed||ev==='SIGNED_IN'||ev==='INITIAL_SESSION'){try{await loadMe()}catch(e){me={status:'error',err:String(e&&e.message||e)}}clearTimeout(authTO);authReady=true;renderAcct();loadLogos().catch(()=>{});try{aiShow()}catch(e){}
       if(ev==='SIGNED_IN'){let back='';try{back=sessionStorage.getItem('skBack')||'';sessionStorage.removeItem('skBack')}catch(e){}if(back&&location.hash!==back){location.hash=back;return}}
       route()}
   },0)});
@@ -1731,6 +1740,24 @@ $('#logoSave').onclick=async()=>{if(!logoOk()||!S.logo)return;
   let shared=false;if(me.role==='admin')shared=confirm('לשתף את הלוגו עם כל המשתמשים? (אישור = משותף, ביטול = רק אצלך)');
   const r=await SB.from('sk_logos').insert({owner_id:me.id,name:name||'לוגו',data:S.logo,shared});
   if(r.error){status('השמירה נכשלה: '+r.error.message);return}status(`הלוגו "${name||'לוגו'}" נשמר בספרייה${shared?' ומשותף לכל המשתמשים':''}.`);loadLogos()};
+
+
+/* ---------- AI backgrounds (sk-ai edge function, subscribers) ---------- */
+async function aiCall(body){const {data,error}=await SB.functions.invoke('sk-ai',{body});
+  if(error){let m=error.message;try{const j=await error.context.json();m=j.error||m}catch(e){}throw new Error(m)}return data}
+function aiShow(){const ok=SB&&me&&me.status==='approved';$('#aiBox').hidden=!ok;if(!ok)return;
+  if(!isPro()){$('#aiMsg').textContent='יצירת רקעים עם AI זמינה למנויים. לפרטים פנו למנהל המערכת.';$('#aiGo').disabled=true;return}
+  $('#aiGo').disabled=false;aiCall({action:'quota'}).then(q=>{$('#aiQuota').textContent=q.limit?`${q.used} מתוך ${q.limit} החודש`:`${q.used} החודש`}).catch(()=>{})}
+$('#aiIdeas').onclick=e=>{const b=e.target.closest('button');if(b)$('#aiPrompt').value=b.textContent};
+function shrink(url){return new Promise(res=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,1600/im.naturalWidth),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*sc);c.height=Math.round(im.naturalHeight*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.86))};im.onerror=()=>res(url);im.src=url})}
+$('#aiGo').onclick=async()=>{const p=$('#aiPrompt').value.trim();if(p.length<3){$('#aiMsg').textContent='כתבו תיאור קצר של הרקע.';return}
+  const b=$('#aiGo');b.classList.add('busy');b.textContent='יוצר רקע… (עד דקה)';$('#aiMsg').textContent='';
+  try{const r=await aiCall({action:'image',prompt:p,aspect:S.format==='tall'?'9:16':S.format==='square'?'1:1':'16:9'});
+    const img=await shrink(r.image);S.cardImg=img;S.openCard=true;S.closeCard=true;persist();refreshControls();
+    const pv=$('#aiPrev');pv.hidden=false;pv.textContent='';const im=document.createElement('img');im.src=img;im.alt='רקע שנוצר';pv.append(im);
+    $('#aiMsg').textContent='הרקע הוחל על דפי הפתיחה והסיום.';if(r.limit)$('#aiQuota').textContent=`${r.used} מתוך ${r.limit} החודש`;seek(0);if(!playing)play()}
+  catch(e){$('#aiMsg').textContent=e.message||'היצירה נכשלה'}
+  finally{b.classList.remove('busy');b.textContent='יצירת רקע עם AI'}};
 
 /* ---------- subscriber gallery ---------- */
 const isPro=()=>!!(me&&me.status==='approved'&&(me.plan==='pro'||me.role==='admin'));
@@ -1842,7 +1869,7 @@ $('#waShare').onclick=async()=>{
 
 
 /* ---------- version + auto update ---------- */
-const APP_VERSION='1.13.0';
+const APP_VERSION='1.14.0';
 {const show=(v,fn)=>{if(exporting)return setTimeout(()=>show(v,fn),15000);$('#updT').textContent=v?`גרסה חדשה זמינה: v${v}`:'גרסה חדשה של StudioKeff זמינה';$('#upd').hidden=false;$('#updGo').onclick=fn};
  const busy=()=>exporting||playing||media.length>0;
  const reloadNow=()=>location.reload();
