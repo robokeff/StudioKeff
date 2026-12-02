@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>StudioKeff</title>
+<meta name="description" content="עורך סרטוני קאבר, פרויקטים ואירועים בעברית: חיתוך על הקצב, פתיח מעוצב, כתוביות וייצוא לרשתות.">
+<meta name="theme-color" content="#0f0b08">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="StudioKeff">
 <script src="config.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -198,6 +207,13 @@ body:has(#studio:not([hidden])){background:radial-gradient(90% 60% at 70% 0%,#2a
 .tgal b{font:700 17px Heebo}.tgal small{color:var(--mute);font-size:14px}
 input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:3px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.tgal a{transition:none}}
+.ck{position:fixed;inset-inline:16px;bottom:16px;z-index:20;max-width:640px;margin-inline:auto;background:#17110c;color:#f2e8d6;border:1px solid #5a4422;border-radius:18px;padding:18px 20px;box-shadow:0 20px 60px -10px #000;display:grid;gap:12px}
+.ck h3{margin:0;font:700 18px "Frank Ruhl Libre",serif}.ck p{margin:0;color:#cdbfa5;font-size:15px}.ck a{color:#d6b062}
+.ck .row{display:flex;gap:8px;flex-wrap:wrap}.ck button{min-height:44px;padding:0 18px;border-radius:22px;font:600 15px Heebo;cursor:pointer;border:1px solid #5a4730;background:transparent;color:#f2e8d6}
+.ck button.ok{background:linear-gradient(135deg,#f0d68c,#c79d45);color:#1a1208;border:0}
+.flink{background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;padding:0;min-height:32px}
+.inst{display:inline-flex;align-items:center;gap:8px}
+.musiclinks{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px}.musiclinks a{color:var(--gold)}
 [hidden]{display:none!important}
 .mon{border:1px solid #2e2316}
 </style>
@@ -221,8 +237,8 @@ input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-rad
 <div class="in"><div>
 <h1>הרגעים של המשפחה, בסרטון קאבר שמרגש עד הדמעות</h1>
 <p class="lead">מעלים שיר, סרטונים ותמונות, ו-StudioKeff עורך לבד על הקצב: פתיח קולנועי, מעברים רכים, צבע חם וסיום עם השם שלכם בזהב. הכול בעברית, ישר בדפדפן.</p>
-<div class="cta"><a class="pri" href="#studio">מתחילים ליצור</a><a class="sec" href="#how">איך זה עובד</a></div>
-<div class="facts"><div><b>3 פורמטים</b>יוטיוב, רילס, ריבוע</div><div><b>4 מראות</b>חם, זהב, טבעי, שחור-לבן</div><div><b>בלי התקנה</b>עובד ב-Chrome במחשב</div></div>
+<div class="cta"><a class="pri" href="#studio">מתחילים ליצור</a><a class="sec" href="#how">איך זה עובד</a><button class="gbtn inst" data-install hidden>התקנה כאפליקציה</button></div>
+<div class="facts"><div><b>3 פורמטים</b>יוטיוב, רילס, ריבוע</div><div><b>8 תבניות</b>משפחה, בית ספר, אירועים</div><div><b>בלי התקנה</b>עובד ב-Chrome במחשב</div></div>
 </div><svg class="mon" viewBox="0 0 640 430" role="img" aria-label="תצוגה של סרטון קאבר עם כותרת ורצועת עריכה">
 <defs><radialGradient id="scr" cx=".6" cy=".35" r=".9"><stop offset="0" stop-color="#7a5328"/><stop offset=".5" stop-color="#33210f"/><stop offset="1" stop-color="#0c0805"/></radialGradient>
 <clipPath id="sc"><rect x="20" y="20" width="600" height="320" rx="8"/></clipPath>
@@ -243,12 +259,12 @@ input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-rad
 <g fill="#d6b062"><rect x="99" y="6" width="2" height="36"/><rect x="417" y="6" width="2" height="36"/></g>
 <rect class="ph" x="10" y="-6" width="2.5" height="60" rx="1" fill="#fff"/></g>
 </svg></div></section>
-<section class="sec2"><h2 class="big">כל מה שסרטון קאבר צריך</h2><p class="sub">עורך שמכיר את המוזיקה ואת העברית, כדי שתוכלו להתרכז ברגעים עצמם.</p><div class="feat"><div><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="var(--goldbg)"/><path d="M10 26v-8M16 30V14M22 27v-10M28 32V12M34 25v-6" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>חיתוך על הקצב</h3><p>העורך מזהה את הביטים בשיר וחותך עליהם. בפזמון החיתוך מתקצר לבד.</p></div><div><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="var(--goldbg)"/><path d="M12 15h20M15 22h14M18 29h8" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 33.5l1 2.6 2.6 1-2.6 1-1 2.6" fill="var(--gold)"/></svg><h3>פתיח וסיום מעוצבים</h3><p>הכותרת נכנסת באנימציה עדינה, והשם שתבחרו מודגש בזהב. בסוף היא חוזרת שוב.</p></div><div><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="var(--goldbg)"/><circle cx="22" cy="22" r="10" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 12a10 10 0 0 1 0 20z" fill="var(--gold)"/></svg><h3>צבע קולנועי</h3><p>ארבעה מראות מוכנים, מחם ועד שחור-לבן, עם וינייט ופסים קולנועיים.</p></div><div><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="var(--goldbg)"/><rect x="9" y="14" width="16" height="11" rx="2" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="28" y="11" width="8" height="15" rx="2" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 31v-2M22 33v-5M27 31v-3" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>מוכן לרשתות</h3><p>ייצוא ליוטיוב 16:9, לרילס וטיקטוק 9:16 או לריבוע, ישר מהדפדפן.</p></div></div></section>
+<section class="sec2"><h2 class="big">כל מה שסרטון קאבר צריך</h2><p class="sub">עורך שמכיר את המוזיקה ואת העברית, כדי שתוכלו להתרכז ברגעים עצמם.</p><div class="feat"><div><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="var(--goldbg)"/><path d="M10 26v-8M16 30V14M22 27v-10M28 32V12M34 25v-6" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>חיתוך על הקצב</h3><p>העורך מזהה את הביטים בשיר וחותך עליהם. בפזמון החיתוך מתקצר לבד.</p></div><div><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="var(--goldbg)"/><path d="M12 15h20M15 22h14M18 29h8" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 33.5l1 2.6 2.6 1-2.6 1-1 2.6" fill="var(--gold)"/></svg><h3>פתיח וסיום מעוצבים</h3><p>הכותרת נכנסת באנימציה עדינה, והשם שתבחרו מודגש בזהב. בסוף היא חוזרת שוב.</p></div><div><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="var(--goldbg)"/><circle cx="22" cy="22" r="10" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 12a10 10 0 0 1 0 20z" fill="var(--gold)"/></svg><h3>צבע קולנועי</h3><p>שישה מראות מוכנים, מחם וצבעוני ועד טכנולוגי ושחור-לבן, עם וינייט ופסים קולנועיים.</p></div><div><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="var(--goldbg)"/><rect x="9" y="14" width="16" height="11" rx="2" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="28" y="11" width="8" height="15" rx="2" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 31v-2M22 33v-5M27 31v-3" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>מוכן לרשתות</h3><p>ייצוא ליוטיוב 16:9, לרילס וטיקטוק 9:16 או לריבוע, ישר מהדפדפן.</p></div></div></section>
 <section class="sec2" id="templates"><h2 class="big">תבניות לבתי ספר ולפרויקטים</h2><p class="sub">נקודת פתיחה מוכנה לכל סוג סרטון: בוחרים תבנית, מעלים את החומרים, ומחליפים את הטקסטים.</p><div class="tgal" id="tgal"></div></section>
 <section class="sec2" id="how"><h2 class="big">איך זה עובד</h2><p class="sub">שלושה צעדים, ואחריהם סרטון מוכן לשיתוף.</p>
 <div class="how"><div><h3>מעלים שיר</h3><p>קובץ שמע, או סרטון שהשיר מוקלט בו. הקצב מזוהה אוטומטית.</p></div><div><h3>מוסיפים רגעים</h3><p>סרטונים ותמונות מהמשפחה. גוררים כדי לסדר, ומסתירים מה שלא מתאים.</p></div><div><h3>בוחרים סגנון ומייצאים</h3><p>כותרת, מראה ופורמט, ואז "יצירת הסרטון הסופי" ושמירה.</p></div></div></section>
 <section class="sec2"><div class="final"><h2>יש לכם שיר ורגעים משפחתיים?</h2><div class="cta"><a class="pri" href="#studio">פותחים את העורך</a></div></div></section>
-<footer><span>StudioKeff · מבית RoboKeff</span><span>הקבצים נטענים ישירות לדפדפן שלכם ולא נשמרים בשום שרת</span></footer>
+<footer><span>StudioKeff · מבית RoboKeff · <a href="privacy.html" style="color:inherit">פרטיות</a> · <button class="flink" data-cookies>הגדרות עוגיות</button> · <button class="flink" data-install hidden>התקנה כאפליקציה</button></span><span>הקבצים נטענים ישירות לדפדפן שלכם ולא נשמרים בשום שרת</span></footer>
 </div>
 <div id="studio" hidden>
 <header class="nav"><a class="brand" href="#" aria-label="StudioKeff, דף הבית"><svg><use href="#mark"/></svg><span class="wm"><span>Studio<b>Keff</b></span><small>סטודיו כיף לקאברים משפחתיים</small></span></a><div class="acct" style="gap:14px"><div class="acct" data-acct><span class="who" data-who></span><button class="gbtn" data-login><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.1-4 1.1-3.1 0-5.7-2.1-6.6-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1c.9-2.8 3.5-4.9 6.6-4.9z"/></svg><span>התחברות עם Google</span></button><button class="gbtn" data-logout hidden>התנתקות</button></div><a class="lnk" href="#">← דף הבית</a></div></header>
@@ -277,6 +293,7 @@ input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-rad
       <h2><i>1</i>השיר</h2>
       <div class="src"><button class="btn" id="songBtn">מהמחשב</button><button class="btn gph" data-photos="song"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FBBC04" d="M12 2a5 5 0 0 1 5 5v5h-5z"/><path fill="#EA4335" d="M22 12a5 5 0 0 1-5 5h-5v-5z"/><path fill="#4285F4" d="M12 22a5 5 0 0 1-5-5v-5h5z"/><path fill="#34A853" d="M2 12a5 5 0 0 1 5-5h5v5z"/></svg>Google Photos</button><button class="btn drv" data-drive="song" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l6 10.5-4 7H6l-4-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 3l6 10.5H2M16 3l-6 10.5 4 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>מ-Google Drive</button></div>
       <p class="info" id="songInfo">קובץ אודיו (mp3, wav, m4a) או סרטון שהשיר מוקלט בו.</p>
+      <div class="musiclinks"><span>מוזיקה חופשית לפרויקטים:</span><a href="https://pixabay.com/music/" target="_blank" rel="noopener">Pixabay Music</a><a href="https://studio.youtube.com/channel/UC/music" target="_blank" rel="noopener">ספריית האודיו של יוטיוב</a><a href="https://freemusicarchive.org/" target="_blank" rel="noopener">Free Music Archive</a></div>
     </div>
     <div class="step">
       <h2><i>2</i>סרטונים ותמונות</h2>
@@ -362,6 +379,13 @@ input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-rad
 <div class="body"><p class="info" id="gpS"></p><button class="btn gold big" id="gpOpen" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FBBC04" d="M12 2a5 5 0 0 1 5 5v5h-5z"/><path fill="#EA4335" d="M22 12a5 5 0 0 1-5 5h-5v-5z"/><path fill="#4285F4" d="M12 22a5 5 0 0 1-5-5v-5h5z"/><path fill="#34A853" d="M2 12a5 5 0 0 1 5-5h5v5z"/></svg>פתיחת Google Photos לבחירה</button><div class="bar" id="gpBar" hidden style="width:100%"><i></i></div></div>
 <div class="ft"><p>בוחרים אלבום או תמונות וסרטונים, לוחצים "Done" (סיום), והקבצים נכנסים לעורך.</p></div>
 </dialog>
+<div class="ck" id="ck" role="dialog" aria-labelledby="ckT" hidden>
+<h3 id="ckT">עוגיות ואחסון בדפדפן</h3>
+<p>StudioKeff שומר בדפדפן את ההגדרות שלך (תבנית, כותרות, כתוביות) כדי שיחכו לך בפעם הבאה, ומשתמש בהתחברות עם Google רק כשבוחרים קבצים מ-Google Photos. אין עוגיות פרסום או מעקב. <a href="privacy.html">מדיניות הפרטיות</a></p>
+<div class="row"><button class="ok" id="ckAll">מאשר/ת</button><button id="ckMin">רק הכרחי</button></div>
+</div>
+<dialog class="pk" id="ios" aria-labelledby="iosT"><div class="hd"><h2 id="iosT">התקנה באייפון ובאייפד</h2><button class="x" onclick="this.closest('dialog').close()" aria-label="סגירה">✕</button></div>
+<div class="body" style="padding:0 20px 20px"><p class="info" style="font-size:16px">בספארי לוחצים על כפתור השיתוף (ריבוע עם חץ למעלה), ובוחרים "הוספה למסך הבית". האפליקציה תופיע עם האייקון של StudioKeff.</p></div></dialog>
 <div class="drop">שחרר כאן להוספה</div>
 <input type="file" id="songIn" accept="audio/*,video/*" hidden>
 <input type="file" id="mediaIn" accept="video/*,image/*" multiple hidden>
@@ -381,7 +405,8 @@ const LOOKS={
   cool:{f:'contrast(1.12) saturate(1.08) brightness(1.02) hue-rotate(-6deg)',tint:'rgba(40,140,255,0.10)'}};
 const S={style:'classic',accent:'#d6b062',credits:'',pulse:true,lyrics:'',lyrT:[],showLyr:true,title:'אל תיפול',sub:'קאבר',family:'משפחת דהן',format:'wide',look:'warm',every:4,trans:'mix',letterbox:true,smart:true,intro:6,outro:6};
 try{Object.assign(S,JSON.parse(localStorage.getItem('coverStudio')||'{}'))}catch(e){}
-const persist=()=>{try{localStorage.setItem('coverStudio',JSON.stringify(S))}catch(e){}};
+const consent=()=>{try{return localStorage.getItem('skConsent')}catch(e){return null}};
+const persist=()=>{try{if(consent()==='all')localStorage.setItem('coverStudio',JSON.stringify(S))}catch(e){}};
 
 let W=1920,H=1080,media=[],song=null,segs=[],playing=false,curT=0,t0=0,uid=0;
 let exporting=false,stopRec=null,lastBlob=null,lastExt='mp4';
@@ -957,6 +982,25 @@ async function fetchPicked(){
   if(fail){const m=`${fail} קבצים לא ירדו מ-Google Photos (${last}). סרטון שעדיין בעיבוד ב-Google Photos ייטען רק אחרי שהעיבוד יסתיים.`;if(files.length)status(m);else gpMsg(m)}}
 function endSession(){if(gpSess&&GA.token){api('/sessions/'+gpSess.id,{method:'DELETE'}).catch(()=>{})}gpSess=null}
 acctUI();
+
+
+/* ---------- cookies + PWA ---------- */
+function showCk(){$('#ck').hidden=false}
+if(!consent())showCk();
+$('#ckAll').onclick=()=>{try{localStorage.setItem('skConsent','all')}catch(e){}$('#ck').hidden=true;persist()};
+$('#ckMin').onclick=()=>{try{localStorage.setItem('skConsent','essential');localStorage.removeItem('coverStudio')}catch(e){}$('#ck').hidden=true};
+document.querySelectorAll('[data-cookies]').forEach(b=>b.onclick=showCk);
+let deferredInstall=null;
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const showInst=v=>document.querySelectorAll('[data-install]').forEach(b=>b.hidden=!v);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;if(!standalone)showInst(true)});
+addEventListener('appinstalled',()=>{deferredInstall=null;showInst(false)});
+if(isIOS&&!standalone)showInst(true);
+document.querySelectorAll('[data-install]').forEach(b=>b.addEventListener('click',async()=>{
+  if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice.catch(()=>{});deferredInstall=null;showInst(false)}
+  else if(isIOS)$('#ios').showModal()}));
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 /* ---------- wiring ---------- */
 $('#songBtn').onclick=()=>$('#songIn').click();
