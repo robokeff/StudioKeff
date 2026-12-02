@@ -8,8 +8,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0f0b08",
-  "theme_color": "#0f0b08",
+  "background_color": "#7b5cff",
+  "theme_color": "#7b5cff",
   "categories": ["education", "photo", "entertainment"],
   "icons": [
     {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
