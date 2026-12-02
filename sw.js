@@ -1,5 +1,5 @@
 // StudioKeff service worker — network first, cache for offline; updates itself
-const V='sk-1.11.0';
+const V='sk-1.11.1';
 const SHELL=['./','./index.html','./config.js','./manifest.webmanifest','./privacy.html','./terms.html','./accessibility.html','./icons/favicon.svg','./icons/icon-192.png','./icons/icon-512.png','./studiokeff-logo.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)))});
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});
