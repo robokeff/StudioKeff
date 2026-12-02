@@ -185,6 +185,19 @@ body:has(#studio:not([hidden])){background:radial-gradient(90% 60% at 70% 0%,#2a
 #studio .trans .t{font-family:"Frank Ruhl Libre",serif;font-size:17px}
 @media(max-width:900px){#studio main{grid-template-columns:minmax(0,1fr)}#studio .mon{position:static}}
 @media(prefers-reduced-motion:reduce){#studio .clip{transition:none}}
+.tpls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tpl{display:grid;gap:6px;text-align:start;padding:8px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:500 14px Heebo}
+.tpl[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.tpl .sw{height:44px;border-radius:8px;display:grid;place-items:center;font:800 15px Heebo;color:#fff;text-shadow:0 1px 4px #0008;overflow:hidden}
+.tpl small{color:var(--mute);font-size:12px;line-height:1.3}
+.undo{background:none;border:0;color:var(--gold);font:500 14px Heebo;cursor:pointer;text-decoration:underline;padding:0;min-height:32px}
+.tgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.tgal a{display:grid;gap:8px;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;transition:transform .15s}
+.tgal a:hover{transform:translateY(-3px)}
+.tgal .sw{aspect-ratio:16/9;height:auto;font-size:20px;border-radius:10px}
+.tgal b{font:700 17px Heebo}.tgal small{color:var(--mute);font-size:14px}
+input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:3px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.tgal a{transition:none}}
 [hidden]{display:none!important}
 .mon{border:1px solid #2e2316}
 </style>
@@ -231,6 +244,7 @@ body:has(#studio:not([hidden])){background:radial-gradient(90% 60% at 70% 0%,#2a
 <rect class="ph" x="10" y="-6" width="2.5" height="60" rx="1" fill="#fff"/></g>
 </svg></div></section>
 <section class="sec2"><h2 class="big">כל מה שסרטון קאבר צריך</h2><p class="sub">עורך שמכיר את המוזיקה ואת העברית, כדי שתוכלו להתרכז ברגעים עצמם.</p><div class="feat"><div><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="var(--goldbg)"/><path d="M10 26v-8M16 30V14M22 27v-10M28 32V12M34 25v-6" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>חיתוך על הקצב</h3><p>העורך מזהה את הביטים בשיר וחותך עליהם. בפזמון החיתוך מתקצר לבד.</p></div><div><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="var(--goldbg)"/><path d="M12 15h20M15 22h14M18 29h8" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 33.5l1 2.6 2.6 1-2.6 1-1 2.6" fill="var(--gold)"/></svg><h3>פתיח וסיום מעוצבים</h3><p>הכותרת נכנסת באנימציה עדינה, והשם שתבחרו מודגש בזהב. בסוף היא חוזרת שוב.</p></div><div><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="var(--goldbg)"/><circle cx="22" cy="22" r="10" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 12a10 10 0 0 1 0 20z" fill="var(--gold)"/></svg><h3>צבע קולנועי</h3><p>ארבעה מראות מוכנים, מחם ועד שחור-לבן, עם וינייט ופסים קולנועיים.</p></div><div><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="var(--goldbg)"/><rect x="9" y="14" width="16" height="11" rx="2" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="28" y="11" width="8" height="15" rx="2" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 31v-2M22 33v-5M27 31v-3" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>מוכן לרשתות</h3><p>ייצוא ליוטיוב 16:9, לרילס וטיקטוק 9:16 או לריבוע, ישר מהדפדפן.</p></div></div></section>
+<section class="sec2" id="templates"><h2 class="big">תבניות לבתי ספר ולפרויקטים</h2><p class="sub">נקודת פתיחה מוכנה לכל סוג סרטון: בוחרים תבנית, מעלים את החומרים, ומחליפים את הטקסטים.</p><div class="tgal" id="tgal"></div></section>
 <section class="sec2" id="how"><h2 class="big">איך זה עובד</h2><p class="sub">שלושה צעדים, ואחריהם סרטון מוכן לשיתוף.</p>
 <div class="how"><div><h3>מעלים שיר</h3><p>קובץ שמע, או סרטון שהשיר מוקלט בו. הקצב מזוהה אוטומטית.</p></div><div><h3>מוסיפים רגעים</h3><p>סרטונים ותמונות מהמשפחה. גוררים כדי לסדר, ומסתירים מה שלא מתאים.</p></div><div><h3>בוחרים סגנון ומייצאים</h3><p>כותרת, מראה ופורמט, ואז "יצירת הסרטון הסופי" ושמירה.</p></div></div></section>
 <section class="sec2"><div class="final"><h2>יש לכם שיר ורגעים משפחתיים?</h2><div class="cta"><a class="pri" href="#studio">פותחים את העורך</a></div></div></section>
@@ -255,6 +269,11 @@ body:has(#studio:not([hidden])){background:radial-gradient(90% 60% at 70% 0%,#2a
 
   <aside class="panel">
     <div class="step">
+      <h2><i>★</i>תבנית</h2>
+      <div class="tpls" id="tpls"></div>
+      <p class="info" id="tplInfo">בוחרים תבנית, ואז מחליפים את הטקסטים בשלב 3.</p>
+    </div>
+    <div class="step">
       <h2><i>1</i>השיר</h2>
       <div class="src"><button class="btn" id="songBtn">מהמחשב</button><button class="btn gph" data-photos="song"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FBBC04" d="M12 2a5 5 0 0 1 5 5v5h-5z"/><path fill="#EA4335" d="M22 12a5 5 0 0 1-5 5h-5v-5z"/><path fill="#4285F4" d="M12 22a5 5 0 0 1-5-5v-5h5z"/><path fill="#34A853" d="M2 12a5 5 0 0 1 5-5h5v5z"/></svg>Google Photos</button><button class="btn drv" data-drive="song" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l6 10.5-4 7H6l-4-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 3l6 10.5H2M16 3l-6 10.5 4 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>מ-Google Drive</button></div>
       <p class="info" id="songInfo">קובץ אודיו (mp3, wav, m4a) או סרטון שהשיר מוקלט בו.</p>
@@ -265,16 +284,19 @@ body:has(#studio:not([hidden])){background:radial-gradient(90% 60% at 70% 0%,#2a
       <p class="info" id="mediaInfo">אפשר גם לגרור קבצים לכל מקום בעמוד. הסדר נקבע ברשימה שמתחת לרצועה.</p>
     </div>
     <div class="step">
-      <h2><i>3</i>כותרת</h2>
+      <h2><i>3</i>כותרת וקרדיטים</h2>
       <label class="f">שם השיר<input type="text" data-k="title"></label>
       <div class="row">
         <label class="f">שורה קטנה<input type="text" data-k="sub"></label>
-        <label class="f">מודגש בזהב<input type="text" data-k="family"></label>
+        <label class="f">מודגש<input type="text" data-k="family"></label>
       </div>
+      <label class="f">שורת סיום (שמות, תודות)<input type="text" data-k="credits" placeholder="למשל: הוכן על ידי תלמידי כיתה ו׳ 2"></label>
+      <div class="lbl">סגנון כותרת</div>
+      <div class="row" style="flex-wrap:nowrap"><div class="chips" data-k="style"><button data-v="classic">קלאסי</button><button data-v="modern">מודרני</button><button data-v="play">שמח</button></div><input type="color" data-k="accent" aria-label="צבע הדגשה" title="צבע הדגשה" style="flex:none"></div>
     </div>
     <div class="step">
-      <h2><i>4</i>מילים (כתוביות)</h2>
-      <textarea data-k="lyrics" placeholder="שורה לכל משפט בשיר"></textarea>
+      <h2><i>4</i>כתוביות ומילים</h2>
+      <textarea data-k="lyrics" placeholder="שורה לכל משפט: מילות השיר, או הסברים על הפרויקט"></textarea>
       <div class="src"><button class="btn" id="lyrSync">סנכרון בהקשה</button><button class="btn" id="lyrReset">איפוס תזמון</button></div>
       <label class="tog"><input type="checkbox" data-k="showLyr">הצגת הכתוביות בסרטון</label>
       <p class="info" id="lyrInfo">לוחצים "סנכרון בהקשה", השיר מתחיל, ובכל פעם ששורה מתחילה לוחצים שוב (או Enter).</p>
@@ -282,7 +304,7 @@ body:has(#studio:not([hidden])){background:radial-gradient(90% 60% at 70% 0%,#2a
     <div class="step">
       <h2><i>5</i>סגנון</h2>
       <div class="lbl">מראה</div>
-      <div class="chips" data-k="look"><button data-v="warm">חם קולנועי</button><button data-v="gold">שעת זהב</button><button data-v="natural">טבעי</button><button data-v="bw">שחור לבן</button></div>
+      <div class="chips" data-k="look"><button data-v="warm">חם קולנועי</button><button data-v="gold">שעת זהב</button><button data-v="natural">טבעי</button><button data-v="bright">צבעוני</button><button data-v="cool">טכנולוגי</button><button data-v="bw">שחור לבן</button></div>
       <div class="lbl">פורמט</div>
       <div class="chips" data-k="format"><button data-v="wide">יוטיוב 16:9</button><button data-v="tall">רילס 9:16</button><button data-v="square">ריבוע 1:1</button></div>
       <div class="lbl">קצב חיתוך</div>
@@ -354,8 +376,10 @@ const LOOKS={
   warm:{f:'brightness(1.04) contrast(1.08) saturate(1.12) sepia(0.10)',tint:'rgba(255,150,70,0.10)'},
   gold:{f:'brightness(1.05) contrast(1.06) saturate(1.2) sepia(0.22)',tint:'rgba(255,185,90,0.14)'},
   natural:{f:'contrast(1.05) saturate(1.06)',tint:null},
-  bw:{f:'grayscale(1) contrast(1.18) brightness(1.04)',tint:null}};
-const S={pulse:true,lyrics:'',lyrT:[],showLyr:true,title:'אל תיפול',sub:'קאבר',family:'משפחת דהן',format:'wide',look:'warm',every:4,trans:'mix',letterbox:true,smart:true,intro:6,outro:6};
+  bw:{f:'grayscale(1) contrast(1.18) brightness(1.04)',tint:null},
+  bright:{f:'brightness(1.06) contrast(1.08) saturate(1.3)',tint:null},
+  cool:{f:'contrast(1.12) saturate(1.08) brightness(1.02) hue-rotate(-6deg)',tint:'rgba(40,140,255,0.10)'}};
+const S={style:'classic',accent:'#d6b062',credits:'',pulse:true,lyrics:'',lyrT:[],showLyr:true,title:'אל תיפול',sub:'קאבר',family:'משפחת דהן',format:'wide',look:'warm',every:4,trans:'mix',letterbox:true,smart:true,intro:6,outro:6};
 try{Object.assign(S,JSON.parse(localStorage.getItem('coverStudio')||'{}'))}catch(e){}
 const persist=()=>{try{localStorage.setItem('coverStudio',JSON.stringify(S))}catch(e){}};
 
@@ -383,7 +407,7 @@ function bindControls(){
       persist();labels();if(['smart','intro','outro'].includes(k))arrange();
     });
   });
-  document.querySelectorAll('.chips').forEach(g=>{
+  document.querySelectorAll('.chips[data-k]').forEach(g=>{
     const k=g.dataset.k;
     const mark=()=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v==String(S[k]))));
     mark();
@@ -528,7 +552,8 @@ function drawMedia(s,t,alpha){
 function setLS(v){if('letterSpacing' in ctx)ctx.letterSpacing=v+'px'}
 function goldFill(x0,x1){const g=ctx.createLinearGradient(x0,0,x1,0);g.addColorStop(0,'#8c6521');g.addColorStop(.3,'#f2d88a');g.addColorStop(.55,'#c79d45');g.addColorStop(.8,'#fff0c2');g.addColorStop(1,'#a2772a');return g}
 function fitFont(w,size,txt,max){ctx.font=`${w} ${size}px "Frank Ruhl Libre",serif`;const mw=ctx.measureText(txt).width;if(mw>max){size*=max/mw;ctx.font=`${w} ${size}px "Frank Ruhl Libre",serif`}return size}
-function card(k,alpha){
+function card(k,alpha){if(S.style==='modern')return cardModern(k,alpha);if(S.style==='play')return cardPlay(k,alpha);return cardClassic(k,alpha)}
+function cardClassic(k,alpha){
   const u=Math.min(W,H),cx=W/2,cy=H/2-u*.02,mx=W*.84;
   ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='rtl';
   ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=u*.03;
@@ -545,6 +570,38 @@ function card(k,alpha){
   const fs=fitFont(700,u*.092,S.family,mx);const fw=ctx.measureText(S.family).width;
   ctx.globalAlpha=alpha*a4;ctx.fillStyle=goldFill(cx-fw/2,cx+fw/2);ctx.fillText(S.family,cx,cy+u*.155+(1-a4)*u*.025);
   setLS(0);ctx.restore();
+}
+function heebo(w,size,txt,max){ctx.font=`${w} ${size}px Heebo,sans-serif`;const mw=ctx.measureText(txt).width;if(mw>max){size*=max/mw;ctx.font=`${w} ${size}px Heebo,sans-serif`}return size}
+function cardModern(k,alpha){
+  const u=Math.min(W,H),A=S.accent||'#2f7de1',x0=W*(S.format==='tall'?.9:.88),cy=H*.5,mx=W*(S.format==='tall'?.8:.7);
+  ctx.save();ctx.direction='rtl';ctx.textAlign='right';ctx.textBaseline='middle';ctx.shadowColor='rgba(0,0,0,.5)';
+  const a0=eOut((k-.15)/.7),bh=u*.34*a0;ctx.globalAlpha=alpha;ctx.fillStyle=A;ctx.fillRect(x0+u*.03,cy-bh/2,u*.012,bh);
+  const a1=eOut((k-.35)/.8);ctx.globalAlpha=alpha*a1;setLS(u*.012);heebo(700,u*.034,S.sub,mx);ctx.fillStyle=A;ctx.shadowBlur=0;ctx.fillText(S.sub,x0+(1-a1)*u*.06,cy-u*.12);
+  const a2=eOut((k-.55)/1);ctx.globalAlpha=alpha*a2;setLS(0);heebo(800,u*.125,S.title,mx);ctx.fillStyle='#fff';ctx.shadowBlur=u*.03;ctx.fillText(S.title,x0+(1-a2)*u*.09,cy-u*.02);
+  const a3=eOut((k-1.05)/1);ctx.globalAlpha=alpha*a3;heebo(500,u*.052,S.family,mx);ctx.fillStyle='rgba(255,255,255,.92)';ctx.fillText(S.family,x0+(1-a3)*u*.07,cy+u*.095);
+  const fw=ctx.measureText(S.family).width*a3;ctx.shadowBlur=0;ctx.fillStyle=A;ctx.fillRect(x0-fw,cy+u*.135,fw,u*.006);
+  ctx.restore();
+}
+function cardPlay(k,alpha){
+  const u=Math.min(W,H),A=S.accent||'#ff8a1f',cx=W/2,cy=H/2,mx=W*.84,pal=[A,'#ffd23f','#3bceac','#ee4266','#5e60ce'];
+  ctx.save();
+  for(let i=0;i<46;i++){const r=((i*9301+49297)%233280)/233280,r2=((i*4271+1237)%9973)/9973;
+    const x=r*W,y=((r2*H+k*u*(.08+.12*r))%(H+u*.1))-u*.05,sz=u*(.008+.012*r2);
+    ctx.globalAlpha=alpha*.85*clamp(k/.6);ctx.fillStyle=pal[i%5];ctx.save();ctx.translate(x,y);ctx.rotate(k*(1+r)*2+i);ctx.fillRect(-sz,-sz/2,sz*2,sz);ctx.restore()}
+  ctx.direction='rtl';ctx.textAlign='center';ctx.textBaseline='middle';
+  const back=x=>{x=clamp(x);const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+  const a1=eOut((k-.2)/.7);ctx.globalAlpha=alpha*a1;heebo(700,u*.04,S.sub,mx);ctx.fillStyle='#fff';ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=u*.02;ctx.fillText(S.sub,cx,cy-u*.17);
+  const s2=back((k-.4)/.9);ctx.globalAlpha=alpha*clamp((k-.4)/.3);ctx.save();ctx.translate(cx,cy-u*.04);ctx.scale(s2,s2);
+  heebo(900,u*.15,S.title,mx);ctx.shadowBlur=0;ctx.fillStyle=A;ctx.fillText(S.title,u*.008,u*.01);ctx.fillStyle='#fff';ctx.fillText(S.title,0,0);ctx.restore();
+  const s3=back((k-1)/.9);ctx.globalAlpha=alpha*clamp((k-1)/.3);heebo(800,u*.055,S.family,mx*.9);const fw=ctx.measureText(S.family).width,ph=u*.095;
+  ctx.save();ctx.translate(cx,cy+u*.13);ctx.scale(s3,s3);ctx.fillStyle=A;ctx.beginPath();ctx.roundRect?ctx.roundRect(-fw/2-u*.035,-ph/2,fw+u*.07,ph,ph/2):ctx.rect(-fw/2-u*.035,-ph/2,fw+u*.07,ph);ctx.fill();ctx.fillStyle='#fff';ctx.fillText(S.family,0,u*.004);ctx.restore();
+  ctx.restore();
+}
+function drawCredits(k){
+  if(!S.credits)return;const u=Math.min(W,H),a=eOut((k-2.3)/1);if(a<=0)return;
+  ctx.save();ctx.globalAlpha=a;ctx.direction='rtl';ctx.textAlign=S.style==='modern'?'right':'center';ctx.textBaseline='middle';
+  heebo(400,u*.032,S.credits,W*.84);ctx.fillStyle='rgba(255,250,240,.9)';ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=u*.02;
+  ctx.fillText(S.credits,S.style==='modern'?W*(S.format==='tall'?.9:.88):W/2,H/2+u*(S.style==='modern'?.24:.28));ctx.restore();
 }
 function frame(t){
   const T=total();
@@ -568,7 +625,7 @@ function frame(t){
     card(t,t>S.intro-.9?clamp((S.intro-t)/.9):1);
   }
   const os=T-S.outro;
-  if(T>S.intro+S.outro&&t>os){const k=t-os;ctx.fillStyle=`rgba(8,5,2,${.6*ease(k/1.2)})`;ctx.fillRect(0,0,W,H);card(k-.3,1)}
+  if(T>S.intro+S.outro&&t>os){const k=t-os;ctx.fillStyle=`rgba(8,5,2,${.6*ease(k/1.2)})`;ctx.fillRect(0,0,W,H);card(k-.3,1);drawCredits(k-.3)}
   if(S.letterbox&&S.format==='wide'){const bh=(H-W/2.39)/2;ctx.fillStyle='#000';ctx.fillRect(0,0,W,bh);ctx.fillRect(0,H-bh,W,bh)}
   drawLyrics(t);
   let blk=t<.9?1-t/.9:0;if(t>T-1.4)blk=Math.max(blk,clamp((t-(T-1.4))/1.2));
@@ -590,6 +647,36 @@ function drawTimeline(){
   tx.fillStyle='rgba(214,176,98,.9)';tx.fillRect(0,h-10,X(S.intro),4);tx.fillRect(X(T-S.outro),h-10,w-X(T-S.outro),4);
   tx.font='500 11px Heebo';tx.fillStyle='#d6b062';tx.textBaseline='bottom';tx.fillText('פתיח',4,h);tx.textAlign='right';tx.fillText('סיום',w-4,h);tx.textAlign='left';
   const px=X(curT);tx.fillStyle='#fff';tx.fillRect(px-1,0,2,h);
+}
+
+/* ---------- templates ---------- */
+const TPL=[
+ {id:'family',name:'קאבר משפחתי',desc:'שיר משפחתי, חם ומרגש',bg:'linear-gradient(135deg,#3b2a16,#0d0905)',set:{title:'אל תיפול',sub:'קאבר',family:'משפחת דהן',credits:'',style:'classic',accent:'#d6b062',look:'warm',every:4,trans:'mix',pulse:true}},
+ {id:'project',name:'הצגת פרויקט',desc:'פרויקט כיתתי או קבוצתי',bg:'linear-gradient(135deg,#2f7de1,#0b1f3d)',set:{title:'שם הפרויקט',sub:'פרויקט כיתה ו׳',family:'בית הספר שלנו',credits:'הוכן על ידי: שמות התלמידים',style:'modern',accent:'#2f7de1',look:'natural',every:8,trans:'fade',pulse:false}},
+ {id:'research',name:'עבודת חקר',desc:'שאלה, ממצאים ומסקנות בכתוביות',bg:'linear-gradient(135deg,#13896f,#06231d)',set:{title:'שאלת החקר',sub:'עבודת חקר',family:'שם התלמיד או התלמידה',credits:'מנחה: שם המורה',style:'modern',accent:'#13896f',look:'natural',every:16,trans:'fade',pulse:false}},
+ {id:'robotics',name:'תחרות רובוטיקה',desc:'קצב מהיר ומראה טכנולוגי',bg:'linear-gradient(135deg,#00b3c7,#061a2b)',set:{title:'הרובוט שלנו',sub:'תחרות רובוטיקה',family:'קבוצת רובוכיף',credits:'חברי הצוות: ...',style:'modern',accent:'#00b3c7',look:'cool',every:2,trans:'mix',pulse:true}},
+ {id:'trip',name:'טיול שנתי',desc:'שמח, צבעוני וקופצני',bg:'linear-gradient(135deg,#ff8a1f,#ffd23f)',set:{title:'הטיול השנתי',sub:'שכבת ח׳',family:'תשפ״ז',credits:'',style:'play',accent:'#ff8a1f',look:'bright',every:4,trans:'mix',pulse:true}},
+ {id:'graduation',name:'מסיבת סיום',desc:'חגיגי ויוקרתי, בזהב',bg:'linear-gradient(135deg,#6b4b1c,#120c05)',set:{title:'יוצאים לדרך',sub:'מסיבת סיום',family:'מחזור תשפ״ז',credits:'באהבה, צוות בית הספר',style:'classic',accent:'#d6b062',look:'gold',every:4,trans:'fade',pulse:false}},
+ {id:'thanks',name:'תודה למורה',desc:'סרטון הוקרה רגוע',bg:'linear-gradient(135deg,#a44a5f,#2a0f17)',set:{title:'תודה לך',sub:'מכל התלמידים',family:'המורה האהובה',credits:'',style:'classic',accent:'#d6b062',look:'warm',every:8,trans:'fade',pulse:false}},
+ {id:'event',name:'חגיגה כיתתית',desc:'חג, יום הולדת או אירוע',bg:'linear-gradient(135deg,#e0457b,#5e60ce)',set:{title:'חגיגת חנוכה',sub:'כיתה ד׳ 2',family:'שמחים ביחד',credits:'',style:'play',accent:'#e0457b',look:'bright',every:4,trans:'mix',pulse:true}}];
+let tplPrev=null;
+function swatch(t){const d=document.createElement('div');d.className='sw';d.style.background=t.bg;d.textContent=t.set.title;return d}
+function refreshControls(){
+  document.querySelectorAll('input[data-k],textarea[data-k]').forEach(el=>{const k=el.dataset.k;if(el.type==='checkbox')el.checked=!!S[k];else el.value=S[k]});
+  document.querySelectorAll('.chips[data-k]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v==String(S[g.dataset.k])))));
+  labels();setFormat();arrange();lyrInfo();
+}
+function applyTpl(id,silent){const t=TPL.find(x=>x.id===id);if(!t)return;
+  tplPrev=JSON.parse(JSON.stringify(S));Object.assign(S,t.set,{tpl:id});persist();refreshControls();renderTpls();
+  const info=$('#tplInfo');info.textContent=`נבחרה התבנית "${t.name}". מחליפים את הטקסטים בשלב 3. `;
+  const u=document.createElement('button');u.className='undo';u.textContent='ביטול';u.onclick=()=>{if(tplPrev){Object.assign(S,tplPrev);tplPrev=null;persist();refreshControls();renderTpls();info.textContent='חזרנו להגדרות הקודמות.'}};info.append(u);
+  if(!silent&&!playing){seek(0);play()}}
+function renderTpls(){
+  const g=$('#tpls');g.textContent='';
+  TPL.forEach(t=>{const b=document.createElement('button');b.className='tpl';b.setAttribute('aria-pressed',String(S.tpl===t.id));
+    const n=document.createElement('span');n.textContent=t.name;b.append(swatch(t),n);b.onclick=()=>applyTpl(t.id);g.append(b)});
+  const gal=$('#tgal');if(gal&&!gal.childElementCount)TPL.forEach(t=>{const a=document.createElement('a');a.href='#tpl-'+t.id;
+    const bb=document.createElement('b');bb.textContent=t.name;const sm=document.createElement('small');sm.textContent=t.desc;a.append(swatch(t),bb,sm);gal.append(a)});
 }
 
 /* ---------- lyrics ---------- */
@@ -899,9 +986,9 @@ addEventListener('keydown',e=>{if(syncing)return;if(e.code==='Space'&&!/INPUT|BU
 new ResizeObserver(drawTimeline).observe(tl);
 
 let started=false;
-function route(){const st=location.hash==='#studio';$('#home').hidden=st;$('#studio').hidden=!st;if(location.hash==='#how')document.getElementById('how').scrollIntoView();else scrollTo(0,0);if(st){drawTimeline();if(!started){started=true;play()}}else pause()}
+function route(){if(location.hash.startsWith('#tpl-')){const id=location.hash.slice(5);location.replace('#studio');applyTpl(id,true);route();return}const st=location.hash==='#studio';$('#home').hidden=st;$('#studio').hidden=!st;if(location.hash==='#how')document.getElementById('how').scrollIntoView();else scrollTo(0,0);if(st){drawTimeline();if(!started){started=true;play()}}else pause()}
 addEventListener('hashchange',route);
-bindControls();setFormat();arrange();lyrInfo();
+bindControls();setFormat();arrange();lyrInfo();renderTpls();
 (document.fonts?document.fonts.load('900 40px "Frank Ruhl Libre"').then(()=>document.fonts.load('700 40px Heebo')):Promise.resolve()).finally(()=>{requestAnimationFrame(loop);route()});
 }
 </script>
