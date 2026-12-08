@@ -73,6 +73,7 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 .bin{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
 .clip{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:grab;position:relative}
 .clip.off{opacity:.4}.clip.over{outline:2px dashed var(--gold)}
+#expOv{border:0;border-radius:18px;padding:22px;max-width:360px;width:92vw;background:#17133a;color:#fff;text-align:center}#expOv::backdrop{background:#000b}#expOv h3{margin:0 0 12px}#expOv .eb{height:12px;background:#2d2858;border-radius:8px;overflow:hidden}#expOv .eb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d6b062,#f3d98a);transition:width .3s}#expOv #expTxt{font-size:18px;font-weight:700;margin:10px 0 4px}#expOv #expStop{margin-top:14px;width:100%;background:#dc2626;color:#fff;border:0;font-size:17px;padding:12px}.lenRow select{margin-inline-start:6px}
 #skToast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9999;padding:12px 20px;border-radius:14px;font-weight:700;font-size:16px;box-shadow:0 8px 30px #0006;max-width:92vw;text-align:center}#skToast.ok{background:#16a34a;color:#fff}#skToast.warn{background:#f59e0b;color:#1a1200}#skToast[hidden]{display:none}
 .clip.lift{opacity:.35}.dragGhost{position:fixed;z-index:9998;pointer-events:none;width:110px;border-radius:10px;box-shadow:0 10px 30px #0008;transform:translate(-50%,-60%) scale(1.05);opacity:.92}
 #bin.dragging{touch-action:none}#bin .clip,#bin .clip img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
@@ -870,7 +871,7 @@ body.sk-locked #studio main,body.sk-locked #studio .band,body.sk-locked #admin .
 </div></section>
 
 <section class="lp-final"><div class="lp-in"><h2>הרגע הבא שלכם מחכה לסרטון</h2><p>פותחים את העורך, בוחרים תבנית, ומתחילים.</p><div class="lp-cta" style="justify-content:center"><a class="lp-btn" href="#studio">פותחים את העורך</a></div></div></section>
-<footer class="lp-foot"><div class="lp-in"><span><a class="rk-f" href="https://robokeff.co.il" target="_blank" rel="noopener" aria-label="רובוכיף"><img src="img/robokeff-logo.png" alt="רובוכיף" width="48" height="40"></a> StudioKeff <span class="vtag">v1.31.0</span> · מבית <a href="https://robokeff.co.il" target="_blank" rel="noopener">RoboKeff</a> · <a href="#admin">כניסת מנהל</a> · <a href="terms.html">תקנון</a> · <a href="privacy.html">פרטיות</a> · <a href="accessibility.html">נגישות</a> · <button class="flink" data-cookies>הגדרות עוגיות</button></span><span>הקבצים נטענים ישירות לדפדפן ולא נשמרים בשום שרת</span></div></footer>
+<footer class="lp-foot"><div class="lp-in"><span><a class="rk-f" href="https://robokeff.co.il" target="_blank" rel="noopener" aria-label="רובוכיף"><img src="img/robokeff-logo.png" alt="רובוכיף" width="48" height="40"></a> StudioKeff <span class="vtag">v1.32.0</span> · מבית <a href="https://robokeff.co.il" target="_blank" rel="noopener">RoboKeff</a> · <a href="#admin">כניסת מנהל</a> · <a href="terms.html">תקנון</a> · <a href="privacy.html">פרטיות</a> · <a href="accessibility.html">נגישות</a> · <button class="flink" data-cookies>הגדרות עוגיות</button></span><span>הקבצים נטענים ישירות לדפדפן ולא נשמרים בשום שרת</span></div></footer>
 </div>
 <div id="studio" hidden>
 <header class="nav"><a class="brand" href="#" aria-label="StudioKeff, דף הבית"><svg><use href="#mark"/></svg><span class="wm"><span>Studio<b>Keff</b></span><small>עורך סרטונים בעברית</small></span></a><div class="acct" style="gap:14px"><div class="skacct" data-sk></div><div class="navr"><a class="wabtn" data-wa-site href="#" aria-label="שיתוף האתר בוואטסאפ"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span>שיתוף בוואטסאפ</span></a><button class="themeTog" data-themetog role="switch" aria-checked="false" aria-label="מעבר בין רקע בהיר לכהה" title="רקע בהיר / כהה"><span class="kn"></span><svg class="su" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="mo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><a class="navic" href="#" aria-label="דף הבית" title="דף הבית"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></a></div></div></header>
@@ -903,7 +904,7 @@ body.sk-locked #studio main,body.sk-locked #studio .band,body.sk-locked #admin .
   </section>
 
   <aside class="panel">
-    <div class="panelbar"><span class="vtag" style="margin-inline-end:auto">StudioKeff v1.31.0</span><button id="openAll">פתיחת כל השלבים</button><button id="closeAll">סגירת הכול</button></div>
+    <div class="panelbar"><span class="vtag" style="margin-inline-end:auto">StudioKeff v1.32.0</span><button id="openAll">פתיחת כל השלבים</button><button id="closeAll">סגירת הכול</button></div>
     <div class="draftbar" id="draftBar" hidden role="status"><span id="draftTxt"></span><div><button class="btn gold sm" id="draftGo" type="button">המשך הטיוטה</button><button class="btn sm" id="draftNo" type="button">התחלה חדשה</button></div></div>
     <div class="subnote" id="subNote" hidden role="status"></div>
     <button class="quickbtn" type="button" data-quick><i aria-hidden="true">⚡</i><span><b>מצב מהיר</b><small>סרטון מוכן ב-3 צעדים</small></span></button>
@@ -1025,6 +1026,7 @@ body.sk-locked #studio main,body.sk-locked #studio .band,body.sk-locked #admin .
       <div class="chips" data-k="quality"><button data-v="hd">720p · קובץ קטן</button><button data-v="fhd">1080p · מומלץ</button><button data-v="4k">4K · איכות מקסימלית</button></div>
       <p class="info" id="qInfo" style="margin:0"></p>
       <div class="promoRow"><label class="tog"><input type="checkbox" id="promoChk" checked>דף סיום "נוצר ב-StudioKeff" (3 שניות בסוף)</label><p class="info" id="promoInfo" style="margin:4px 0 0"></p></div>
+      <label class="tog lenRow">⏱ אורך הסרטון: <select id="maxLen"><option value="0">כל השיר</option><option value="120">2 דקות</option><option value="90">דקה וחצי</option><option value="60">דקה</option><option value="30">30 שניות</option></select></label><p class="info" style="margin:2px 0 8px">היצירה לוקחת בערך כמו אורך הסרטון. סרטון קצר יותר נוצר מהר יותר.</p>
       <button class="btn gold" id="exp">יצירת הסרטון הסופי</button>
       <div class="bar" hidden id="pbar"><i></i></div>
       <p class="info" id="status"></p>
@@ -1035,6 +1037,7 @@ body.sk-locked #studio main,body.sk-locked #studio .band,body.sk-locked #admin .
       <button class="btn" id="cloudBtn" hidden>שמירה בגלריה שלי</button>
       <button class="btn" id="cancel" hidden>ביטול</button>
       <video class="out" id="outV" controls hidden></video>
+      <dialog id="expOv" class="expOv" aria-labelledby="expT"><h3 id="expT">🎬 יוצרים את הסרטון…</h3><div class="eb"><i id="expBar"></i></div><p id="expTxt" class="info">0%</p><p class="info">משאירים את המסך פתוח עד הסוף. היצירה שקטה, בלי צליל ברמקול.</p><label class="tog"><input type="checkbox" id="expHear"> לשמוע תוך כדי</label><button class="btn" id="expStop" type="button">⏹ עצירה וביטול</button></dialog>
       <div class="shareP" id="shareP" hidden><div class="shh"><b>📲 שיתוף לרשתות</b><small id="shareFmt"></small></div><p class="info" style="margin:4px 0 10px">לכל רשת הפורמט שמתאים לה. אם הפורמט לא מתאים, העורך יוצר גרסה חדשה בלחיצה. בטלפון השיתוף נפתח ישר לאפליקציה.</p><div class="shareG" id="shareG"></div></div>
     </div>
   </aside>
@@ -1203,7 +1206,7 @@ const fmt=s=>{s=Math.max(0,s);return Math.floor(s/60)+':'+String(Math.floor(s%60
 const once=(el,ev)=>new Promise((r,j)=>{el.addEventListener(ev,r,{once:true});el.addEventListener('error',j,{once:true})});
 const status=m=>{$('#status').textContent=m};
 function toast(msg,ok=true){let t=document.getElementById('skToast');if(!t){t=document.createElement('div');t.id='skToast';t.setAttribute('role','status');document.body.append(t)}t.textContent=msg;t.className=ok?'ok':'warn';t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>{t.hidden=true},ok?4500:8000)}
-const total=()=>song?song.dur:Math.max(S.intro+S.outro+2,segs.length?segs[segs.length-1].end:0);
+const total=()=>song?(S.maxLen>0?Math.min(song.dur,S.maxLen):song.dur):Math.max(S.intro+S.outro+2,segs.length?segs[segs.length-1].end:0);
 
 /* ---------- controls ---------- */
 function bindControls(){
@@ -1266,7 +1269,7 @@ function arrange(){
   segs=[];
   const act=media.filter(m=>m.on);
   if(act.length){
-    const T=song?song.dur:Math.max(S.intro+S.outro+act.length*2.5,12);
+    const T=song?total():Math.max(S.intro+S.outro+act.length*2.5,12);
     const per=song?song.period:.5;
     const beats=song?song.beats:Array.from({length:Math.ceil(T/per)},(_,i)=>i*per);
     let thr=Infinity;
@@ -1762,7 +1765,7 @@ $('#cdOk').onclick=()=>{const m=cdM;if(!m)return closeCd();
   m.start=+$('#cdStart').value||0;m.fav=$('#cdFav').checked;m.vol=+$('#cdVol').value;
   const snd=$('#cdSnd').checked;if(snd&&!m.sound)soundFor(m);m.sound=snd;m.el.muted=!snd;
   closeCd();renderBin();arrange();};
-function soundFor(m){graph();if(!actx||m.g)return;try{const sn=actx.createMediaElementSource(m.el);m.g=actx.createGain();m.g.gain.value=0;sn.connect(m.g);m.g.connect(actx.destination);m.g.connect(mdest)}catch(e){}}
+function soundFor(m){graph();if(!actx||m.g)return;try{const sn=actx.createMediaElementSource(m.el);m.g=actx.createGain();m.g.gain.value=0;sn.connect(m.g);m.g.connect(spk||actx.destination);m.g.connect(mdest)}catch(e){}}
 
 /* ---------- playback ---------- */
 function syncVideos(t){
@@ -1775,9 +1778,10 @@ function syncVideos(t){
     if(r.play&&playing){if(Math.abs(el.currentTime-r.mt)>.3)el.currentTime=r.mt;if(el.paused)el.play().catch(()=>{})}
     else{if(!el.paused)el.pause();if(!el.seeking&&Math.abs(el.currentTime-r.mt)>.04)el.currentTime=r.mt}}
 }
+let spk=null;
 function graph(){
   if(actx)return;
-  try{actx=new AudioContext();const src=actx.createMediaElementSource(audio);gain=actx.createGain();src.connect(gain);gain.connect(actx.destination);mdest=actx.createMediaStreamDestination();gain.connect(mdest)}catch(e){}
+  try{actx=new AudioContext();spk=actx.createGain();spk.connect(actx.destination);const src=actx.createMediaElementSource(audio);gain=actx.createGain();src.connect(gain);gain.connect(spk);mdest=actx.createMediaStreamDestination();gain.connect(mdest)}catch(e){}
 }
 function clock(){return song?audio.currentTime:(performance.now()-t0)/1000}
 function ensureSound(){for(const m of media){if(m.kind!=='video')continue;if(m.sound){soundFor(m);m.el.muted=false;m.el.volume=1}else if(!m.g)m.el.muted=true}}
@@ -1801,7 +1805,7 @@ let nowId=null,scrubbing=false,wasPlaying=false;
 let duckV=1;
 function loop(){
   let t=playing?clock():curT;
-  if(playing&&!song&&t>=total()){if(exporting&&stopRec)stopRec();pause();t=total()}
+  if(playing&&t>=total()){if(exporting&&stopRec)stopRec();pause();t=total()}
   curT=t;syncVideos(t);frame(t);drawTimeline();
   {const T=total(),fade=clamp(Math.min(t/.6,(T-t)/2.5)),cs=segs.length?segs[segAt(t)]:null,dT=cs&&cs.m.sound&&cs.m.kind==='video'?.1:1;duckV+=(dT-duckV)*.12;const duck=duckV;
    const nd=nrSync(t);if(gain)gain.gain.value=fade*duck*(1-nd);
@@ -1823,19 +1827,32 @@ async function exportVideo(){
   if(!window.MediaRecorder||!cv.captureStream){status('הדפדפן הזה לא תומך בייצוא. כדאי לנסות ב-Chrome במחשב.');return}
   graph();if(actx.state==='suspended')await actx.resume();
   await loadTFont();
-  pause();seek(0);await new Promise(r=>setTimeout(r,700));
+  pause();seek(0);ensureSound();await new Promise(r=>setTimeout(r,700));
+  if(spk)spk.gain.value=$('#expHear').checked?1:0;
+  let wl=null;try{wl=await navigator.wakeLock.request('screen')}catch(e){}
   const stream=cv.captureStream(30);mdest.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr));
   const mime=['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';
   lastExt=mime.includes('mp4')?'mp4':'webm';
   const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:Math.round((S.format==='square'?16e6:22e6)*({hd:.45,fhd:1,'4k':2.6}[S.quality]||1)),audioBitsPerSecond:320000});
   const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
   let cancelled=false;thumbShot=null;lastShareUrl=null;
-  exporting=true;lock(true);status(`מקליט את הסרטון בזמן אמת (${fmt(total())}). כדאי להשאיר את החלון גלוי עד הסוף.`);
+  exporting=true;lock(true);status(`יוצר את הסרטון (${fmt(total())}). משאירים את המסך פתוח עד הסוף.`);
   const done=new Promise(r=>rec.onstop=r);
   stopRec=()=>{if(rec.state!=='inactive')rec.stop()};
-  $('#cancel').onclick=()=>{cancelled=true;pause();stopRec()};
+  const doCancel=()=>{cancelled=true;pause();stopRec()};
+  $('#cancel').onclick=doCancel;$('#expStop').onclick=doCancel;
+  $('#expHear').onchange=e=>{if(spk)spk.gain.value=e.target.checked?1:0};
+  const eov=$('#expOv');try{eov.showModal()}catch(e){eov.setAttribute('open','')}eov.oncancel=e=>{e.preventDefault()};
+  const T0=Date.now(),TT=total();
+  const tick=setInterval(()=>{const f=Math.min(1,curT/Math.max(.1,TT));$('#expBar').style.width=(f*100).toFixed(1)+'%';const left=Math.max(0,TT-curT);$('#expTxt').textContent=`${Math.round(f*100)}% · נשארו בערך ${fmt(left)}`;
+    if(Date.now()-T0>(TT+20)*1000&&stopRec)stopRec()},400);
+  const vis=()=>{if(!exporting)return;if(document.hidden){if(rec.state==='recording'){rec.pause();audio.pause();media.forEach(m=>m.kind==='video'&&m.el.pause())}}
+    else if(rec.state==='paused'){audio.play().catch(()=>{});rec.resume();status('חזרנו ליצירת הסרטון.')}};
+  document.addEventListener('visibilitychange',vis);
   rec.start(1000);await play();
-  await done;exporting=false;stopRec=null;lock(false);stream.getVideoTracks().forEach(t=>t.stop());
+  await done;clearInterval(tick);document.removeEventListener('visibilitychange',vis);try{wl&&wl.release()}catch(e){}
+  try{eov.close()}catch(e){eov.removeAttribute('open')}if(spk)spk.gain.value=1;audio.pause();media.forEach(m=>m.kind==='video'&&m.el.pause());
+  exporting=false;stopRec=null;lock(false);stream.getVideoTracks().forEach(t=>t.stop());
   if(cancelled){status('הייצוא בוטל.');return}
   lastBlob=new Blob(chunks,{type:lastExt==='mp4'?'video/mp4':'video/webm'});lastFmt=S.format;lastDur=total();setTimeout(renderShare,50);
   const ov=$('#outV');ov.src=URL.createObjectURL(lastBlob);ov.hidden=false;
@@ -2284,7 +2301,7 @@ function pcmWav(b64,rate){const bin=atob(b64),n=bin.length,buf=new ArrayBuffer(4
 function nrCaptions(text,dur){const parts=text.replace(/\s+/g,' ').split(/(?<=[.!?…:])\s+|\n+/).map(x=>x.trim()).filter(Boolean);
   const out=[];parts.forEach(p=>{if(p.length<=70){out.push(p);return}const w=p.split(' ');let cur='';w.forEach(x=>{if((cur+' '+x).trim().length>60){out.push(cur.trim());cur=x}else cur+=' '+x});if(cur.trim())out.push(cur.trim())});
   const tot=out.reduce((a,x)=>a+x.length+6,0);let t=0;return out.map(x=>{const d=dur*(x.length+6)/tot,c={t0:t,t1:t+d,x};t+=d;return c})}
-function nrWire(){graph();if(!actx||!nr.el||nr.g)return;try{const s=actx.createMediaElementSource(nr.el);nr.g=actx.createGain();s.connect(nr.g);nr.g.connect(actx.destination);nr.g.connect(mdest)}catch(e){}}
+function nrWire(){graph();if(!actx||!nr.el||nr.g)return;try{const s=actx.createMediaElementSource(nr.el);nr.g=actx.createGain();s.connect(nr.g);nr.g.connect(spk||actx.destination);nr.g.connect(mdest)}catch(e){}}
 $('#nrGo').onclick=async()=>{const text=$('#nrText').value.trim(),msg=$('#nrMsg');if(text.length<2){msg.textContent='כתבו טקסט להקראה.';return}
   const b=$('#nrGo');busy(b,true,'מקליט קריינות… (עד דקה)');msg.textContent='';
   try{const r=await aiCall({action:'tts',text,voice:nr.voice,style:$('#nrStyle').value});aiQ(r);
@@ -2330,7 +2347,7 @@ function qStat(){const v=media.filter(m=>m.on).length;$('#qSongS').textContent=s
   $('#qMedS').textContent=v?`✓ ${v} תמונות וסרטונים`:'עוד לא נבחרו תמונות';$('#qMedS').className=v?'qok':'qno';$('#qNext2').disabled=!v;if(!song&&v&&!genBusy)maybeAutoMusic()}
 ['title','sub','family'].forEach(k=>{const i=$('#q_'+k);if(i)i.oninput=()=>{S[k]=i.value;persist();refreshControls();saveDraftSoon()}});
 $('#qSong').onclick=()=>$('#songIn').click();$('#qMed').onclick=()=>$('#mediaIn').click();
-function qReady(){clearInterval(qTimer);$('#qSum').textContent=`${S.title||'הסרטון שלכם'} · ${media.filter(m=>m.on).length} קטעים · ${song?fmt(song.dur):''}`}
+function qReady(){clearInterval(qTimer);$('#qSum').textContent=`${S.title||'הסרטון שלכם'} · ${media.filter(m=>m.on).length} קטעים · ${song?fmt(total()):''}`}
 $('#qNext2').onclick=()=>qShow(3);$('#qBack2').onclick=()=>qShow(1);$('#qBack3').onclick=()=>qShow(2);
 $('#qPlay').onclick=()=>{qClose();seek(0);play()};
 $('#qExp').onclick=()=>{qClose();$('#exp').click()};
@@ -2720,7 +2737,7 @@ $('#waShare').onclick=async()=>{
 
 
 /* ---------- version + auto update ---------- */
-const APP_VERSION='1.31.0';
+const APP_VERSION='1.32.0';
 {const show=(v,fn)=>{if(exporting)return setTimeout(()=>show(v,fn),15000);$('#updT').textContent=v?`גרסה חדשה זמינה: v${v}`:'גרסה חדשה של StudioKeff זמינה';$('#upd').hidden=false;$('#updGo').onclick=fn};
  const busy=()=>exporting||playing||media.length>0;
  const reloadNow=()=>location.reload();
@@ -2741,6 +2758,7 @@ $('#mediaBtn').onclick=()=>$('#mediaIn').click();
 $('#songIn').onchange=e=>{if(e.target.files[0])loadSong(e.target.files[0]);e.target.value=''};
 $('#songVidIn').onchange=e=>{if(e.target.files[0])loadSong(e.target.files[0]);e.target.value=''};
 document.addEventListener('click',e=>{if(e.target.id==='songVidLnk'){e.preventDefault();$('#songVidIn').click()}});
+{const ml=$('#maxLen');ml.value=String(S.maxLen||0);ml.onchange=()=>{S.maxLen=+ml.value;persist();arrange();if(curT>total())seek(0);status(S.maxLen?`הסרטון יהיה באורך ${fmt(total())} והשיר ידעך בסוף.`:'הסרטון יהיה באורך כל השיר.')}}
 $('#mediaIn').onchange=e=>{addFiles(e.target.files);e.target.value=''};
 $('#play').onclick=()=>playing?pause():play();
 $('#shuffle').onclick=()=>{for(let i=media.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[media[i],media[j]]=[media[j],media[i]]}renderBin();arrange()};
