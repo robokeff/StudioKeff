@@ -76,6 +76,15 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 #expOv{border:0;border-radius:18px;padding:22px;max-width:360px;width:92vw;background:#17133a;color:#fff;text-align:center}#expOv::backdrop{background:#000b}#expOv h3{margin:0 0 12px}#expOv .eb{height:12px;background:#2d2858;border-radius:8px;overflow:hidden}#expOv .eb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d6b062,#f3d98a);transition:width .3s}#expOv #expTxt{font-size:18px;font-weight:700;margin:10px 0 4px}#expOv #expStop{margin-top:14px;width:100%;background:#dc2626;color:#fff;border:0;font-size:17px;padding:12px}.lenRow select{margin-inline-start:6px}
 #cdPv video,#cdPv img{width:100%;max-height:42vh;object-fit:contain;background:#000;border-radius:10px;display:block}.cdTl{position:relative;display:block;height:6px;background:#2d2858;border-radius:4px;margin:4px 0 8px}.cdTl i{position:absolute;top:-4px;width:4px;height:14px;background:#d6b062;border-radius:2px;transform:translateX(50%)}#cdPlay{margin-top:4px}
 .lenBox{margin:6px 0}.lenChips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}.lenC{border:1px solid #3a3470;background:#1d1846;color:#fff;border-radius:10px;padding:7px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;font:inherit}.lenC b{font-size:14px}.lenC small{font-size:11px;opacity:.75}.lenC[aria-pressed=true]{background:linear-gradient(135deg,#d6b062,#f3d98a);color:#1a1200;border-color:#d6b062}html[data-site=light] .lenC{background:#f4f1ff;color:#1d1846;border-color:#d6d0f2}
+#instPop{border:0;border-radius:24px;padding:26px 22px 18px;width:min(380px,92vw);background:linear-gradient(160deg,#2a1f6e,#17133a 60%);color:#fff;box-shadow:0 30px 80px #000a;text-align:right}
+#instPop::backdrop{background:#0009;backdrop-filter:blur(3px)}
+#instPop[open]{animation:ipIn .35s cubic-bezier(.2,.9,.3,1.2)}@keyframes ipIn{from{transform:translateY(40px) scale(.95);opacity:0}}
+.ipX{position:absolute;top:10px;left:12px;background:#ffffff1a;border:0;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:15px}
+.ipHead{display:flex;gap:14px;align-items:center;margin-bottom:14px}.ipHead img{border-radius:18px;box-shadow:0 8px 24px #7b5cff88}.ipHead h2{margin:0;font-size:21px}.ipHead p{margin:3px 0 0;opacity:.8;font-size:14px}
+.ipList{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:7px;font-size:15px}.ipList li{background:#ffffff10;border-radius:10px;padding:8px 12px}
+.ipGo{width:100%;font-size:18px;padding:14px}.ipSteps{margin:0 0 6px;padding-inline-start:20px;line-height:1.9;font-size:15px}.ipSteps svg{vertical-align:-4px;color:#7ab8ff}
+.ipLater{display:block;margin:10px auto 0;background:none;border:0;color:#fff;opacity:.65;cursor:pointer;font:inherit;text-decoration:underline}
+@media(prefers-reduced-motion:reduce){#instPop[open]{animation:none}}
 #skToast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9999;padding:12px 20px;border-radius:14px;font-weight:700;font-size:16px;box-shadow:0 8px 30px #0006;max-width:92vw;text-align:center}#skToast.ok{background:#16a34a;color:#fff}#skToast.warn{background:#f59e0b;color:#1a1200}#skToast[hidden]{display:none}
 .clip.lift{opacity:.35}.dragGhost{position:fixed;z-index:9998;pointer-events:none;width:110px;border-radius:10px;box-shadow:0 10px 30px #0008;transform:translate(-50%,-60%) scale(1.05);opacity:.92}
 #bin.dragging{touch-action:none}#bin .clip,#bin .clip img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
@@ -771,6 +780,15 @@ body.sk-locked #studio main,body.sk-locked #studio .band,body.sk-locked #admin .
 </style>
 </head>
 <body>
+<dialog id="instPop" class="instPop" aria-labelledby="ipT">
+ <button class="ipX" id="ipX" type="button" aria-label="סגירה">✕</button>
+ <div class="ipHead"><img src="icons/icon-192.png" alt="" width="72" height="72"><div><h2 id="ipT">התקינו את StudioKeff</h2><p>אפליקציה על המסך, בלחיצה אחת</p></div></div>
+ <ul class="ipList"><li>🚀 נפתח מהר ישר מהמסך הראשי</li><li>🎬 מסך מלא, בלי שורת כתובת</li><li>💾 הטיוטות נשמרות במכשיר</li><li>🆓 חינם, בלי חנות אפליקציות</li></ul>
+ <div id="ipAndroid"><button class="btn gold ipGo" id="ipGo" type="button">📲 התקנה עכשיו</button></div>
+ <div id="ipIos" hidden><ol class="ipSteps"><li>לוחצים על <b>שיתוף</b> <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8"/></svg> בתחתית Safari</li><li>גוללים ובוחרים <b>"הוספה למסך הבית"</b> ➕</li><li>לוחצים <b>"הוסף"</b> למעלה</li></ol></div>
+ <div id="ipOther" hidden><ol class="ipSteps"><li>פותחים את האתר ב-<b>Chrome</b></li><li>לוחצים על <b>⋮</b> למעלה</li><li>בוחרים <b>"התקנת אפליקציה"</b> או <b>"הוספה למסך הבית"</b></li></ol></div>
+ <button class="ipLater" id="ipLater" type="button">לא עכשיו</button>
+</dialog>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
 <linearGradient id="gG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#fff4fa"/><stop offset="1" stop-color="#ffe066"/></linearGradient>
@@ -873,7 +891,7 @@ body.sk-locked #studio main,body.sk-locked #studio .band,body.sk-locked #admin .
 </div></section>
 
 <section class="lp-final"><div class="lp-in"><h2>הרגע הבא שלכם מחכה לסרטון</h2><p>פותחים את העורך, בוחרים תבנית, ומתחילים.</p><div class="lp-cta" style="justify-content:center"><a class="lp-btn" href="#studio">פותחים את העורך</a></div></div></section>
-<footer class="lp-foot"><div class="lp-in"><span><a class="rk-f" href="https://robokeff.co.il" target="_blank" rel="noopener" aria-label="רובוכיף"><img src="img/robokeff-logo.png" alt="רובוכיף" width="48" height="40"></a> StudioKeff <span class="vtag">v1.34.0</span> · מבית <a href="https://robokeff.co.il" target="_blank" rel="noopener">RoboKeff</a> · <a href="#admin">כניסת מנהל</a> · <a href="terms.html">תקנון</a> · <a href="privacy.html">פרטיות</a> · <a href="accessibility.html">נגישות</a> · <button class="flink" data-cookies>הגדרות עוגיות</button></span><span>הקבצים נטענים ישירות לדפדפן ולא נשמרים בשום שרת</span></div></footer>
+<footer class="lp-foot"><div class="lp-in"><span><a class="rk-f" href="https://robokeff.co.il" target="_blank" rel="noopener" aria-label="רובוכיף"><img src="img/robokeff-logo.png" alt="רובוכיף" width="48" height="40"></a> StudioKeff <span class="vtag">v1.35.0</span> · מבית <a href="https://robokeff.co.il" target="_blank" rel="noopener">RoboKeff</a> · <a href="#admin">כניסת מנהל</a> · <a href="terms.html">תקנון</a> · <a href="privacy.html">פרטיות</a> · <a href="accessibility.html">נגישות</a> · <button class="flink" data-cookies>הגדרות עוגיות</button></span><span>הקבצים נטענים ישירות לדפדפן ולא נשמרים בשום שרת</span></div></footer>
 </div>
 <div id="studio" hidden>
 <header class="nav"><a class="brand" href="#" aria-label="StudioKeff, דף הבית"><svg><use href="#mark"/></svg><span class="wm"><span>Studio<b>Keff</b></span><small>עורך סרטונים בעברית</small></span></a><div class="acct" style="gap:14px"><div class="skacct" data-sk></div><div class="navr"><a class="wabtn" data-wa-site href="#" aria-label="שיתוף האתר בוואטסאפ"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span>שיתוף בוואטסאפ</span></a><button class="themeTog" data-themetog role="switch" aria-checked="false" aria-label="מעבר בין רקע בהיר לכהה" title="רקע בהיר / כהה"><span class="kn"></span><svg class="su" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="mo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button><a class="navic" href="#" aria-label="דף הבית" title="דף הבית"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></a></div></div></header>
@@ -906,7 +924,7 @@ body.sk-locked #studio main,body.sk-locked #studio .band,body.sk-locked #admin .
   </section>
 
   <aside class="panel">
-    <div class="panelbar"><span class="vtag" style="margin-inline-end:auto">StudioKeff v1.34.0</span><button id="openAll">פתיחת כל השלבים</button><button id="closeAll">סגירת הכול</button></div>
+    <div class="panelbar"><span class="vtag" style="margin-inline-end:auto">StudioKeff v1.35.0</span><button id="openAll">פתיחת כל השלבים</button><button id="closeAll">סגירת הכול</button></div>
     <div class="draftbar" id="draftBar" hidden role="status"><span id="draftTxt"></span><div><button class="btn gold sm" id="draftGo" type="button">המשך הטיוטה</button><button class="btn sm" id="draftNo" type="button">התחלה חדשה</button></div></div>
     <div class="subnote" id="subNote" hidden role="status"></div>
     <button class="quickbtn" type="button" data-quick><i aria-hidden="true">⚡</i><span><b>מצב מהיר</b><small>סרטון מוכן ב-3 צעדים</small></span></button>
@@ -1883,6 +1901,7 @@ async function exportVideo(){
   try{if(SB&&me&&me.status==='approved')SB.rpc('sk_log',{p_type:'export'})}catch(e){}
   if(SB&&me&&me.status==='approved'){$('#cloudBtn').hidden=false;$('#rightsRow').hidden=!isPro();$('#rightsChk').checked=false;$('#cloudBtn').textContent=isPro()?'שמירה בגלריה שלי':'שמירה בגלריה (למנויים)'}
   $('#waShare').hidden=false;
+  setTimeout(()=>{try{openInstPop(false)}catch(e){}},6000);
   if(dl){$('#saveBtn').hidden=false;status(`הסרטון מוכן (${(lastBlob.size/1048576).toFixed(1)} MB, ${lastExt.toUpperCase()}). לוחצים על "שמירת הקובץ".`)}
   else status('הסרטון מוכן ומוצג למטה. השמירה זמינה כשפותחים את הדף ב-claude.ai.');
 }
@@ -2022,9 +2041,10 @@ async function startSession(){
   catch(e){gpMsg('לא הצלחתי לפתוח את Google Photos: '+e.message)}}
 $('#gpOpen').onclick=()=>{if(!gpSess)return;
   const alb=$('#gpAlb').value.trim();try{localStorage.setItem('skAlb',alb)}catch(e){}if(alb&&navigator.clipboard)navigator.clipboard.writeText(alb).catch(()=>{});
-  const mob=IS_MOBILE;const w=mob?window.open(gpSess.pickerUri,'_blank'):window.open(gpSess.pickerUri+'/autoclose','gphotos','width=1000,height=760');
+  const mob=IS_MOBILE;if(mob){try{sessionStorage.setItem('skGpSess',JSON.stringify({id:gpSess.id,mode:gpMode,t:Date.now()}))}catch(e){}}
+  const w=mob?window.open(gpSess.pickerUri+'/autoclose','_blank'):window.open(gpSess.pickerUri+'/autoclose','gphotos','width=1000,height=760');
   if(!w){gpSameTab();return}
-  $('#gpOpen').hidden=true;$('#gpSame').hidden=!mob;gpMsg((alb?`שם האלבום "${alb}" הועתק. ב-Google Photos מדביקים אותו בחיפוש, בוחרים ולוחצים Done. `:'בוחרים ב-Google Photos ולוחצים "Done". ')+(IS_MOBILE?'אחרי הבחירה חוזרים ללשונית הזו. ':'')+'מחכה לבחירה…');poll()};
+  $('#gpOpen').hidden=true;$('#gpSame').hidden=!mob;gpMsg((alb?`שם האלבום "${alb}" הועתק. ב-Google Photos מדביקים אותו בחיפוש, בוחרים ולוחצים Done. `:'בוחרים ב-Google Photos ולוחצים "Done". ')+(IS_MOBILE?'אחרי Done, אם מופיע "הפעולה בוצעה", לוחצים על ✕ למעלה וחוזרים לכאן. הקבצים ייכנסו לבד. ':'')+'מחכה לבחירה…');poll()};
 $('#gpSame').onclick=()=>gpSameTab();
 function gpSameTab(){if(!gpSess)return;if(media.length&&!confirm('המעבר ל-Google Photos בחלון הזה ינקה את מה שכבר הוספתם לעורך (השיר והקבצים). להמשיך?'))return;try{sessionStorage.setItem('skGpSess',JSON.stringify({id:gpSess.id,mode:gpMode,t:Date.now()}))}catch(e){}gpAbort=true;location.href=gpSess.pickerUri}
 (function gpResume(){let r=null;try{r=JSON.parse(sessionStorage.getItem('skGpSess')||'null');sessionStorage.removeItem('skGpSess')}catch(e){}
@@ -2037,7 +2057,7 @@ async function poll(){
     if(s.mediaItemsSet)return fetchPicked();
     const pc=s.pollingConfig||{},iv=dur(pc.pollInterval)||4000,to=dur(pc.timeoutIn);
     if(to!=null&&to<=0||Date.now()-t0>30*60000){gpMsg('הזמן לבחירה נגמר. סוגרים ופותחים שוב.');return}
-    await new Promise(r=>setTimeout(r,Math.max(2000,iv)));
+    await new Promise(r=>{const tm=setTimeout(done,Math.max(2000,iv));function done(){clearTimeout(tm);document.removeEventListener('visibilitychange',vv);r()}function vv(){if(!document.hidden)setTimeout(done,300)}document.addEventListener('visibilitychange',vv)});
   }}
 async function fetchPicked(){
   let items=[],tok='';
@@ -2054,7 +2074,7 @@ async function fetchPicked(){
   $('#gpBar i').style.width='100%';endSession();
   if(files.length){$('#gp').close();if(gpMode==='song')await loadSong(files[0]);else await addFiles(files)}
   if(fail){const m=`${fail} קבצים לא ירדו מ-Google Photos (${last}). סרטון שעדיין בעיבוד ב-Google Photos ייטען רק אחרי שהעיבוד יסתיים.`;if(files.length)status(m);else gpMsg(m)}}
-function endSession(){if(gpSess&&GA.token){api('/sessions/'+gpSess.id,{method:'DELETE'}).catch(()=>{})}gpSess=null}
+function endSession(){try{sessionStorage.removeItem('skGpSess')}catch(e){}if(gpSess&&GA.token){api('/sessions/'+gpSess.id,{method:'DELETE'}).catch(()=>{})}gpSess=null}
 acctUI();
 
 
@@ -2691,7 +2711,19 @@ addEventListener('appinstalled',()=>{deferredInstall=null;showInst(false)});
 if(isIOS&&!standalone)showInst(true);
 document.querySelectorAll('[data-install]').forEach(b=>b.addEventListener('click',async()=>{
   if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice.catch(()=>{});deferredInstall=null;showInst(false)}
-  else if(isIOS)$('#ios').showModal()}));
+  else openInstPop(true)}));
+function openInstPop(force){if(standalone)return;const pop=$('#instPop');if(!pop||pop.open)return;
+  if(!force){try{const t=+localStorage.getItem('skInstLater')||0;if(Date.now()-t<5*864e5)return}catch(e){}if(document.querySelector('dialog[open]')||exporting)return}
+  const mode=deferredInstall?'a':isIOS?'i':'o';$('#ipAndroid').hidden=mode!=='a';$('#ipIos').hidden=mode!=='i';$('#ipOther').hidden=mode!=='o';
+  if(mode==='o'&&!force)return; // אין דרך התקנה בדפדפן הזה — לא קופץ לבד
+  try{pop.showModal()}catch(e){pop.setAttribute('open','')}}
+const closeInst=later=>{const pop=$('#instPop');try{pop.close()}catch(e){pop.removeAttribute('open')}if(later){try{localStorage.setItem('skInstLater',String(Date.now()))}catch(e){}}};
+$('#ipX').onclick=()=>closeInst(true);$('#ipLater').onclick=()=>closeInst(true);
+$('#instPop').addEventListener('click',e=>{if(e.target.id==='instPop')closeInst(true)});
+$('#ipGo').onclick=async()=>{if(!deferredInstall){openInstPop(true);return}deferredInstall.prompt();const r=await deferredInstall.userChoice.catch(()=>null);deferredInstall=null;closeInst(!(r&&r.outcome==='accepted'));if(r&&r.outcome==='accepted'){showInst(false);try{toast('✅ StudioKeff מותקנת! אפשר לפתוח אותה מהמסך הראשי')}catch(e){}}};
+addEventListener('appinstalled',()=>{closeInst(false)});
+if(!standalone){let shown=false;const tryShow=()=>{if(shown)return;if(deferredInstall||isIOS){shown=true;openInstPop(false)}};
+  setTimeout(tryShow,25000);addEventListener('beforeinstallprompt',()=>setTimeout(tryShow,25000),{once:true})}
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 
@@ -2760,7 +2792,7 @@ $('#waShare').onclick=async()=>{
 
 
 /* ---------- version + auto update ---------- */
-const APP_VERSION='1.34.0';
+const APP_VERSION='1.35.0';
 {const show=(v,fn)=>{if(exporting)return setTimeout(()=>show(v,fn),15000);$('#updT').textContent=v?`גרסה חדשה זמינה: v${v}`:'גרסה חדשה של StudioKeff זמינה';$('#upd').hidden=false;$('#updGo').onclick=fn};
  const busy=()=>exporting||playing||media.length>0;
  const reloadNow=()=>location.reload();
